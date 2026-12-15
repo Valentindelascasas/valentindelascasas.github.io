@@ -6,7 +6,7 @@
 <section class="manifiesto">
   <div class="manifiesto__texto">
     <p class="manifiesto__volanta">{{ catIndice | dosDigitos }} / {{ catNombre | mayus }}{% if d.cliente %} — {{ d | campo('cliente', lang) | mayus }}{% endif %}{% if d.anio %} / {{ d.anio }}{% endif %}</p>
-    <h1 class="manifiesto__titulo">{{ (d | campo('encabezado', lang)) or titulo }}</h1>
+    <h1 class="manifiesto__titulo">{{ ((d | campo('encabezado', lang)) or titulo) | mayus }}</h1>
   </div>
   <div class="manifiesto__arte" aria-hidden="true">
     <img class="manifiesto__personaje" src="{{ d.personaje or '/img/comun/personaje.png' }}" alt="" width="520" height="512">

@@ -26,6 +26,13 @@ if (selector) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrar(); boton.focus(); } });
 }
 
+// ── Menú en celular: ahí se muestra en mayúscula, así que va sin tildes
+if (matchMedia("(max-width: 900px)").matches) {
+  document.querySelectorAll(".nav__links > .nav__item > a").forEach((a) => {
+    a.childNodes.forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.normalize("NFD").replace(/[\u0300-\u0302\u0304-\u036f]/g, "").normalize("NFC"); });
+  });
+}
+
 // ── Menú en celular ────────────────────────────────────
 const toggle = document.querySelector(".nav__toggle");
 const menu = document.getElementById("menu");

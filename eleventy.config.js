@@ -70,7 +70,16 @@ export default function (eleventyConfig) {
     Math.max(1, (cats || []).findIndex((c) => c.id === id) + 1)
   );
   eleventyConfig.addFilter("dosDigitos", (n) => String(n).padStart(2, "0"));
-  eleventyConfig.addFilter("mayus", (s) => String(s ?? "").toLocaleUpperCase("es"));
+  // Sin tildes en palabras en mayúscula (la Ñ se mantiene)
+  const sinAcentos = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u0302\u0304-\u036f]/g, "").normalize("NFC");
+  eleventyConfig.addFilter("mayus", (s) => sinAcentos(String(s ?? "").toLocaleUpperCase("es")));
+  eleventyConfig.addTransform("mayusculas-sin-tildes", function (html) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return html;
+    // Recorre solo el texto entre etiquetas (no scripts ni estilos) y quita la tilde de las palabras escritas todas en mayúscula
+    return html.replace(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)|([^<]+)/g, (m, etiqueta, texto) =>
+      etiqueta ? etiqueta : texto.replace(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g, (pal) =>
+        pal.length > 1 && pal === pal.toLocaleUpperCase("es") && pal !== pal.toLocaleLowerCase("es") ? sinAcentos(pal) : pal));
+  });
   // Mayúsculas sin tildes (para títulos gigantes, donde la tilde choca con lo de arriba)
   eleventyConfig.addFilter("sinTildes", (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC"));
   eleventyConfig.addFilter("esExterno", (url) => /^https?:\/\//.test(String(url ?? "")));

@@ -17,7 +17,7 @@
 <section class="categoria carrusel" id="{{ cat.id }}">
   <div class="categoria__cabeza">
     <span class="categoria__num">{{ loop.index | dosDigitos }}</span>
-    <h2 class="categoria__titulo"><a href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ cat.nombre | tr(lang) }}</a></h2>
+    <h2 class="categoria__titulo"><a href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ cat.nombre | tr(lang) | mayus }}</a></h2>
     <p class="categoria__cuenta">
       {{ lista.length | dosDigitos }} {% if lista.length == 1 %}{{ t.proyecto }}{% else %}{{ t.proyectos }}{% endif %}
       {% if lista.length %}<a class="categoria__ver" href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ t.work_ver_categoria }} ↓</a>{% endif %}
