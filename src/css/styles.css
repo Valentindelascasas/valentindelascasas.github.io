@@ -830,9 +830,7 @@ ul { list-style: none; }
 
 .bio {
   display: grid;
-  grid-template-columns: 1fr calc(560 * var(--u));
-  column-gap: calc(96 * var(--u));
-  padding: calc(56 * var(--u)) var(--margen) calc(72 * var(--u));
+  padding: calc(56 * var(--u)) var(--margen) calc(64 * var(--u));
   border-top: 1px solid var(--linea-2);
 }
 .bio__frase {
@@ -840,7 +838,7 @@ ul { list-style: none; }
   font-weight: 900;
   font-size: calc(64 * var(--u));
   line-height: .95;
-  max-width: calc(720 * var(--u));
+  max-width: calc(1100 * var(--u));
 }
 .bio__texto { display: flex; flex-direction: column; gap: calc(18 * var(--u)); font-size: calc(19 * var(--u)); line-height: 1.5; color: #e9e8e3; padding-top: calc(8 * var(--u)); }
 

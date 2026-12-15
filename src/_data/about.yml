@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 #  BIO — página "About"
-#  "frase" es la línea grande de arriba; "parrafos" van debajo.
+#  "frase" es la línea grande entre tu nombre y la trayectoria.
 #  Cada texto tiene versión en inglés (en) y español (es).
 # ─────────────────────────────────────────────────────────────
 
@@ -8,12 +8,3 @@ frase:
   en: "I draw worlds for a living — and for fun, which turns out to be the same thing."
   es: "Dibujo mundos de trabajo y por diversión, que al final es lo mismo."
 
-parrafos:
-  - en: "Valentín de las Casas was born in 1990 in Buenos Aires, Argentina. He studied Multimedia Design at Da Vinci School (2009–2011) and earned a Bachelor of Visual Arts at UNA (2011–2018), and has been jumping between screens, paper and canvas ever since."
-    es: "Valentín de las Casas nació en 1990 en Buenos Aires, Argentina. Estudió Diseño Multimedia en la Escuela Da Vinci (2009–2011) y la Licenciatura en Artes Visuales en la UNA (2011–2018), y desde entonces salta entre pantallas, papel y lienzo."
-  - en: "For almost four years he was Lead Concept Artist at Lambda Forge Games, leading the art team and setting the visual style of Kenzu: Shadow and Light, Champions of Mirra, Hokus, Otobi and Tejito. Before that he did concept art for Souls of Melon Bay, and he also storyboards animation for MIXTA."
-    es: "Durante casi cuatro años fue Lead Concept Artist en Lambda Forge Games, donde lideró el equipo de arte y definió el estilo visual de Kenzu: Shadow and Light, Champions of Mirra, Hokus, Otobi y Tejito. Antes hizo concept art para Souls of Melon Bay, y también hace storyboards de animación para MIXTA."
-  - en: "In 2024 he founded Fondo de Ojos, an independent imprint for original comics, graphic novels and manga. He runs it as creative director — and writes and draws books like Grimorio, Pintor de Flores and Tranki 120."
-    es: "En 2024 fundó Fondo de Ojos, una editorial independiente de cómics, novelas gráficas y manga originales. La dirige creativamente y escribe y dibuja libros como Grimorio, Pintor de Flores y Tranki 120."
-  - en: "Along the way: two FNA Creation Grants (2019 and 2020), a research residency at Museo de la Cárcova, assisting Cai Guo-Qiang at Fundación PROA, and a flower-painting habit he can't quit. Today he's open to full-time, long-term and freelance projects in games, animation and publishing."
-    es: "En el camino: dos Becas Creación del FNA (2019 y 2020), una residencia de investigación en el Museo de la Cárcova, asistir a Cai Guo-Qiang en Fundación PROA y la costumbre de pintar flores, que no piensa largar. Hoy está disponible para proyectos full-time, contratos largos y freelance en videojuegos, animación y editorial."

@@ -9,9 +9,6 @@
 
 <section class="bio">
   <p class="bio__frase">{{ about.frase | tr(lang) }}</p>
-  <div class="bio__texto">
-    {% for parrafo in about.parrafos %}<p>{{ parrafo | tr(lang) }}</p>{% endfor %}
-  </div>
 </section>
 
 <nav class="cv-indice" aria-label="CV">
