@@ -289,7 +289,7 @@ ul { list-style: none; }
 }
 .hero__nota > p:first-child { width: calc(510 * var(--u)); font-size: calc(12 * var(--u)); }
 .hero__nota .mono { font-size: calc(11 * var(--u)); line-height: 1.7; color: var(--gris); width: calc(300 * var(--u)); }
-.hero__nota .mono + .mono { width: calc(200 * var(--u)); }
+.hero__nota .mono + .mono { width: auto; }
 
 /* ─── Manifiesto (Art in motion / título de proyecto) ──────── */
 
@@ -315,7 +315,7 @@ ul { list-style: none; }
   line-height: .8;
   letter-spacing: calc(-3 * var(--u));
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .manifiesto__arte { position: relative; width: calc(540 * var(--u)); }
 .manifiesto__personaje {
@@ -547,6 +547,8 @@ ul { list-style: none; }
 .proyecto-info__datos { grid-column: 2; font-family: var(--f-titulo); font-size: calc(32 * var(--u)); line-height: 1; }
 .proyecto-info__titulo { font-weight: 700; }
 .proyecto-info__rol { font-style: italic; margin-bottom: 1em; }
+.proyecto-info__texto { margin-top: 1em; }
+.proyecto-info__rol + .proyecto-info__texto { margin-top: 0; }
 .proyecto-info__texto p + p { margin-top: 1em; }
 .proyecto-info__volver { margin-top: calc(32 * var(--u)); display: inline-block; font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--bermellon); letter-spacing: .06em; }
 .proyecto-info__volver:hover { color: var(--blanco); }
@@ -833,7 +835,7 @@ ul { list-style: none; }
 .cv__entrada-det { font-size: calc(17 * var(--u)); line-height: calc(24 * var(--u)); color: var(--gris); margin-top: calc(6 * var(--u)); }
 
 /* ─── Ajustes para títulos más largos en español ──────────── */
-.idioma-es .manifiesto__titulo { font-size: calc(168 * var(--u)); line-height: .82; }
+.manifiesto--inicio .manifiesto__titulo { font-size: calc(170 * var(--u)); line-height: .82; }
 .idioma-es .contacto-hero__titulo { font-size: calc(178 * var(--u)); line-height: calc(158 * var(--u)); padding-top: calc(52 * var(--u)); }
 .idioma-es .franja-about__titulo { font-size: calc(120 * var(--u)); }
 
@@ -976,7 +978,7 @@ ul { list-style: none; }
   .tarjetas--vertical .proyecto-card__titulo { font-size: 34px; }
   .work-intro__titulo--categoria { font-size: 19vw; }
   .categoria__ver { display: block; margin: 4px 0 0; }
-  .idioma-es .manifiesto__titulo { font-size: clamp(52px, 15vw, 130px); }
+  .manifiesto--inicio .manifiesto__titulo { font-size: clamp(52px, 15vw, 130px); }
   .idioma-es .contacto-hero__titulo { font-size: 25vw; line-height: .82; }
   .idioma-es .franja-about__titulo { font-size: 60px; }
   .proyecto-card__img { height: 56vw; }

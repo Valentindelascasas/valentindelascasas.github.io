@@ -4,6 +4,8 @@ import markdownIt from "markdown-it";
 
 const md = markdownIt({ html: true, typographer: true });
 const IDIOMAS = ["en", "es"];
+// "2022—2024" -> 2024 ; 2019 -> 2019
+const ultimoAnio = (a) => Number((String(a ?? "").match(/\d{4}/g) || [0]).pop());
 
 export default function (eleventyConfig) {
   // Los datos del sitio se escriben en YAML (más fácil de editar que JSON)
@@ -27,7 +29,7 @@ export default function (eleventyConfig) {
       .sort(
         (a, b) =>
           (a.data.orden ?? 999) - (b.data.orden ?? 999) ||
-          (b.data.anio ?? 0) - (a.data.anio ?? 0)
+          ultimoAnio(b.data.anio) - ultimoAnio(a.data.anio)
       )
   );
 

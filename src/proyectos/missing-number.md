@@ -1,20 +1,18 @@
 ---
 titulo: "Missing Number"
 categoria: comics
-cliente: "Strangers Publishing"
-anio: 2023
-rol: "Script, pencils and inks"
-rol_es: "Guion, dibujo y entintado"
+cliente: "Estudio Mafia / Strangers Publishing"
+anio: "2022—2024"
 portada: "/img/proyectos/missing-number/portada.jpg"
 galeria:
   - "/img/proyectos/missing-number/02.jpg"
   - "/img/proyectos/missing-number/01.jpg"
 orden: 1
 texto_es: |
-  Un estudio ilustrado sobre el aislamiento y el movimiento. Tinta sobre papel, impreso en risografía.
+  Inspirado en el manga y los videojuegos de los noventa, Missing Number cuenta las historias de dos detectives obsesionados con los arcades, que recorren su neo-ciudad cada vez más grande y confusa, y buscan consuelo y seguridad en la nostalgia a través de una serie de misterios interminables, combos y conexiones ocultas.
 
-  (Texto de relleno: reemplazalo con la descripción real del proyecto: de qué trata, con quién lo hiciste, en qué formato salió.)
+  Publicado por Estudio Mafia (2022) y Strangers Publishing (2024).
 ---
-An illustrated study in isolation and motion. Ink on paper, printed in risograph.
+Inspired by the manga and video games of the 1990s, Missing Number tells the stories of two detectives, obsessed with arcade games, as they navigate their ever growing and confusing neo-city and search for comfort and security in nostalgia through a series of endless mysteries, combos and hidden connections.
 
-(Placeholder text: replace it with the real project description — what it's about, who you made it with, how it was published.)
+Published by Estudio Mafia (2022) and Strangers Publishing (2024).

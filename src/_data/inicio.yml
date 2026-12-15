@@ -7,13 +7,13 @@
 # Proyecto grande de portada (la imagen gigante de arriba)
 portada:
   imagen: "/img/inicio/hero.jpg"
-  etiqueta: "COMIX / 2023"
+  etiqueta: "COMIX / 2022—2024"
   titulo_linea1: "MISSING"
   titulo_linea2: "NUMBER"
   link: "/proyectos/missing-number/"
   bajada:
-    en: "An illustrated study in isolation and motion."
-    es: "Un estudio ilustrado sobre el aislamiento y el movimiento."
+    en: "Inspired by the manga and video games of the 1990s."
+    es: "Inspirado en el manga y los videojuegos de los noventa."
   dato1_titulo:
     en: "MEDIUM"
     es: "TÉCNICA"
@@ -21,9 +21,9 @@ portada:
     en: "Ink on paper / Risograph"
     es: "Tinta sobre papel / Risografía"
   dato2_titulo:
-    en: "PUBLISHER"
-    es: "EDITORIAL"
-  dato2: "Strangers Publishing"
+    en: "PUBLISHERS"
+    es: "EDITORIALES"
+  dato2: "Estudio Mafia (2022) / Strangers Publishing (2024)"
 
 # Bloque "ART IN MOTION"
 manifiesto:
@@ -31,11 +31,11 @@ manifiesto:
     en: "01—08 / IMAGE-MAKING WITHOUT STANDING STILL"
     es: "01—08 / HACER IMÁGENES SIN QUEDARSE QUIETO"
   linea1:
-    en: "ART IN"
-    es: "ARTE EN"
+    en: "NARRATIVE"
+    es: "ARTE"
   linea2:
-    en: "MOTION"
-    es: "MOVIMIENTO"
+    en: "ART"
+    es: "NARRATIVO"
   personaje: "/img/comun/personaje.png"
 
 # Grilla de 8 obras. Cada una puede tener un link a un proyecto (o dejar link: "").
