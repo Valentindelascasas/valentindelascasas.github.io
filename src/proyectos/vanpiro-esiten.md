@@ -1,6 +1,10 @@
 ---
 titulo: "Vanpiro Esiten!"
 categoria: comics
+formato: "Comic"
+formato_es: "Cómic"
+rol: "Script & art"
+rol_es: "Guion y dibujo"
 cliente: "Webcomic Mutante"
 anio: 2023
 portada: "/img/proyectos/vanpiro-esiten/portada.jpg"

@@ -1,6 +1,9 @@
 ---
 titulo: "Pintor de Flores"
 categoria: comics
+formato: "Manga"
+rol: "Script & art"
+rol_es: "Guion y dibujo"
 cliente: "Fondo de Ojos"
 anio: 2026
 portada: "/img/proyectos/pintor-de-flores/portada.jpg"
