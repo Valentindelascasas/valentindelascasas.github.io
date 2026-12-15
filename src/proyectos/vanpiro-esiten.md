@@ -16,6 +16,6 @@ texto_es: |
 
   Publicado por Webcomic Mutante (2023) y Fondo de Ojos (2025).
 ---
-Inspired by Baudelaire's *The Flowers of Evil*, Vanpiro Esiten is a story of transition into non-binary posthumanism. An ode to sadness, to the great masters of art, to poetry and to Gothic architecture.
+Inspired by Baudelaire's *The Flowers of Evil*, Vanpiro Esiten is a story of transition into non-binary posthumanism. An ode to sadness, the Great Masters of Arts, Poetry and Gothic architecture.
 
 Published by Webcomic Mutante (2023) and Fondo de Ojos (2025).

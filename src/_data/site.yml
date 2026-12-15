@@ -22,7 +22,7 @@ ficha:
   practica: "Concept Artist / VisDev / Comic Artist"
   medios:
     en: "Ink, print & digital"
-    es: "Digital y tradi"
+    es: "Digital y Tradi"
   ubicacion: "Buenos Aires, AR"
   disponible: true          # true = muestra "Available"; false = "Booked"
   texto_disponible:
