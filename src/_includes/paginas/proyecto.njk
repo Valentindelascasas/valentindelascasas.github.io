@@ -5,7 +5,7 @@
 
 <section class="manifiesto">
   <div class="manifiesto__texto">
-    <p class="manifiesto__volanta">{{ catIndice | dosDigitos }} / {{ catNombre | mayus }} — {{ d | campo('cliente', lang) | mayus }}{% if d.anio %} / {{ d.anio }}{% endif %}</p>
+    <p class="manifiesto__volanta">{{ catIndice | dosDigitos }} / {{ catNombre | mayus }}{% if d.cliente %} — {{ d | campo('cliente', lang) | mayus }}{% endif %}{% if d.anio %} / {{ d.anio }}{% endif %}</p>
     <h1 class="manifiesto__titulo">{{ (d | campo('encabezado', lang)) or titulo }}</h1>
   </div>
   <div class="manifiesto__arte" aria-hidden="true">
@@ -18,7 +18,7 @@
 <section class="proyecto-info">
   <div class="proyecto-info__datos">
     <p class="proyecto-info__titulo">{{ titulo }}</p>
-    <p>{{ d | campo('cliente', lang) | mayus }}{% if d.anio %} / {{ d.anio }}{% endif %}</p>
+    {% if d.cliente or d.anio %}<p>{{ [d | campo('cliente', lang) | mayus, d.anio] | select | join(' / ') }}</p>{% endif %}
     {% if d.rol %}<p class="proyecto-info__rol">{{ d | campo('rol', lang) }}</p>{% endif %}
     <div class="proyecto-info__texto">
       {% if lang == 'es' and d.texto_es %}{{ d.texto_es | md | safe }}{% else %}{{ p.content | safe }}{% endif %}

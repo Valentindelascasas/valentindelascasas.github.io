@@ -1,0 +1,14 @@
+---
+titulo: "Tranki 120"
+categoria: comics
+cliente: ""
+anio: ""
+rol: "Manga"
+portada: "/img/proyectos/tranki-120/portada.jpg"
+galeria:
+  - "/img/proyectos/tranki-120/01.jpg"
+orden: 5
+texto_es: |
+  Manga a pura velocidad sobre días de salir del encierro, la ansiedad social y encontrar al amor de tu vida. Diario de motocicleta de las experiencias de unx panikerx manija.
+---
+A full-throttle manga about getting out after lockdown, social anxiety and finding the love of your life. A motorcycle diary of the experiences of an anxious, restless kid.

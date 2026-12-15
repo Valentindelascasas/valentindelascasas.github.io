@@ -1,0 +1,14 @@
+---
+titulo: "Grimorio"
+categoria: comics
+cliente: "Fondo de Ojos"
+anio: 2026
+rol: "Manga"
+portada: "/img/proyectos/grimorio/portada.jpg"
+galeria:
+  - "/img/proyectos/grimorio/01.jpg"
+orden: 2
+texto_es: |
+  En un mundo donde los Liches anclan su alma a sus barajas mágicas, perder un duelo significa quedar sellado en una carta, condenado a servir al ganador del combate para toda la eternidad...
+---
+In a world where Liches anchor their souls to their magic decks, losing a duel means being sealed inside a card, doomed to serve the winner of the fight for all eternity...

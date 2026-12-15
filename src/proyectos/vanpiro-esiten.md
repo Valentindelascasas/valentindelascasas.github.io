@@ -1,0 +1,13 @@
+---
+titulo: "Vanpiro Esiten!"
+categoria: comics
+cliente: "Webcomic Mutante"
+anio: 2023
+portada: "/img/proyectos/vanpiro-esiten/portada.jpg"
+galeria:
+  - "/img/proyectos/vanpiro-esiten/01.jpg"
+orden: 4
+texto_es: |
+  Inspirado en *Las Flores del Mal* de Baudelaire, Vanpiro Esiten es una historia de transición al posthumanismo no binarix. Una oda a la tristeza, a los grandes maestros del arte, a la poesía y a la arquitectura gótica.
+---
+Inspired by Baudelaire's *The Flowers of Evil*, Vanpiro Esiten is a story of transition into non-binary posthumanism. An ode to sadness, to the great masters of art, to poetry and to Gothic architecture.

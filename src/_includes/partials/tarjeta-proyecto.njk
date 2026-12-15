@@ -7,7 +7,8 @@
   <div class="proyecto-card__pie">
     <div>
       <h3 class="proyecto-card__titulo">{{ p.data | campo('titulo', lang) }}</h3>
-      <p class="proyecto-card__meta">{{ p.data | campo('cliente', lang) | mayus }}{% if p.data.rol and cat.id != 'comics' %} / {{ p.data | campo('rol', lang) | mayus }}{% endif %}{% if p.data.anio %} / {{ p.data.anio }}{% endif %}</p>
+      {% set rolMeta = (p.data | campo('rol', lang) | mayus) if (p.data.rol and cat.id != 'comics') else '' %}
+      <p class="proyecto-card__meta">{{ [p.data | campo('cliente', lang) | mayus, rolMeta, p.data.anio] | select | join(' / ') }}</p>
     </div>
     <span class="proyecto-card__flecha" aria-hidden="true">↗</span>
   </div>

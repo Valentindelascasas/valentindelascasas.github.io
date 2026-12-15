@@ -26,6 +26,7 @@ content:
             - { value: comics, label: Comics }
             - { value: videogames, label: Videogames }
             - { value: animations, label: Animations }
+            - { value: visual-arts, label: Visual Arts }
       - { name: cliente, label: "Cliente / editorial / estudio", type: string }
       - { name: anio, label: Año, type: number }
       - { name: rol, label: "Tu rol, en inglés (ej. Lead Concept Art)", type: string }
