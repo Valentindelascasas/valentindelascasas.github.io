@@ -1,5 +1,8 @@
-{# Banda final con ilustración (inicio y proyectos) #}
-<section class="banda-contacto" aria-label="{{ t.nav_contact }}">
-  <img class="banda-contacto__img" src="/img/comun/banda-contacto.jpg" alt="" loading="lazy" width="1476" height="334">
-  <a class="cta banda-contacto__cta" href="{{ '/contact/' | l(lang) }}">{{ t.cta }}</a>
+{# Banda final con ilustración (inicio y proyectos): la cabeza se asoma abajo a la izquierda #}
+<section class="banda-contacto" aria-labelledby="banda-contacto-titulo">
+  <img class="banda-contacto__img" src="/img/comun/banda-contacto-cabeza.jpg" alt="" loading="lazy" width="3508" height="829">
+  <div class="banda-contacto__fila">
+    <h2 class="banda-contacto__titulo" id="banda-contacto-titulo">{{ t.contacto }}</h2>
+    <a class="cta banda-contacto__cta" href="{{ '/contact/' | l(lang) }}">{{ t.cta }}</a>
+  </div>
 </section>
