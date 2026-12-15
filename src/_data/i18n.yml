@@ -40,6 +40,8 @@ en:
   galeria: "Gallery"
   anterior: "Previous image"
   siguiente: "Next image"
+  anterior_proyecto: "Previous project"
+  siguiente_proyecto: "Next project"
   # Contacto
   contacto_volanta: "04 / CONTACT — LET’S START SOMETHING"
   contacto_titulo: "LET’S<br>TALK."
@@ -113,6 +115,8 @@ es:
   galeria: "Galería"
   anterior: "Imagen anterior"
   siguiente: "Imagen siguiente"
+  anterior_proyecto: "Proyecto anterior"
+  siguiente_proyecto: "Proyecto siguiente"
   # Contacto
   contacto_volanta: "04 / CONTACTO — EMPECEMOS ALGO"
   contacto_titulo: "ESCRIBIME"

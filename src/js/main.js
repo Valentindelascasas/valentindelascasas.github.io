@@ -60,6 +60,32 @@ document.querySelectorAll(".galeria").forEach((galeria) => {
   });
 });
 
+// ── Carruseles de proyectos (página de Trabajos) ───────
+document.querySelectorAll(".carrusel").forEach((carrusel) => {
+  const pista = carrusel.querySelector(".carrusel__pista");
+  const flechas = carrusel.querySelectorAll(".carrusel__flecha");
+  if (!pista || !flechas.length) return;
+  const paso = () => {
+    const tarjeta = pista.querySelector(".proyecto-card");
+    const gap = parseFloat(getComputedStyle(pista).columnGap) || 0;
+    return tarjeta ? tarjeta.getBoundingClientRect().width + gap : pista.clientWidth;
+  };
+  const actualizar = () => {
+    const fin = pista.scrollWidth - pista.clientWidth - 2;
+    carrusel.toggleAttribute("data-sin-desborde", fin <= 0);
+    flechas[0].disabled = pista.scrollLeft <= 2;
+    flechas[1].disabled = pista.scrollLeft >= fin;
+  };
+  flechas.forEach((b) => b.addEventListener("click", () => pista.scrollBy({ left: Number(b.dataset.dir) * paso(), behavior: "smooth" })));
+  pista.addEventListener("scroll", actualizar, { passive: true });
+  pista.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); pista.scrollBy({ left: paso(), behavior: "smooth" }); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); pista.scrollBy({ left: -paso(), behavior: "smooth" }); }
+  });
+  addEventListener("resize", actualizar);
+  actualizar();
+});
+
 // ── Formulario de contacto: abre el correo con el mensaje ya armado
 const form = document.getElementById("form-consulta");
 if (form) {

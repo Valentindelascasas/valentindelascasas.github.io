@@ -14,7 +14,7 @@
 
 {% for cat in categorias %}
 {% set lista = collections.proyectos | deCategoria(cat.id) %}
-<section class="categoria" id="{{ cat.id }}">
+<section class="categoria carrusel" id="{{ cat.id }}">
   <div class="categoria__cabeza">
     <span class="categoria__num">{{ loop.index | dosDigitos }}</span>
     <h2 class="categoria__titulo"><a href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ cat.nombre | tr(lang) }}</a></h2>
@@ -22,10 +22,16 @@
       {{ lista.length | dosDigitos }} {% if lista.length == 1 %}{{ t.proyecto }}{% else %}{{ t.proyectos }}{% endif %}
       {% if lista.length %}<a class="categoria__ver" href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ t.work_ver_categoria }} ↓</a>{% endif %}
     </p>
+    {% if lista.length > 1 %}
+    <div class="carrusel__flechas" aria-hidden="false">
+      <button class="carrusel__flecha" type="button" data-dir="-1" aria-controls="carrusel-{{ cat.id }}" aria-label="{{ t.anterior_proyecto }}">←</button>
+      <button class="carrusel__flecha" type="button" data-dir="1" aria-controls="carrusel-{{ cat.id }}" aria-label="{{ t.siguiente_proyecto }}">→</button>
+    </div>
+    {% endif %}
   </div>
   {% if lista.length %}
-  <div class="tarjetas">
-    {% for p in lista.slice(0, 2) %}{% include "partials/tarjeta-proyecto.njk" %}{% endfor %}
+  <div class="carrusel__pista" id="carrusel-{{ cat.id }}" tabindex="0" aria-label="{{ cat.nombre | tr(lang) }}">
+    {% for p in lista %}{% include "partials/tarjeta-proyecto.njk" %}{% endfor %}
   </div>
   {% else %}
   <p class="categoria__vacia">{{ t.proximamente }}</p>

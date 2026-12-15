@@ -670,6 +670,30 @@ ul { list-style: none; }
 .tarjetas > :nth-child(4n+3) { grid-column: auto; }
 .tarjetas--inversa { grid-template-columns: 578fr 778fr; }
 
+.carrusel__flechas { display: flex; gap: calc(8 * var(--u)); }
+.carrusel__flecha {
+  width: calc(44 * var(--u)); height: calc(44 * var(--u)); min-width: 36px; min-height: 36px;
+  display: grid; place-items: center;
+  background: none; border: 1px solid #444441; color: var(--blanco);
+  font-family: var(--f-mono); font-size: calc(18 * var(--u)); cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s, opacity .2s;
+}
+.carrusel__flecha:hover:not(:disabled) { background: var(--bermellon); border-color: var(--bermellon); color: var(--negro); }
+.carrusel__flecha:disabled { opacity: .3; cursor: default; }
+.carrusel[data-sin-desborde] .carrusel__flechas { visibility: hidden; }
+/* Todas las tarjetas del mismo tamaño: dos por vista */
+.carrusel__pista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 20 * var(--u)) / 2);
+  gap: calc(20 * var(--u));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.carrusel__pista::-webkit-scrollbar { display: none; }
+.carrusel__pista > .proyecto-card { scroll-snap-align: start; min-width: 0; }
 .proyecto-card { display: flex; flex-direction: column; border-bottom: 1px solid var(--linea); }
 .proyecto-card__img { position: relative; height: calc(310 * var(--u)); background: #131312; overflow: hidden; }
 .proyecto-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -1010,6 +1034,9 @@ ul { list-style: none; }
   .tarjetas--vertical .proyecto-card__titulo { font-size: 34px; }
   .work-intro__titulo--categoria { font-size: 19vw; }
   .categoria__ver { display: block; margin: 4px 0 0; }
+  .carrusel__pista { grid-auto-columns: 84%; gap: 14px; }
+  .carrusel__pista .proyecto-card__img { height: 52vw; }
+  .carrusel__flecha { width: 40px; height: 40px; font-size: 16px; }
   .manifiesto--inicio .manifiesto__titulo { font-size: clamp(52px, 15vw, 130px); }
   .idioma-es .contacto-hero__titulo { font-size: 18.5vw; line-height: .86; }
   .idioma-es .franja-about__titulo { font-size: 60px; }
