@@ -576,6 +576,7 @@ ul { list-style: none; }
 .proyecto-info__datos { grid-column: 2; font-family: var(--f-titulo); font-size: calc(32 * var(--u)); line-height: 1; }
 .proyecto-info__titulo { font-weight: 700; }
 .proyecto-info__rol { font-style: italic; margin-bottom: 1em; }
+.proyecto-info__rol:has(+ .proyecto-info__rol) { margin-bottom: 0; }
 .proyecto-info__texto { margin-top: 1em; }
 .proyecto-info__rol + .proyecto-info__texto { margin-top: 0; }
 .proyecto-info__texto p + p { margin-top: 1em; }
