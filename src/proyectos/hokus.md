@@ -1,13 +1,12 @@
 ---
-# Oculto hasta tener imágenes propias del proyecto. Para mostrarlo: borrá la línea "oculto: true".
-oculto: true
 titulo: "Hokus"
 categoria: videogames
 cliente: "Lambda Forge"
 anio: 2026
 rol: "Lead Concept Art"
-portada: ""
-galeria: []
+portada: "/img/proyectos/hokus/portada.jpg"
+galeria:
+  - "/img/proyectos/hokus/01.jpg"
 orden: 4
 texto_es: |
   (Texto de relleno: reemplazalo con la descripción del proyecto en español.)

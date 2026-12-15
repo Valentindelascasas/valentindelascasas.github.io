@@ -1,8 +1,8 @@
 ---
 titulo: "Tranki 120"
 categoria: comics
-cliente: ""
-anio: ""
+cliente: "Fondo de Ojos"
+anio: 2024
 rol: "Manga"
 portada: "/img/proyectos/tranki-120/portada.jpg"
 galeria:
