@@ -717,7 +717,7 @@ ul { list-style: none; }
   padding-top: calc(36 * var(--u));
 }
 .contacto-hero__arte { padding-top: calc(40 * var(--u)); }
-.contacto-hero__arte img { width: 100%; height: auto; aspect-ratio: 1443 / 1118; object-fit: cover; }
+.contacto-hero__arte img { width: 100%; height: auto; aspect-ratio: 586 / 378; object-fit: cover; object-position: 50% 8%; }
 .contacto-hero__arte p { margin-top: calc(19 * var(--u)); font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--gris); }
 
 .mail-grande {
@@ -1011,7 +1011,7 @@ ul { list-style: none; }
   .work-intro__titulo--categoria { font-size: 19vw; }
   .categoria__ver { display: block; margin: 4px 0 0; }
   .manifiesto--inicio .manifiesto__titulo { font-size: clamp(52px, 15vw, 130px); }
-  .idioma-es .contacto-hero__titulo { font-size: 25vw; line-height: .82; }
+  .idioma-es .contacto-hero__titulo { font-size: 18.5vw; line-height: .86; }
   .idioma-es .franja-about__titulo { font-size: 60px; }
   .proyecto-card__img { height: 56vw; }
   .proyecto-card__titulo { font-size: 32px; }

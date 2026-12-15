@@ -74,6 +74,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("esExterno", (url) => /^https?:\/\//.test(String(url ?? "")));
 
   eleventyConfig.addGlobalData("idiomas", IDIOMAS);
+  // Versión de cada publicación: obliga a los navegadores a bajar los estilos y scripts nuevos
+  eleventyConfig.addGlobalData("version", String(Date.now()));
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

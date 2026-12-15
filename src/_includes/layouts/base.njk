@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="es" href="{{ page.url if lang == 'es' else (page.url | alterna(lang)) }}">
   <link rel="icon" href="/img/comun/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v={{ version }}">
 </head>
 <body class="pagina-{{ activo or 'inicio' }} idioma-{{ lang }}">
   <a class="saltar" href="#contenido">{{ t.saltar }}</a>
@@ -23,7 +23,7 @@
   <main id="contenido">
     {{ content | safe }}
   </main>
-  <script src="/js/main.js" defer></script>
-  {% if cursor_lapiz or site.cursor_lapiz %}<script src="/js/cursor-lapiz.js" defer></script>{% endif %}
+  <script src="/js/main.js?v={{ version }}" defer></script>
+  {% if cursor_lapiz or site.cursor_lapiz %}<script src="/js/cursor-lapiz.js?v={{ version }}" defer></script>{% endif %}
 </body>
 </html>
