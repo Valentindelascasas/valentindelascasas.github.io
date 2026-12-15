@@ -492,7 +492,7 @@ ul { list-style: none; }
   margin-top: calc(55 * var(--u));
   overflow: hidden;
 }
-.franja-about__fondo { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.franja-about__fondo { width: 100%; height: 100%; object-fit: cover; object-position: 86% 50%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .franja-about:hover .franja-about__fondo { transform: scale(1.03); }
 /* Velo negro para que el título se lea sobre la ilustración */
 .franja-about::after {
@@ -503,7 +503,23 @@ ul { list-style: none; }
   transition: opacity .4s;
 }
 .franja-about:hover::after { opacity: .8; }
+.franja-about { container-type: size; }
 .franja-about__titulo, .franja-about__retrato { z-index: 1; }
+/* El retrato va dentro del círculo interno del CD de la ilustración.
+   Las medidas salen de la imagen (2576 × 751): centro en 85,64 % / 46,74 %, diámetro 9,16 % del ancho.
+   --img: ancho con que se dibuja la imagen (object-fit: cover), --px: posición horizontal del recorte. */
+.franja-about__retrato {
+  --img: max(100cqw, 100cqh * 3.4301);
+  --px: .86;
+  --d: calc(var(--img) * .0916);
+  position: absolute;
+  left: calc((100cqw - var(--img)) * var(--px) + var(--img) * .8564 - var(--d) / 2);
+  top: calc(50cqh + (.4674 - .5) * var(--img) / 3.4301 - var(--d) / 2);
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  object-fit: cover;
+}
 .franja-about__titulo {
   position: absolute;
   left: calc(68 * var(--u));
@@ -513,15 +529,6 @@ ul { list-style: none; }
   font-size: calc(134.333 * var(--u));
   line-height: 1;
   color: var(--hueso);
-}
-.franja-about__retrato {
-  position: absolute;
-  left: calc(1114 * var(--u));
-  top: calc(65 * var(--u));
-  width: calc(217 * var(--u));
-  height: calc(217 * var(--u));
-  border-radius: 50%;
-  object-fit: cover;
 }
 
 /* ─── Banda de contacto (inicio, proyectos) ────────────────── */
@@ -964,7 +971,6 @@ ul { list-style: none; }
 
   .franja-about { height: 300px; margin-top: 32px; }
   .franja-about__titulo { left: var(--margen); top: 20px; font-size: 72px; }
-  .franja-about__retrato { left: auto; right: var(--margen); top: auto; bottom: 24px; width: 130px; height: 130px; }
 
   .banda-contacto { height: 240px; margin-top: 32px; }
   .banda-contacto__img { width: 100%; height: 100%; top: 0; left: 0; object-fit: cover; object-position: 88% 50%; }
