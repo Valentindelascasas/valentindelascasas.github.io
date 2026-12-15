@@ -2,6 +2,10 @@
 {% set catNombre = d.categoria | catNombre(categorias, lang) %}
 {% set catIndice = d.categoria | catIndice(categorias) %}
 {% set titulo = d | campo('titulo', lang) %}
+{# Imagen principal: la indicada en el proyecto, o la primera de la galería. La galería de abajo muestra el resto. #}
+{% set principal = d.imagen_principal or (d.galeria[0] if d.galeria and d.galeria.length else d.portada) %}
+{% set resto = [] %}
+{% for img in d.galeria or [] %}{% if img != principal %}{% set resto = (resto.push(img), resto) %}{% endif %}{% endfor %}
 
 <section class="manifiesto">
   <div class="manifiesto__texto">
@@ -16,6 +20,11 @@
 
 
 <section class="proyecto-info">
+  {% if principal %}
+  <figure class="proyecto-info__imagen">
+    <img src="{{ principal }}" alt="{{ titulo }}" loading="lazy">
+  </figure>
+  {% endif %}
   <div class="proyecto-info__datos">
     <p class="proyecto-info__titulo">{{ titulo }}</p>
     {% if d.cliente or d.anio %}<p>{{ [d | campo('cliente', lang) | mayus, d.anio] | select | join(' / ') }}</p>{% endif %}
@@ -27,11 +36,11 @@
   </div>
 </section>
 
-{% if d.galeria and d.galeria.length %}
-<section class="galeria" aria-label="{{ t.galeria }}" {% if d.galeria.length == 1 %}data-una{% endif %}>
+{% if resto.length %}
+<section class="galeria" aria-label="{{ t.galeria }}" {% if resto.length == 1 %}data-una{% endif %}>
   <div class="galeria__pista" tabindex="0">
-    {% for img in d.galeria %}
-    <figure class="galeria__item{% if d.galeria.length == 1 %} galeria__item--unica{% endif %}" style="margin:0">
+    {% for img in resto %}
+    <figure class="galeria__item{% if resto.length == 1 %} galeria__item--unica{% endif %}" style="margin:0">
       <img src="{{ img }}" alt="{{ titulo }} — {{ loop.index }}" loading="lazy">
     </figure>
     {% endfor %}

@@ -5,6 +5,7 @@ cliente: "Fondo de Ojos"
 anio: 2024
 rol: "Manga"
 portada: "/img/proyectos/tranki-120/portada.jpg"
+imagen_principal: "/img/proyectos/tranki-120/01.jpg"
 galeria:
   - "/img/proyectos/tranki-120/01.jpg"
   - "/img/proyectos/tranki-120/pagina-01.jpg"

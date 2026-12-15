@@ -40,6 +40,7 @@ content:
             - { value: "", label: "Recortar para llenar (normal)" }
             - { value: contener, label: "Mostrar completa sobre fondo oscuro" }
       - { name: etiqueta, label: "Etiqueta sobre la portada (ej. REFERENCE ART)", type: string }
+      - { name: imagen_principal, label: "Imagen principal (al lado del texto, formato A4 apaisado). Si queda vacía se usa la primera de la galería", type: image }
       - { name: galeria, label: "Galería (imágenes dentro del proyecto)", type: image, list: true }
       - { name: encabezado, label: "Título grande alternativo (opcional)", type: string }
       - { name: personaje, label: "Ilustración junto al título (opcional)", type: image }

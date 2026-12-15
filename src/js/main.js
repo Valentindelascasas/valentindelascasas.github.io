@@ -59,6 +59,11 @@ document.querySelectorAll(".galeria").forEach((galeria) => {
     else if (dir < 0 && pista.scrollLeft <= 0) pista.scrollTo({ left: fin, behavior: "smooth" });
     else pista.scrollBy({ left: dir * paso, behavior: "smooth" });
   };
+  // Sin flechas si todas las imágenes ya entran en pantalla
+  const revisar = () => galeria.toggleAttribute("data-una", pista.scrollWidth <= pista.clientWidth + 2);
+  addEventListener("load", revisar); addEventListener("resize", revisar);
+  pista.querySelectorAll("img").forEach((im) => im.addEventListener("load", revisar));
+  revisar();
   galeria.querySelector(".galeria__flecha--izq")?.addEventListener("click", () => mover(-1));
   galeria.querySelector(".galeria__flecha--der")?.addEventListener("click", () => mover(1));
   pista.addEventListener("keydown", (e) => {
