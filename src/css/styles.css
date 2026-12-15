@@ -682,6 +682,9 @@ ul { list-style: none; }
 .pie-work .cta { font-weight: 400; font-size: calc(20 * var(--u)); height: auto; padding: calc(14 * var(--u)) calc(22 * var(--u)); }
 .pie-work__colofon { display: flex; justify-content: space-between; border-top: 1px solid var(--linea); padding-top: calc(18 * var(--u)); font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--gris-2); letter-spacing: .07em; }
 .pie-work__colofon a { color: var(--blanco); letter-spacing: .02em; }
+.redes { display: flex; gap: calc(20 * var(--u)); }
+.redes a { color: var(--blanco); text-decoration: underline; text-decoration-color: var(--linea-4); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+.redes a:hover { color: var(--bermellon); text-decoration-color: var(--bermellon); }
 
 /* ─── Contacto ─────────────────────────────────────────────── */
 

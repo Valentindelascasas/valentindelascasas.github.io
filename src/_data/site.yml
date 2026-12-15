@@ -34,7 +34,7 @@ ficha:
 
 # Redes (dejá vacío "" las que no uses)
 redes:
+  artstation: "https://www.artstation.com/valentindelascasas"
+  behance: "https://www.behance.net/valentindelascasas"
+  linkedin: "https://www.linkedin.com/in/valentindelascasas/"
   instagram: ""
-  artstation: ""
-  behance: ""
-  linkedin: ""

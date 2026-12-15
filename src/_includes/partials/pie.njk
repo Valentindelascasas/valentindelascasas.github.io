@@ -1,7 +1,7 @@
 {# Pie con fondo de ilustración (about y contacto).
    Variables: pie_variante = "contacto" | "about" #}
 <footer class="pie pie--{{ pie_variante }}">
-  <img class="pie__fondo" src="/img/comun/pie-fondo.jpg" alt="" loading="lazy">
+  <img class="pie__fondo" src="/img/comun/pie-ilustracion.jpg" alt="" loading="lazy">
   <div class="pie__contenido">
     {% if pie_variante == "contacto" %}
       <p class="pie__grande">{{ t.pie_contacto | safe }}</p>
@@ -19,6 +19,7 @@
   </div>
   <div class="pie__colofon">
     <span>{{ site.nombre }} /</span>
+    <span class="redes">{% for nombre, url in site.redes %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ {'artstation':'ArtStation','behance':'Behance','linkedin':'LinkedIn','instagram':'Instagram'}[nombre] or nombre }}</a>{% endif %}{% endfor %}</span>
     <span>{% if pie_variante == "contacto" %}{{ site.ficha.practica | tr(lang) }}{% else %}{{ site.ficha.ubicacion | tr(lang) | mayus }} / {{ site.ficha.medios | tr(lang) | mayus }}{% endif %}</span>
   </div>
 </footer>

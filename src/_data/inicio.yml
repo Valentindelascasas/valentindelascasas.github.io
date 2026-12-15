@@ -97,5 +97,5 @@ servicios:
 
 # Franja "ABOUT"
 about:
-  fondo: "/img/inicio/about-fondo.jpg"
+  fondo: "/img/inicio/about-ilustracion.jpg"
   retrato: "/img/inicio/about-retrato.png"

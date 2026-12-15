@@ -1,7 +1,7 @@
 ---
 # Oculto hasta tener imágenes. Para mostrarlo: borrá la línea "oculto: true".
 oculto: true
-titulo: "Kenzu"
+titulo: "Kenzu: Shadow and Light"
 categoria: videogames
 cliente: "Lambda Forge"
 anio: 2025
