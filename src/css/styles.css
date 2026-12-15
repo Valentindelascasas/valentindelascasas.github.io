@@ -717,7 +717,7 @@ ul { list-style: none; }
   padding-top: calc(36 * var(--u));
 }
 .contacto-hero__arte { padding-top: calc(40 * var(--u)); }
-.contacto-hero__arte img { width: 100%; aspect-ratio: 586 / 378.16; object-fit: cover; }
+.contacto-hero__arte img { width: 100%; height: auto; aspect-ratio: 1443 / 1118; object-fit: cover; }
 .contacto-hero__arte p { margin-top: calc(19 * var(--u)); font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--gris); }
 
 .mail-grande {
