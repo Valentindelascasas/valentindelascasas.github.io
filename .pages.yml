@@ -29,6 +29,7 @@ content:
             - { value: visual-arts, label: Visual Arts }
       - { name: cliente, label: "Cliente / editorial / estudio", type: string }
       - { name: anio, label: Año, type: number }
+      - { name: formato, label: "Formato (ej: Manga), aparece arriba del rol", type: string }
       - { name: rol, label: "Tu rol, en inglés (ej. Lead Concept Art)", type: string }
       - { name: rol_es, label: "Tu rol, en español (opcional)", type: string }
       - { name: portada, label: "Imagen de portada (la que se ve en Work)", type: image, required: true }

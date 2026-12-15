@@ -28,6 +28,7 @@
   <div class="proyecto-info__datos">
     <p class="proyecto-info__titulo">{{ titulo }}</p>
     {% if d.cliente or d.anio %}<p>{{ [d | campo('cliente', lang) | mayus, d.anio] | select | join(' / ') }}</p>{% endif %}
+    {% if d.formato %}<p class="proyecto-info__rol">{{ d | campo('formato', lang) }}</p>{% endif %}
     {% if d.rol %}<p class="proyecto-info__rol">{{ d | campo('rol', lang) }}</p>{% endif %}
     <div class="proyecto-info__texto">
       {% if lang == 'es' and d.texto_es %}{{ d.texto_es | md | safe }}{% else %}{{ p.content | safe }}{% endif %}

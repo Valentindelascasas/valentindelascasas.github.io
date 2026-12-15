@@ -3,7 +3,9 @@ titulo: "Grimorio"
 categoria: comics
 cliente: "Fondo de Ojos"
 anio: 2026
-rol: "Manga"
+formato: "Manga"
+rol: "Script & art"
+rol_es: "Guion y dibujo"
 portada: "/img/proyectos/grimorio/portada.jpg"
 galeria:
   - "/img/proyectos/grimorio/01.jpg"

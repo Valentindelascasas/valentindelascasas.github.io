@@ -3,7 +3,9 @@ titulo: "Tranki 120"
 categoria: comics
 cliente: "Fondo de Ojos"
 anio: 2024
-rol: "Manga"
+formato: "Manga"
+rol: "Script & art"
+rol_es: "Guion y dibujo"
 portada: "/img/proyectos/tranki-120/portada.jpg"
 imagen_principal: "/img/proyectos/tranki-120/01.jpg"
 galeria:
