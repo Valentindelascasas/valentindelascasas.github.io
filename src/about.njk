@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+activo: about
+titulo_pagina: About
+permalink: /about/
+---
+<section class="about-hero">
+  <p class="about-hero__volanta">03 / ABOUT — {{ site.nombre | mayus }}</p>
+  <h1 class="about-hero__nombre" aria-label="{{ site.nombre }}">VALENTIN<br>DE LAS CASAS</h1>
+  <img class="about-hero__estrella" src="/img/comun/estrella-about.svg" alt="" aria-hidden="true">
+  <img class="about-hero__retrato" src="/img/about/retrato.jpg" alt="Portrait of {{ site.nombre }}" width="332" height="504">
+  <p class="about-hero__rol">{{ site.ficha.practica }}</p>
+  <p class="about-hero__meta mono gris">{{ site.ficha.ubicacion | mayus }}<br>{{ site.ficha.medios | mayus }}</p>
+</section>
+
+<nav class="cv-indice" aria-label="CV sections">
+  {% for s in trayectoria %}
+  <a href="#cv-{{ loop.index }}"><span class="num">{{ loop.index | dosDigitos }}</span><span class="tit">{{ s.seccion }}</span></a>
+  {% endfor %}
+</nav>
+
+<section class="cv">
+  <div class="cv__cabeza">
+    <h2 class="cv__titulo">TRAYECTORIA</h2>
+    <p class="mono gris">CV / 2010—2026<br>PUBLICACIONES, EXHIBICIONES,<br>VIDEOJUEGOS Y ANIMACION.</p>
+  </div>
+  <div class="cv__columnas">
+    {% for lado in ["izquierda", "derecha"] %}
+    <div class="cv__col">
+      {% for s in trayectoria %}{% if s.columna == lado %}
+      <div class="cv__seccion" id="cv-{{ loop.index }}">
+        <div class="cv__seccion-cabeza"><span class="num">{{ loop.index | dosDigitos }}</span><h3>{{ s.seccion }}</h3></div>
+        {% for e in s.entradas %}
+        <div class="cv__entrada">
+          <span class="cv__anio">{{ e.anio }}</span>
+          <div>
+            <p class="cv__entrada-tit">{{ e.titulo }}</p>
+            {% if e.detalle %}<p class="cv__entrada-det">{{ e.detalle }}</p>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% set pie_variante = "about" %}
+{% include "partials/pie.njk" %}

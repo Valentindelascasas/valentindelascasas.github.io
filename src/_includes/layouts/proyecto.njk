@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+activo: work
+---
+{% set catNombre = categoria | catNombre(categorias) %}
+{% set catIndice = categoria | catIndice(categorias) %}
+
+<section class="manifiesto">
+  <div class="manifiesto__texto">
+    <p class="manifiesto__volanta">{{ catIndice | dosDigitos }} / {{ catNombre | mayus }} — {{ cliente | mayus }}{% if anio %} / {{ anio }}{% endif %}</p>
+    <h1 class="manifiesto__titulo">{{ encabezado or titulo }}</h1>
+  </div>
+  <div class="manifiesto__arte" aria-hidden="true">
+    <img class="manifiesto__personaje" src="{{ personaje or '/img/comun/personaje.png' }}" alt="" width="520" height="512">
+    <img class="manifiesto__estrella" src="/img/comun/estrella.svg" alt="">
+  </div>
+</section>
+
+<div class="cinta cinta--imagen" aria-hidden="true">
+  <div class="cinta__pista">
+    <img src="/img/comun/cinta-proyectos.png" alt=""><img src="/img/comun/cinta-proyectos.png" alt="">
+    <img src="/img/comun/cinta-proyectos.png" alt=""><img src="/img/comun/cinta-proyectos.png" alt="">
+  </div>
+</div>
+
+<section class="proyecto-info">
+  <div class="proyecto-info__datos">
+    <p class="proyecto-info__titulo">{{ titulo }}</p>
+    <p>{{ cliente | mayus }}{% if anio %} / {{ anio }}{% endif %}</p>
+    {% if rol %}<p class="proyecto-info__rol">{{ rol }}</p>{% endif %}
+    <div class="proyecto-info__texto">{{ content | safe }}</div>
+    <a class="proyecto-info__volver" href="/work/#{{ categoria }}">← BACK TO {{ catNombre | mayus }}</a>
+  </div>
+</section>
+
+{% if galeria and galeria.length %}
+<section class="galeria" aria-label="Gallery" {% if galeria.length == 1 %}data-una{% endif %}>
+  <div class="galeria__pista" tabindex="0">
+    {% for img in galeria %}
+    <figure class="galeria__item{% if galeria.length == 1 %} galeria__item--unica{% endif %}" style="margin:0">
+      <img src="{{ img }}" alt="{{ titulo }} — {{ loop.index }}" loading="lazy">
+    </figure>
+    {% endfor %}
+  </div>
+  <button class="galeria__flecha galeria__flecha--izq" type="button" aria-label="Previous image">←</button>
+  <button class="galeria__flecha galeria__flecha--der" type="button" aria-label="Next image">→</button>
+</section>
+{% endif %}
+
+{% include "partials/banda-contacto.njk" %}

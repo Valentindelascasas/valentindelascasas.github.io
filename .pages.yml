@@ -1,0 +1,67 @@
+# Configuración del editor visual Pages CMS (https://app.pagescms.org)
+# Permite editar proyectos, textos e imágenes con formularios, sin tocar código.
+
+media:
+  input: src/img
+  output: /img
+
+content:
+  - name: proyectos
+    label: Proyectos
+    type: collection
+    path: src/proyectos
+    filename: "{primary}.md"
+    view:
+      fields: [titulo, categoria, anio]
+      primary: titulo
+      sort: [orden, anio]
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - name: categoria
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values:
+            - { value: comics, label: Comics }
+            - { value: videogames, label: Videogames }
+            - { value: animations, label: Animations }
+      - { name: cliente, label: "Cliente / editorial / estudio", type: string }
+      - { name: anio, label: Año, type: number }
+      - { name: rol, label: "Tu rol (ej. Lead Concept Art)", type: string }
+      - { name: portada, label: "Imagen de portada (la que se ve en Work)", type: image, required: true }
+      - name: portada_ajuste
+        label: Ajuste de la portada
+        type: select
+        options:
+          values:
+            - { value: "", label: "Recortar para llenar (normal)" }
+            - { value: contener, label: "Mostrar completa sobre fondo oscuro" }
+      - { name: etiqueta, label: "Etiqueta sobre la portada (ej. REFERENCE ART)", type: string }
+      - { name: galeria, label: "Galería (imágenes dentro del proyecto)", type: image, list: true }
+      - { name: encabezado, label: "Título grande alternativo (opcional)", type: string }
+      - { name: personaje, label: "Ilustración junto al título (opcional)", type: image }
+      - { name: orden, label: "Orden (menor = primero)", type: number }
+      - { name: oculto, label: "Ocultar del sitio", type: boolean }
+      - { name: body, label: Descripción, type: rich-text }
+
+  - name: site
+    label: Datos generales
+    type: file
+    path: src/_data/site.yml
+    format: yaml
+    fields:
+      - { name: nombre, label: Nombre, type: string }
+      - { name: descripcion, label: "Descripción (para Google y redes)", type: text }
+      - { name: email, label: Email, type: string }
+      - { name: fondo_de_ojos_url, label: "Link de Fondo de Ojos", type: string }
+      - name: ficha
+        label: Franja de datos
+        type: object
+        fields:
+          - { name: practica, label: Práctica, type: string }
+          - { name: medios, label: Medios, type: string }
+          - { name: ubicacion, label: Ubicación, type: string }
+          - { name: disponible, label: "Disponible para trabajar", type: boolean }
+          - { name: texto_disponible, label: "Texto si está disponible", type: string }
+          - { name: texto_no_disponible, label: "Texto si no está disponible", type: string }

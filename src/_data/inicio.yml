@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────────
+#  PÁGINA DE INICIO
+# ─────────────────────────────────────────────────────────────
+
+# Proyecto grande de portada (la imagen gigante de arriba)
+portada:
+  imagen: "/img/inicio/hero.jpg"
+  etiqueta: "COMIX / 2026"
+  titulo_linea1: "MISSING"
+  titulo_linea2: "NUMBER"
+  link: "/proyectos/missing-number/"
+  bajada: "An illustrated study in isolation and motion."
+  dato1_titulo: "MEDIUM"
+  dato1: "Ink on paper / Risograph"
+  dato2_titulo: "PUBLISHER"
+  dato2: "Éditions Terrain"
+
+# Bloque "ART IN MOTION"
+manifiesto:
+  volanta: "01—08 / IMAGE-MAKING WITHOUT STANDING STILL"
+  linea1: "ART IN"
+  linea2: "MOTION"
+  personaje: "/img/comun/personaje.png"
+
+# Grilla de 8 obras. Cada una puede tener un link a un proyecto (o dejar link: "").
+# Las posiciones están fijas por el diseño: 1 = panorámica grande, 2 y 3 = abajo de la 1,
+# 4 = vertical alta, 5 = apaisada chica, 6 = logo, 7 = grande, 8 = detalle.
+obras:
+  - imagen: "/img/inicio/obra-1.jpg"
+    titulo: "Ink City"
+    link: "/proyectos/ink-city/"
+  - imagen: "/img/inicio/obra-2.jpg"
+    titulo: "Flower Studies"
+    link: ""
+  - imagen: "/img/inicio/obra-3.jpg"
+    titulo: "The Wanderer"
+    link: "/proyectos/tejito/"
+  - imagen: "/img/inicio/obra-4.jpg"
+    titulo: "After Hours"
+    link: "/proyectos/hokus/"
+  - imagen: "/img/inicio/obra-5.jpg"
+    titulo: "Golden Hour"
+    link: ""
+  - imagen: "/img/inicio/obra-6.jpg"
+    titulo: "Fondo de Ojos"
+    link: ""
+  - imagen: "/img/inicio/obra-7.jpg"
+    titulo: "Character Ensemble"
+    link: ""
+  - imagen: "/img/inicio/obra-8.jpg"
+    titulo: "Close Encounter"
+    link: ""
+
+# Bloque de servicios (imagen + botones que llevan a cada categoría)
+servicios:
+  imagen: "/img/inicio/servicios.jpg"
+  botones:
+    - texto: "COMICS"
+      link: "/work/#comics"
+    - texto: "VIDEOGAMES"
+      link: "/work/#videogames"
+    - texto: "ANIMATION"
+      link: "/work/#animations"
+
+# Franja "ABOUT"
+about:
+  fondo: "/img/inicio/about-fondo.jpg"
+  retrato: "/img/inicio/about-retrato.png"

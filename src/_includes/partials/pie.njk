@@ -1,0 +1,24 @@
+{# Pie con fondo de ilustración (about y contacto).
+   Variables: pie_variante = "contacto" | "about" #}
+<footer class="pie pie--{{ pie_variante }}">
+  <img class="pie__fondo" src="/img/comun/pie-fondo.jpg" alt="" loading="lazy">
+  <div class="pie__contenido">
+    {% if pie_variante == "contacto" %}
+      <p class="pie__grande">STOP LURKING,<br>LET’S WORK TOGETHER!</p>
+      <p class="mono pie__lado">INK, PRINT &amp; DIGITAL.<br>BUENOS AIRES → EVERYWHERE.</p>
+    {% else %}
+      <div>
+        <p class="mono gris">FOR YOUR NEXT PROJECT — OR YOUR NEXT TEAM</p>
+        <p class="pie__grande pie__grande--chico">LET’S MAKE<br>SOMETHING MOVE.</p>
+      </div>
+      <div class="pie__acciones">
+        <a class="cta" href="/contact/">Get in touch →</a>
+        <a class="pie__mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </div>
+    {% endif %}
+  </div>
+  <div class="pie__colofon">
+    <span>{{ site.nombre }} /</span>
+    <span>{% if pie_variante == "contacto" %}{{ site.ficha.practica }}{% else %}{{ site.ficha.ubicacion | mayus }} / {{ site.ficha.medios | mayus }}{% endif %}</span>
+  </div>
+</footer>

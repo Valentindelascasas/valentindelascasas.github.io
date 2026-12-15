@@ -1,0 +1,50 @@
+<header class="cabecera">
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="/">
+      <span class="marca__bloque" aria-hidden="true"></span>
+      <span class="marca__nombre">{{ site.nombre_linea1 }}<br>{{ site.nombre_linea2 }}</span>
+    </a>
+
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu" type="button">
+      <span class="sr">Menu</span><span class="nav__toggle-barras" aria-hidden="true"></span>
+    </button>
+
+    <ul class="nav__links" id="menu">
+      <li class="nav__item nav__item--work">
+        <a href="/work/" class="{% if activo == 'work' %}es-activo{% endif %}">Work<span class="nav__caret" aria-hidden="true">⌃</span></a>
+        <div class="desplegable">
+          <p class="desplegable__titulo">WORK / BROWSE BY CATEGORY</p>
+          {% for cat in categorias %}
+          <a class="desplegable__item" href="/work/#{{ cat.id }}">
+            <span class="num">{{ loop.index | dosDigitos }}</span>
+            <span class="desplegable__nombre">{{ cat.nombre }}</span>
+            <span class="flecha" aria-hidden="true">↘</span>
+          </a>
+          {% endfor %}
+        </div>
+      </li>
+      <li class="nav__item"><a href="{{ site.fondo_de_ojos_url }}" {% if site.fondo_de_ojos_url.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>Fondo de Ojos</a></li>
+      <li class="nav__item"><a href="/about/" class="{% if activo == 'about' %}es-activo{% endif %}">About</a></li>
+      <li class="nav__item"><a href="/contact/" class="{% if activo == 'contact' %}es-activo{% endif %}">Contact</a></li>
+    </ul>
+
+    <span class="idioma" aria-label="Language: English">EN <span aria-hidden="true">⌄</span></span>
+  </nav>
+
+  {% if not sin_ficha %}
+  <dl class="ficha">
+    <div class="ficha__celda ficha__celda--practica">
+      <dt>PRACTICE</dt><dd>{{ site.ficha.practica }}</dd>
+    </div>
+    <div class="ficha__celda ficha__celda--medios">
+      <dt>MEDIUMS</dt><dd>{{ site.ficha.medios }}</dd>
+    </div>
+    <div class="ficha__celda ficha__celda--ubicacion">
+      <dt>BASED IN</dt><dd>{{ site.ficha.ubicacion }}</dd>
+    </div>
+    <div class="ficha__celda ficha__celda--disponible">
+      <dt>OPEN TO WORK</dt><dd>{% if site.ficha.disponible %}{{ site.ficha.texto_disponible }}{% else %}{{ site.ficha.texto_no_disponible }}{% endif %}</dd>
+    </div>
+  </dl>
+  {% endif %}
+</header>

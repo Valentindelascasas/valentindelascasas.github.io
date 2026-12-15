@@ -1,0 +1,125 @@
+# ─────────────────────────────────────────────────────────────
+#  TRAYECTORIA (CV) — página "About"
+#  Para sumar una entrada, copiá un bloque de 3 líneas (- anio / titulo / detalle)
+#  y pegalo dentro de la sección que corresponda. "detalle" es opcional.
+#  columna: izquierda o derecha (dónde aparece la sección en pantallas grandes)
+# ─────────────────────────────────────────────────────────────
+
+- seccion: "PUBLICACIONES"
+  columna: izquierda
+  entradas:
+    - anio: 2026
+      titulo: "<<Grimorio>>"
+      detalle: "Fondo de Ojos"
+    - anio: 2026
+      titulo: "<<Pintor de Flores>>"
+      detalle: "Fondo de Ojos"
+    - anio: 2024
+      titulo: "<<Unlimited Udo>>"
+      detalle: "Pesto Comics"
+    - anio: 2024
+      titulo: "<<DEMO>>"
+      detalle: "Deriva"
+    - anio: 2023
+      titulo: "<<Seeds of Aye>>"
+      detalle: "Sama"
+    - anio: 2023
+      titulo: "<<Vanpiro Esiten>>"
+      detalle: "Webcomic Mutante"
+    - anio: 2023
+      titulo: "<<Missing Number>>"
+      detalle: "Strangers Publishing"
+    - anio: 2022
+      titulo: "<<Ketsuban>>"
+      detalle: "Estudio Mafia"
+    - anio: 2018
+      titulo: "<<Troyano>>"
+      detalle: "Bestia Suelta"
+    - anio: 2018
+      titulo: "<<Dialap Astral>>"
+      detalle: "Fierro"
+    - anio: 2017
+      titulo: "<<Megaverso>>"
+      detalle: "Mitomante-Ronin"
+    - anio: 2016
+      titulo: "<<Super Roboto YA!>>"
+      detalle: "Viñeta Uno"
+    - anio: 2015
+      titulo: "<<Los Limites>>"
+      detalle: "Viñeta Uno"
+
+- seccion: "VIDEOJUEGOS"
+  columna: izquierda
+  entradas:
+    - anio: 2026
+      titulo: "<<Tejito>>"
+      detalle: "Lambda Forge - Lead Concept Art"
+    - anio: 2026
+      titulo: "<<Hokus>>"
+      detalle: "Lambda Forge - Lead Concept Art"
+    - anio: 2024
+      titulo: "<<Otobi>>"
+      detalle: "Lambda Forge - Lead Concept Art"
+    - anio: 2025
+      titulo: "<<Kenzu>>"
+      detalle: "Lambda Forge - Lead Concept Art"
+    - anio: 2024
+      titulo: "<<Champions of Mirra>>"
+      detalle: "Lambda Forge - Concept Art"
+    - anio: 2024
+      titulo: "<<Tournament Ark>>"
+      detalle: "Faws - Concept art"
+
+- seccion: "EXHIBICIONES Y PREMIOS"
+  columna: derecha
+  entradas:
+    - anio: 2025
+      titulo: "<<Los Infernales>>"
+      detalle: "Casa Eterno. Muestra colectiva."
+    - anio: 2024
+      titulo: "<<Las Flores del Mal>>"
+      detalle: "Casa Moco. Muestra Individual"
+    - anio: 2020
+      titulo: "Ganador de Beca Creación del FNA"
+    - anio: 2019
+      titulo: "Ganador de Beca Creación del FNA"
+    - anio: 2019
+      titulo: "<<Proyecto Tachito>>"
+      detalle: "Trash Instruments. Strummer. Muestra Colectiva"
+    - anio: 2019
+      titulo: "<<Circuito Ardiente>>"
+      detalle: "Panda Rojo. Casa Dasein, La Gran Jaime. Artista Residente. Muestras colectivas."
+    - anio: 2018
+      titulo: "<<Las Orillas>>"
+      detalle: "Museo de la Cárcova. Residencia de investigación y producción de obra situada"
+    - anio: 2010
+      titulo: "<<Continental SDRAM>>"
+      detalle: "CCM LODO. Muestra Colectiva"
+    - anio: 2016
+      titulo: "<<Animo Baobab>>"
+      detalle: "POMO. Muestra Individual"
+    - anio: 2016
+      titulo: "<<Proyecto arte compartido>>"
+      detalle: "Escuela del Sol. Muestra Colectiva."
+    - anio: 2014
+      titulo: "<<IMPROMPTU>>"
+      detalle: "Fundacion PROA - Ayudante voluntario de Cai Guo-Qiang"
+    - anio: 2012
+      titulo: "<<Guatambú>>"
+      detalle: "UP - Espacio Cabrera"
+
+- seccion: "ANIMACION"
+  columna: derecha
+  entradas:
+    - anio: 2026
+      titulo: "<<Elena Silver>>"
+      detalle: "MIXTA. Concept Art"
+    - anio: 2026
+      titulo: "<<El Cuarto de Nico - Cuarteto de Nos>>"
+      detalle: "MIXTA. Storyboard"
+    - anio: 2024
+      titulo: "<<Kinderland>>"
+      detalle: "MIXTA. Storyboard"
+    - anio: 2025
+      titulo: "<<Jet Set - Emilia mp3 Tour>>"
+      detalle: "MIXTA. Storyboard"

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if titulo_pagina %}{{ titulo_pagina }} — {% endif %}{{ site.nombre }}</title>
+  <meta name="description" content="{{ descripcion or site.descripcion }}">
+  <meta property="og:title" content="{% if titulo_pagina %}{{ titulo_pagina }} — {% endif %}{{ site.nombre }}">
+  <meta property="og:description" content="{{ descripcion or site.descripcion }}">
+  {% if imagen_social %}<meta property="og:image" content="{{ imagen_social }}">{% endif %}
+  <link rel="icon" href="/img/comun/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="pagina-{{ activo or 'inicio' }}">
+  <a class="saltar" href="#contenido">Skip to content</a>
+  {% include "partials/header.njk" %}
+  <main id="contenido">
+    {{ content | safe }}
+  </main>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

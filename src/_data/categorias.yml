@@ -1,0 +1,9 @@
+# Categorías de trabajo. El "id" es el que usás en cada proyecto (categoria: comics).
+# Podés cambiar el nombre visible o agregar una categoría nueva copiando un bloque.
+
+- id: comics
+  nombre: "Comics"
+- id: videogames
+  nombre: "Videogames"
+- id: animations
+  nombre: "Animations"

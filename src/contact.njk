@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+activo: contact
+titulo_pagina: Contact
+permalink: /contact/
+---
+<section class="contacto-hero">
+  <p class="contacto-hero__volanta">04 / CONTACT — LET’S START SOMETHING</p>
+  <h1 class="contacto-hero__titulo">LET’S<br>TALK.</h1>
+  <div class="contacto-hero__arte">
+    <img src="/img/contacto/triptico.jpg" alt="Three red illustrated panels" width="586" height="378">
+    <p>A NEW WORLD STARTS WITH A CONVERSATION.</p>
+  </div>
+  <a class="mail-grande" href="mailto:{{ site.email }}">
+    <span class="mono">FOR YOUR NEXT PROJECT — OR YOUR NEXT TEAM</span>
+    <span class="mail-grande__dir">{{ site.email }}</span>
+    <span class="mail-grande__flecha" aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<div class="cinta cinta--texto" aria-hidden="true">
+  <div class="cinta__pista">
+    <span>SAY HELLO  /  MAKE IT WEIRD  /  SAY HELLO  /  MAKE IT WEIRD  /  </span><span>SAY HELLO  /  MAKE IT WEIRD  /  SAY HELLO  /  MAKE IT WEIRD  /  </span>
+  </div>
+</div>
+
+<section class="consulta">
+  <div class="consulta__intro">
+    <p class="mono gris">01 / YOUR NEXT PROJECT</p>
+    <h2 class="consulta__titulo">HAVE A<br>STRANGE<br>IDEA?</h2>
+    <p class="consulta__bajada">A comic, a character, a whole new world. Tell me what you have in mind — let’s bring it to life.</p>
+    <div class="consulta__lugar">
+      <p class="mono gris">BASED IN {{ site.ficha.ubicacion | mayus }}</p>
+      <p>Working across multiple disciplines.</p>
+    </div>
+  </div>
+
+  <form class="form" id="form-consulta" data-email="{{ site.email }}">
+    <div class="form__campo">
+      <label for="f-nombre">YOUR NAME *</label>
+      <input id="f-nombre" name="nombre" required placeholder="What’s your name?" autocomplete="name">
+    </div>
+    <div class="form__campo">
+      <label for="f-email">EMAIL ADDRESS *</label>
+      <input id="f-email" name="email" type="email" required placeholder="you@studio.com" autocomplete="email">
+    </div>
+    <fieldset>
+      <legend>WHAT ARE WE MAKING?</legend>
+      <div class="form__opciones">
+        <label class="form__opcion"><input type="radio" name="tipo" value="Concept art" checked><span>Concept art</span></label>
+        <label class="form__opcion"><input type="radio" name="tipo" value="Comics / Illustration"><span>Comics / Illustration</span></label>
+        <label class="form__opcion"><input type="radio" name="tipo" value="Other"><span>Other</span></label>
+      </div>
+    </fieldset>
+    <div class="form__campo form__campo--ancho">
+      <label for="f-mensaje">TELL ME ABOUT YOUR PROJECT *</label>
+      <textarea id="f-mensaje" name="mensaje" required placeholder="The idea, the universe, the beautiful chaos…"></textarea>
+      <p class="form__ayuda">A few lines are enough to get started.</p>
+    </div>
+    <div class="form__campo">
+      <label for="f-presupuesto">BUDGET / OPTIONAL</label>
+      <input id="f-presupuesto" name="presupuesto" placeholder="A rough estimate">
+    </div>
+    <div class="form__campo">
+      <label for="f-plazo">TIMELINE / OPTIONAL</label>
+      <input id="f-plazo" name="plazo" placeholder="When are you thinking?">
+    </div>
+    <button class="form__enviar" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+    <p class="form__ayuda form__nota">Prefer email? The address above goes straight to me.</p>
+  </form>
+</section>
+
+{% set pie_variante = "contacto" %}
+{% include "partials/pie.njk" %}

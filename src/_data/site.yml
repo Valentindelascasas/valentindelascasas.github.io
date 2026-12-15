@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────
+#  DATOS GENERALES DEL SITIO
+#  Cambiá los textos de la derecha de los dos puntos.
+#  Si un texto tiene ":" o empieza con un símbolo, ponelo "entre comillas".
+# ─────────────────────────────────────────────────────────────
+
+nombre: "Valentin de las Casas"
+nombre_linea1: "VALENTIN DE"
+nombre_linea2: "LAS CASAS"
+descripcion: "Concept Artist, VisDev y Comic Artist en Buenos Aires. Comics, videojuegos y animación."
+email: "delascasasvalentin@gmail.com"
+
+# Link del menú "Fondo de Ojos" (puede ser tu Instagram, otra web, etc.)
+fondo_de_ojos_url: "https://www.instagram.com/"
+
+# Franja de datos debajo del menú
+ficha:
+  practica: "Concept Artist / VisDev / Comic Artist"
+  medios: "Ink, print & digital"
+  ubicacion: "Buenos Aires, AR"
+  disponible: true          # true = muestra "Available"; false = "Booked"
+  texto_disponible: "Available"
+  texto_no_disponible: "Booked"
+
+# Redes (dejá vacío "" las que no uses)
+redes:
+  instagram: ""
+  artstation: ""
+  behance: ""
+  linkedin: ""
