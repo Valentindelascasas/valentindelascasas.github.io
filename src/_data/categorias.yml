@@ -1,9 +1,16 @@
-# Categorías de trabajo. El "id" es el que usás en cada proyecto (categoria: comics).
-# Podés cambiar el nombre visible o agregar una categoría nueva copiando un bloque.
+# Categorías de trabajo. El "id" es el que usás en cada proyecto (categoria: comics)
+# y también la dirección de la página: /work/comics/
+# Para agregar una categoría nueva, copiá un bloque completo.
 
 - id: comics
-  nombre: "Comics"
+  nombre:
+    en: "Comics"
+    es: "Cómics"
 - id: videogames
-  nombre: "Videogames"
+  nombre:
+    en: "Videogames"
+    es: "Videojuegos"
 - id: animations
-  nombre: "Animations"
+  nombre:
+    en: "Animations"
+    es: "Animación"

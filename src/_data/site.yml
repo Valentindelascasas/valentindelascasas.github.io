@@ -2,25 +2,35 @@
 #  DATOS GENERALES DEL SITIO
 #  Cambiá los textos de la derecha de los dos puntos.
 #  Si un texto tiene ":" o empieza con un símbolo, ponelo "entre comillas".
+#  Los textos con "en:" y "es:" debajo se muestran según el idioma.
+#  Un texto suelto (sin en/es) se usa igual en los dos idiomas.
 # ─────────────────────────────────────────────────────────────
 
 nombre: "Valentin de las Casas"
 nombre_linea1: "VALENTIN DE"
 nombre_linea2: "LAS CASAS"
-descripcion: "Concept Artist, VisDev y Comic Artist en Buenos Aires. Comics, videojuegos y animación."
+descripcion:
+  en: "Concept Artist, VisDev and Comic Artist based in Buenos Aires. Comics, videogames and animation."
+  es: "Concept Artist, VisDev y Comic Artist en Buenos Aires. Cómics, videojuegos y animación."
 email: "delascasasvalentin@gmail.com"
 
-# Link del menú "Fondo de Ojos" (puede ser tu Instagram, otra web, etc.)
-fondo_de_ojos_url: "https://www.fondodeojos.com.ar"
+# Link del menú "Fondo de Ojos" (se abre en una pestaña nueva)
+fondo_de_ojos_url: "https://www.fondodeojos.com"
 
 # Franja de datos debajo del menú
 ficha:
   practica: "Concept Artist / VisDev / Comic Artist"
-  medios: "Ink, print & digital"
+  medios:
+    en: "Ink, print & digital"
+    es: "Tinta, impresión y digital"
   ubicacion: "Buenos Aires, AR"
   disponible: true          # true = muestra "Available"; false = "Booked"
-  texto_disponible: "Available"
-  texto_no_disponible: "Booked"
+  texto_disponible:
+    en: "Available"
+    es: "Disponible"
+  texto_no_disponible:
+    en: "Booked"
+    es: "Sin agenda"
 
 # Redes (dejá vacío "" las que no uses)
 redes:

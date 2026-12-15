@@ -1,0 +1,44 @@
+<section class="about-hero">
+  <p class="about-hero__volanta">{{ t.about_volanta }} {{ site.nombre | mayus }}</p>
+  <h1 class="about-hero__nombre" aria-label="{{ site.nombre }}">VALENTIN<br>DE LAS CASAS</h1>
+  <img class="about-hero__estrella" src="/img/comun/estrella-about.svg" alt="" aria-hidden="true">
+  <img class="about-hero__retrato" src="/img/about/retrato.jpg" alt="{{ t.about_retrato }} {{ site.nombre }}" width="332" height="504">
+  <p class="about-hero__rol">{{ site.ficha.practica | tr(lang) }}</p>
+  <p class="about-hero__meta mono gris">{{ site.ficha.ubicacion | tr(lang) | mayus }}<br>{{ site.ficha.medios | tr(lang) | mayus }}</p>
+</section>
+
+<nav class="cv-indice" aria-label="CV">
+  {% for s in trayectoria %}
+  <a href="#cv-{{ loop.index }}"><span class="num">{{ loop.index | dosDigitos }}</span><span class="tit">{{ s.seccion | tr(lang) }}</span></a>
+  {% endfor %}
+</nav>
+
+<section class="cv">
+  <div class="cv__cabeza">
+    <h2 class="cv__titulo">{{ t.cv_titulo }}</h2>
+    <p class="mono gris">{{ t.cv_bajada | safe }}</p>
+  </div>
+  <div class="cv__columnas">
+    {% for lado in ["izquierda", "derecha"] %}
+    <div class="cv__col">
+      {% for s in trayectoria %}{% if s.columna == lado %}
+      <div class="cv__seccion" id="cv-{{ loop.index }}">
+        <div class="cv__seccion-cabeza"><span class="num">{{ loop.index | dosDigitos }}</span><h3>{{ s.seccion | tr(lang) }}</h3></div>
+        {% for e in s.entradas %}
+        <div class="cv__entrada">
+          <span class="cv__anio">{{ e.anio }}</span>
+          <div>
+            <p class="cv__entrada-tit">{{ e.titulo | tr(lang) }}</p>
+            {% if e.detalle %}<p class="cv__entrada-det">{{ e.detalle | tr(lang) }}</p>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% set pie_variante = "about" %}
+{% include "partials/pie.njk" %}

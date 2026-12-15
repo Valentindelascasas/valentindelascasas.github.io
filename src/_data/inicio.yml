@@ -1,25 +1,41 @@
 # ─────────────────────────────────────────────────────────────
 #  PÁGINA DE INICIO
+#  Los textos con "en:" y "es:" se muestran según el idioma.
+#  Los links se escriben sin /es/: el sitio los ajusta solo.
 # ─────────────────────────────────────────────────────────────
 
 # Proyecto grande de portada (la imagen gigante de arriba)
 portada:
   imagen: "/img/inicio/hero.jpg"
-  etiqueta: "COMIX / 2026"
+  etiqueta: "COMIX / 2023"
   titulo_linea1: "MISSING"
   titulo_linea2: "NUMBER"
   link: "/proyectos/missing-number/"
-  bajada: "An illustrated study in isolation and motion."
-  dato1_titulo: "MEDIUM"
-  dato1: "Ink on paper / Risograph"
-  dato2_titulo: "PUBLISHER"
-  dato2: "Éditions Terrain"
+  bajada:
+    en: "An illustrated study in isolation and motion."
+    es: "Un estudio ilustrado sobre el aislamiento y el movimiento."
+  dato1_titulo:
+    en: "MEDIUM"
+    es: "TÉCNICA"
+  dato1:
+    en: "Ink on paper / Risograph"
+    es: "Tinta sobre papel / Risografía"
+  dato2_titulo:
+    en: "PUBLISHER"
+    es: "EDITORIAL"
+  dato2: "Strangers Publishing"
 
 # Bloque "ART IN MOTION"
 manifiesto:
-  volanta: "01—08 / IMAGE-MAKING WITHOUT STANDING STILL"
-  linea1: "ART IN"
-  linea2: "MOTION"
+  volanta:
+    en: "01—08 / IMAGE-MAKING WITHOUT STANDING STILL"
+    es: "01—08 / HACER IMÁGENES SIN QUEDARSE QUIETO"
+  linea1:
+    en: "ART IN"
+    es: "ARTE EN"
+  linea2:
+    en: "MOTION"
+    es: "MOVIMIENTO"
   personaje: "/img/comun/personaje.png"
 
 # Grilla de 8 obras. Cada una puede tener un link a un proyecto (o dejar link: "").
@@ -33,17 +49,17 @@ obras:
     titulo: "Flower Studies"
     link: ""
   - imagen: "/img/inicio/obra-3.jpg"
-    titulo: "The Wanderer"
+    titulo: "Tejito"
     link: "/proyectos/tejito/"
   - imagen: "/img/inicio/obra-4.jpg"
-    titulo: "After Hours"
+    titulo: "Hokus"
     link: "/proyectos/hokus/"
   - imagen: "/img/inicio/obra-5.jpg"
     titulo: "Golden Hour"
     link: ""
   - imagen: "/img/inicio/obra-6.jpg"
     titulo: "Fondo de Ojos"
-    link: ""
+    link: "https://www.fondodeojos.com"
   - imagen: "/img/inicio/obra-7.jpg"
     titulo: "Character Ensemble"
     link: ""
@@ -51,16 +67,35 @@ obras:
     titulo: "Close Encounter"
     link: ""
 
-# Bloque de servicios (imagen + botones que llevan a cada categoría)
+# Bloque de servicios: imagen de fondo + textos + botones a cada categoría
 servicios:
   imagen: "/img/inicio/servicios.jpg"
+  items:
+    - titulo:
+        en: "CONCEPT ART & VISUAL DEVELOPMENT"
+        es: "CONCEPT ART Y DESARROLLO VISUAL"
+      texto:
+        en: "Worldbuilding exploration, characters, environment and props. Splash art illustrations, assets preparation, rendering and integration."
+        es: "Exploración de mundos, personajes, escenarios y props. Ilustraciones splash art, preparación de assets, render e integración."
+    - titulo:
+        en: "NARRATIVE ART AND STORYTELLING"
+        es: "ARTE NARRATIVO Y STORYTELLING"
+      texto:
+        en: "Comics and manga. Layouts and storyboarding, creative and editorial mentorship. Editorial design. Illustrations. Animations."
+        es: "Cómic y manga. Layouts y storyboard, mentoría creativa y editorial. Diseño editorial. Ilustraciones. Animaciones."
   botones:
-    - texto: "COMICS"
-      link: "/work/#comics"
-    - texto: "VIDEOGAMES"
-      link: "/work/#videogames"
-    - texto: "ANIMATION"
-      link: "/work/#animations"
+    - texto:
+        en: "COMICS"
+        es: "CÓMICS"
+      link: "/work/comics/"
+    - texto:
+        en: "VIDEOGAMES"
+        es: "VIDEOJUEGOS"
+      link: "/work/videogames/"
+    - texto:
+        en: "ANIMATION"
+        es: "ANIMACIÓN"
+      link: "/work/animations/"
 
 # Franja "ABOUT"
 about:

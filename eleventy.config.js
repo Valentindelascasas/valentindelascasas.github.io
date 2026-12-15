@@ -1,5 +1,9 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import yaml from "js-yaml";
+import markdownIt from "markdown-it";
+
+const md = markdownIt({ html: true, typographer: true });
+const IDIOMAS = ["en", "es"];
 
 export default function (eleventyConfig) {
   // Los datos del sitio se escriben en YAML (más fácil de editar que JSON)
@@ -27,14 +31,47 @@ export default function (eleventyConfig) {
       )
   );
 
+  // ── Idiomas ─────────────────────────────────────────────
+  // tr: si el valor tiene { en, es } devuelve el del idioma; si es un texto suelto, lo devuelve igual
+  const tr = (valor, lang) =>
+    valor && typeof valor === "object" && !Array.isArray(valor)
+      ? valor[lang] ?? valor.en ?? valor.es ?? ""
+      : valor ?? "";
+  eleventyConfig.addFilter("tr", tr);
+
+  // l: agrega /es al principio de un link interno cuando la página está en español
+  eleventyConfig.addFilter("l", (url, lang) => {
+    if (!url || lang !== "es" || !String(url).startsWith("/") || url.startsWith("/es/")) return url;
+    return "/es" + url;
+  });
+
+  // alterna: la misma página en el otro idioma
+  eleventyConfig.addFilter("alterna", (url, lang) =>
+    lang === "es" ? url.replace(/^\/es(\/|$)/, "/") : "/es" + url
+  );
+
+  // campo: toma "rol_es" si estamos en español y existe; si no, "rol"
+  eleventyConfig.addFilter("campo", (data, nombre, lang) =>
+    tr((lang === "es" && data[nombre + "_es"]) || data[nombre], lang)
+  );
+
+  eleventyConfig.addFilter("md", (texto) => md.render(String(texto ?? "")));
+
+  // ── Utilidades ──────────────────────────────────────────
   eleventyConfig.addFilter("deCategoria", (proyectos, cat) =>
     (proyectos || []).filter((p) => p.data.categoria === cat)
   );
-  // Nombre y número de una categoría a partir de su id
-  eleventyConfig.addFilter("catNombre", (id, cats) => (cats || []).find((c) => c.id === id)?.nombre ?? id);
-  eleventyConfig.addFilter("catIndice", (id, cats) => Math.max(1, (cats || []).findIndex((c) => c.id === id) + 1));
+  eleventyConfig.addFilter("catNombre", (id, cats, lang) =>
+    tr((cats || []).find((c) => c.id === id)?.nombre ?? id, lang)
+  );
+  eleventyConfig.addFilter("catIndice", (id, cats) =>
+    Math.max(1, (cats || []).findIndex((c) => c.id === id) + 1)
+  );
   eleventyConfig.addFilter("dosDigitos", (n) => String(n).padStart(2, "0"));
-  eleventyConfig.addFilter("mayus", (s) => String(s ?? "").toUpperCase());
+  eleventyConfig.addFilter("mayus", (s) => String(s ?? "").toLocaleUpperCase("es"));
+  eleventyConfig.addFilter("esExterno", (url) => /^https?:\/\//.test(String(url ?? "")));
+
+  eleventyConfig.addGlobalData("idiomas", IDIOMAS);
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

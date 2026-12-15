@@ -1,4 +1,1 @@
-{
-  "layout": "layouts/proyecto.njk",
-  "permalink": "/proyectos/{{ page.fileSlug }}/"
-}
+{ "permalink": false }

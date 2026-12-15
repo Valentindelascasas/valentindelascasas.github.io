@@ -28,7 +28,8 @@ content:
             - { value: animations, label: Animations }
       - { name: cliente, label: "Cliente / editorial / estudio", type: string }
       - { name: anio, label: Año, type: number }
-      - { name: rol, label: "Tu rol (ej. Lead Concept Art)", type: string }
+      - { name: rol, label: "Tu rol, en inglés (ej. Lead Concept Art)", type: string }
+      - { name: rol_es, label: "Tu rol, en español (opcional)", type: string }
       - { name: portada, label: "Imagen de portada (la que se ve en Work)", type: image, required: true }
       - name: portada_ajuste
         label: Ajuste de la portada
@@ -43,7 +44,8 @@ content:
       - { name: personaje, label: "Ilustración junto al título (opcional)", type: image }
       - { name: orden, label: "Orden (menor = primero)", type: number }
       - { name: oculto, label: "Ocultar del sitio", type: boolean }
-      - { name: body, label: Descripción, type: rich-text }
+      - { name: body, label: "Descripción en inglés", type: rich-text }
+      - { name: texto_es, label: "Descripción en español", type: text }
 
   - name: site
     label: Datos generales
@@ -52,7 +54,12 @@ content:
     format: yaml
     fields:
       - { name: nombre, label: Nombre, type: string }
-      - { name: descripcion, label: "Descripción (para Google y redes)", type: text }
+      - name: descripcion
+        label: "Descripción (para Google y redes)"
+        type: object
+        fields:
+          - { name: en, label: Inglés, type: text }
+          - { name: es, label: Español, type: text }
       - { name: email, label: Email, type: string }
       - { name: fondo_de_ojos_url, label: "Link de Fondo de Ojos", type: string }
       - name: ficha
@@ -60,8 +67,23 @@ content:
         type: object
         fields:
           - { name: practica, label: Práctica, type: string }
-          - { name: medios, label: Medios, type: string }
+          - name: medios
+            label: Medios / técnicas
+            type: object
+            fields:
+              - { name: en, label: Inglés, type: string }
+              - { name: es, label: Español, type: string }
           - { name: ubicacion, label: Ubicación, type: string }
           - { name: disponible, label: "Disponible para trabajar", type: boolean }
-          - { name: texto_disponible, label: "Texto si está disponible", type: string }
-          - { name: texto_no_disponible, label: "Texto si no está disponible", type: string }
+          - name: texto_disponible
+            label: "Texto si está disponible"
+            type: object
+            fields:
+              - { name: en, label: Inglés, type: string }
+              - { name: es, label: Español, type: string }
+          - name: texto_no_disponible
+            label: "Texto si no está disponible"
+            type: object
+            fields:
+              - { name: en, label: Inglés, type: string }
+              - { name: es, label: Español, type: string }

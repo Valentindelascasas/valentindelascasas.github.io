@@ -1,0 +1,36 @@
+<section class="work-intro">
+  <p class="volanta-acento">{{ t.work_volanta }}</p>
+  <div class="work-intro__fila">
+    <h1 class="work-intro__titulo">{{ t.work_titulo }}</h1>
+    <div class="work-intro__lado">
+      <p class="volanta-acento">{{ t.work_seleccion }} / 01–{{ categorias.length | dosDigitos }}</p>
+      <p>{{ t.work_intro | safe }}</p>
+      <p class="mono" style="color: var(--gris-2); letter-spacing: .1em">{{ t.work_scroll | safe }}</p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/indice-categorias.njk" %}
+
+{% for cat in categorias %}
+{% set lista = collections.proyectos | deCategoria(cat.id) %}
+<section class="categoria" id="{{ cat.id }}">
+  <div class="categoria__cabeza">
+    <span class="categoria__num">{{ loop.index | dosDigitos }}</span>
+    <h2 class="categoria__titulo"><a href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ cat.nombre | tr(lang) }}</a></h2>
+    <p class="categoria__cuenta">
+      {{ lista.length | dosDigitos }} {% if lista.length == 1 %}{{ t.proyecto }}{% else %}{{ t.proyectos }}{% endif %}
+      {% if lista.length %}<a class="categoria__ver" href="{{ ('/work/' + cat.id + '/') | l(lang) }}">{{ t.work_ver_categoria }} ↓</a>{% endif %}
+    </p>
+  </div>
+  {% if lista.length %}
+  <div class="tarjetas">
+    {% for p in lista.slice(0, 2) %}{% include "partials/tarjeta-proyecto.njk" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="categoria__vacia">{{ t.proximamente }}</p>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% include "partials/pie-work.njk" %}

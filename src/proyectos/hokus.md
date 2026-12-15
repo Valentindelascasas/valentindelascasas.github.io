@@ -9,5 +9,7 @@ etiqueta: "REFERENCE ART"
 galeria:
   - "/img/proyectos/hokus/01.jpg"
 orden: 4
+texto_es: |
+  (Texto de relleno: reemplazalo con la descripción del proyecto en español.)
 ---
-(Texto de relleno: reemplazalo con la descripción del proyecto.)
+(Placeholder text: replace it with the project description.)

@@ -1,11 +1,15 @@
 # ─────────────────────────────────────────────────────────────
 #  TRAYECTORIA (CV) — página "About"
+#  El nombre de cada sección tiene versión en inglés (en) y español (es).
+#  Cualquier "detalle" también puede tener en: / es: si querés traducirlo.
 #  Para sumar una entrada, copiá un bloque de 3 líneas (- anio / titulo / detalle)
 #  y pegalo dentro de la sección que corresponda. "detalle" es opcional.
 #  columna: izquierda o derecha (dónde aparece la sección en pantallas grandes)
 # ─────────────────────────────────────────────────────────────
 
-- seccion: "PUBLICACIONES"
+- seccion:
+    en: "PUBLICATIONS"
+    es: "PUBLICACIONES"
   columna: izquierda
   entradas:
     - anio: 2026
@@ -48,7 +52,9 @@
       titulo: "<<Los Limites>>"
       detalle: "Viñeta Uno"
 
-- seccion: "VIDEOJUEGOS"
+- seccion:
+    en: "VIDEOGAMES"
+    es: "VIDEOJUEGOS"
   columna: izquierda
   entradas:
     - anio: 2026
@@ -70,7 +76,9 @@
       titulo: "<<Tournament Ark>>"
       detalle: "Faws - Concept art"
 
-- seccion: "EXHIBICIONES Y PREMIOS"
+- seccion:
+    en: "EXHIBITIONS & AWARDS"
+    es: "EXHIBICIONES Y PREMIOS"
   columna: derecha
   entradas:
     - anio: 2025
@@ -108,7 +116,9 @@
       titulo: "<<Guatambú>>"
       detalle: "UP - Espacio Cabrera"
 
-- seccion: "ANIMACION"
+- seccion:
+    en: "ANIMATION"
+    es: "ANIMACIÓN"
   columna: derecha
   entradas:
     - anio: 2026

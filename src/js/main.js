@@ -1,4 +1,32 @@
-// Menú en celular
+// ── Idioma ─────────────────────────────────────────────
+// Recuerda el idioma elegido. La primera vez que alguien entra a la portada,
+// si su navegador está en español, lo lleva a la versión en español.
+const guardarIdioma = (l) => { try { localStorage.setItem("idioma", l); } catch (e) {} };
+const leerIdioma = () => { try { return localStorage.getItem("idioma"); } catch (e) { return null; } };
+
+document.querySelectorAll("[data-idioma]").forEach((a) =>
+  a.addEventListener("click", () => guardarIdioma(a.dataset.idioma))
+);
+
+if (location.pathname === "/" && !leerIdioma()) {
+  const prefiere = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
+  if (/^es\b|,es\b/.test(prefiere) && !/^en\b/.test(prefiere)) location.replace("/es/");
+}
+
+const selector = document.querySelector(".idioma");
+if (selector) {
+  const boton = selector.querySelector(".idioma__boton");
+  const cerrar = () => { selector.classList.remove("abierto"); boton.setAttribute("aria-expanded", "false"); };
+  boton.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const abierto = selector.classList.toggle("abierto");
+    boton.setAttribute("aria-expanded", String(abierto));
+  });
+  document.addEventListener("click", (e) => { if (!selector.contains(e.target)) cerrar(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrar(); boton.focus(); } });
+}
+
+// ── Menú en celular ────────────────────────────────────
 const toggle = document.querySelector(".nav__toggle");
 const menu = document.getElementById("menu");
 if (toggle && menu) {
@@ -9,12 +37,12 @@ if (toggle && menu) {
   });
 }
 
-// Cintas: duplica el contenido para que el desplazamiento no tenga cortes
+// ── Cintas: duplica el contenido para que el desplazamiento no tenga cortes
 document.querySelectorAll(".cinta__pista").forEach((pista) => {
   pista.innerHTML += pista.innerHTML;
 });
 
-// Galería de proyecto: flechas
+// ── Galería de proyecto: flechas ───────────────────────
 document.querySelectorAll(".galeria").forEach((galeria) => {
   const pista = galeria.querySelector(".galeria__pista");
   const mover = (dir) => {
@@ -32,22 +60,22 @@ document.querySelectorAll(".galeria").forEach((galeria) => {
   });
 });
 
-// Formulario de contacto: abre el correo con el mensaje ya armado
+// ── Formulario de contacto: abre el correo con el mensaje ya armado
 const form = document.getElementById("form-consulta");
 if (form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const asunto = `Project inquiry — ${d.get("tipo")} — ${d.get("nombre")}`;
-    const cuerpo = [
-      `Name: ${d.get("nombre")}`,
-      `Email: ${d.get("email")}`,
-      `Type: ${d.get("tipo")}`,
-      d.get("presupuesto") ? `Budget: ${d.get("presupuesto")}` : "",
-      d.get("plazo") ? `Timeline: ${d.get("plazo")}` : "",
-      "",
-      d.get("mensaje"),
-    ].filter((l, i) => l !== "" || i === 5).join("\n");
-    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    const [nombre, email, tipo, presupuesto, plazo] = (form.dataset.campos || "Name|Email|Type|Budget|Timeline").split("|");
+    const asunto = `${form.dataset.asunto || "Project inquiry"} — ${d.get("tipo")} — ${d.get("nombre")}`;
+    const lineas = [
+      `${nombre}: ${d.get("nombre")}`,
+      `${email}: ${d.get("email")}`,
+      `${tipo}: ${d.get("tipo")}`,
+    ];
+    if (d.get("presupuesto")) lineas.push(`${presupuesto}: ${d.get("presupuesto")}`);
+    if (d.get("plazo")) lineas.push(`${plazo}: ${d.get("plazo")}`);
+    lineas.push("", d.get("mensaje"));
+    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(lineas.join("\n"))}`;
   });
 }

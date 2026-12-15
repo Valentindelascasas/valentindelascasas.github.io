@@ -14,8 +14,7 @@
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo-variable.woff2") format("woff2-variations"), url("../fonts/archivo-variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
 
 :root {
   --negro: #0b0b0b;
@@ -161,18 +160,53 @@ ul { list-style: none; }
 .desplegable__item:hover { background: #1d1d1b; }
 .desplegable__item:hover .desplegable__nombre { color: var(--bermellon); }
 
-.idioma {
+.idioma { position: relative; }
+.idioma__boton {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: calc(13 * var(--u));
   width: calc(84 * var(--u));
   height: calc(40 * var(--u));
   padding: calc(12 * var(--u));
+  background: none;
   border: 1px solid #444441;
+  color: var(--blanco);
   font-family: var(--f-mono);
   font-size: calc(14 * var(--u));
+  cursor: pointer;
+  transition: border-color .2s;
 }
-.idioma span { font-family: var(--f-texto); font-size: calc(18 * var(--u)); line-height: 0; }
+.idioma__boton span { font-family: var(--f-texto); font-size: calc(18 * var(--u)); line-height: 0; transition: transform .2s; }
+.idioma__boton:hover, .idioma__boton[aria-expanded="true"] { border-color: var(--bermellon); }
+.idioma__boton[aria-expanded="true"] span { transform: rotate(180deg); }
+.idioma__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6 * var(--u));
+  min-width: calc(160 * var(--u));
+  background: var(--negro-3);
+  border: 1px solid #494945;
+  border-top: 1px solid var(--bermellon);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.idioma.abierto .idioma__menu { opacity: 1; visibility: visible; transform: none; }
+.idioma__menu a {
+  display: flex;
+  gap: calc(12 * var(--u));
+  align-items: center;
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  font-size: calc(16 * var(--u));
+  border-bottom: 1px solid var(--linea);
+}
+.idioma__menu li:last-child a { border-bottom: 0; }
+.idioma__menu a span { font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--bermellon); }
+.idioma__menu a:hover { background: #1d1d1b; color: var(--bermellon); }
+.idioma__menu a[aria-current] { color: var(--gris-2); }
+.nav__item--idioma-movil { display: none; }
 
 .nav__toggle { display: none; }
 
@@ -189,8 +223,9 @@ ul { list-style: none; }
   padding: calc(18 * var(--u)) calc(24 * var(--u)) calc(14 * var(--u));
   border-right: 1px solid var(--linea-3);
 }
-.ficha__celda--practica { width: calc(536 * var(--u)); }
-.ficha__celda--medios { width: calc(290 * var(--u)); }
+.ficha__celda--practica { width: auto; flex: 1 1 0; min-width: 0; }
+.ficha__celda--medios { width: auto; min-width: calc(290 * var(--u)); flex: none; }
+.ficha dd { white-space: nowrap; }
 .ficha__celda--ubicacion { width: calc(300 * var(--u)); border-right: 0; }
 .ficha__celda--disponible { width: calc(250 * var(--u)); background: var(--bermellon); border-right: 0; }
 .ficha dt {
@@ -382,8 +417,34 @@ ul { list-style: none; }
 
 .servicios { position: relative; margin-top: calc(72 * var(--u)); aspect-ratio: 2994 / 672; }
 .servicios__img { width: 100%; height: 100%; object-fit: cover; }
-.servicios__tapa { position: absolute; left: calc(796 / 1440 * 100%); top: 69.3%; width: calc(193 / 1440 * 100%); height: 26.3%; background: #000; }
-.servicios__botones { position: absolute; left: calc(809 / 1440 * 100%); top: 74.25%; display: flex; gap: calc(19 * var(--u)); }
+.servicios__textos {
+  position: absolute;
+  left: calc(818 / 1440 * 100%);
+  top: 7.5%;
+  width: calc(512 / 1440 * 100%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--u));
+}
+.servicios__item h3 {
+  font-family: var(--f-archivo);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: calc(29 * var(--u));
+  line-height: .95;
+  letter-spacing: -0.01em;
+  color: var(--blanco);
+}
+.servicios__item p {
+  font-family: var(--f-archivo);
+  font-weight: 500;
+  font-size: calc(13.5 * var(--u));
+  line-height: 1.25;
+  color: var(--blanco);
+  margin-top: calc(6 * var(--u));
+  max-width: 96%;
+}
+.servicios__botones { position: absolute; left: calc(814 / 1440 * 100%); top: 75%; display: flex; gap: calc(19 * var(--u)); }
 .servicios__boton {
   display: flex;
   align-items: center;
@@ -531,6 +592,20 @@ ul { list-style: none; }
 .indice .num, .indice .flecha { font-family: var(--f-mono); color: var(--bermellon); font-size: calc(13 * var(--u)); }
 .indice .flecha { font-size: calc(16 * var(--u)); transition: transform .2s; }
 .indice a:hover .flecha { transform: translateY(3px); }
+.indice a:hover { color: var(--bermellon); }
+.indice a.es-activo { background: var(--bermellon); color: var(--negro); padding-left: calc(20 * var(--u)); }
+.indice a.es-activo .num, .indice a.es-activo .flecha { color: var(--negro); }
+.work-intro__titulo--categoria { font-size: calc(196 * var(--u)); line-height: .92; }
+.work-intro .volanta-acento a:hover { color: var(--blanco); }
+.categoria__titulo a:hover { color: var(--bermellon); }
+.categoria__ver { margin-left: calc(18 * var(--u)); color: var(--bermellon); }
+.categoria__ver:hover { color: var(--blanco); }
+.categoria--vertical { padding-top: calc(40 * var(--u)); padding-bottom: calc(80 * var(--u)); }
+.tarjetas.tarjetas--vertical { grid-template-columns: 1fr; gap: calc(56 * var(--u)); }
+.tarjetas--vertical .proyecto-card__img { height: calc(560 * var(--u)); }
+.tarjetas--vertical .proyecto-card__titulo { font-size: calc(64 * var(--u)); }
+.tarjetas--vertical .proyecto-card__meta { font-size: calc(13 * var(--u)); }
+.tarjetas--vertical .proyecto-card__flecha { font-size: calc(40 * var(--u)); }
 
 .categoria { padding: calc(45 * var(--u)) var(--margen) calc(35 * var(--u)); scroll-margin-top: 8px; }
 .categoria__cabeza { display: flex; align-items: center; gap: calc(16 * var(--u)); margin-bottom: calc(20 * var(--u)); }
@@ -734,6 +809,11 @@ ul { list-style: none; }
 .cv__entrada-tit { font-family: var(--f-titulo); font-weight: 700; font-size: calc(26 * var(--u)); line-height: calc(30 * var(--u)); }
 .cv__entrada-det { font-size: calc(17 * var(--u)); line-height: calc(24 * var(--u)); color: var(--gris); margin-top: calc(6 * var(--u)); }
 
+/* ─── Ajustes para títulos más largos en español ──────────── */
+.idioma-es .manifiesto__titulo { font-size: calc(168 * var(--u)); line-height: .82; }
+.idioma-es .contacto-hero__titulo { font-size: calc(178 * var(--u)); line-height: calc(158 * var(--u)); padding-top: calc(52 * var(--u)); }
+.idioma-es .franja-about__titulo { font-size: calc(120 * var(--u)); }
+
 /* ─── Tablet y celular ─────────────────────────────────────── */
 
 @media (max-width: 900px) {
@@ -745,6 +825,8 @@ ul { list-style: none; }
   .marca:hover .marca__bloque { width: 64px; }
   .marca__nombre { font-size: 19px; }
   .idioma { display: none; }
+  .nav__item--idioma-movil { display: block; }
+  .nav__item--idioma-movil a { color: var(--bermellon); }
   .nav__toggle {
     display: grid; place-items: center;
     width: 44px; height: 44px; background: none; border: 1px solid #444441; cursor: pointer; padding: 0;
@@ -781,7 +863,7 @@ ul { list-style: none; }
   .ficha__celda--ubicacion { border-bottom: 0; }
   .ficha__celda--medios { border-right: 1px solid var(--linea-3); }
   .ficha dt { font-size: 10px; line-height: 14px; }
-  .ficha dd { font-size: 22px; line-height: 26px; }
+  .ficha dd { font-size: 22px; line-height: 26px; white-space: normal; }
   .ficha__celda--disponible dd { font-size: 24px; line-height: 26px; }
   .ficha__celda--disponible { border-bottom: 0; width: 100% !important; flex-direction: row; justify-content: space-between; align-items: center; }
   .ficha__celda--ubicacion { border-bottom: 1px solid var(--linea-3); }
@@ -824,8 +906,12 @@ ul { list-style: none; }
   .bento__titulo { opacity: 1; transform: none; font-size: 10px; }
 
   .servicios { margin-top: 40px; }
-  .servicios__tapa { display: none; }
-  .servicios__botones { position: static; flex-wrap: wrap; gap: 8px; padding: 16px var(--margen) 0; }
+  .servicios { aspect-ratio: auto; }
+  .servicios__img { height: auto; aspect-ratio: 2994 / 672; object-fit: cover; object-position: left; }
+  .servicios__textos { position: static; width: auto; padding: 20px var(--margen) 0; gap: 18px; }
+  .servicios__item h3 { font-size: 24px; }
+  .servicios__item p { font-size: 15px; max-width: none; }
+  .servicios__botones { position: static; flex-wrap: wrap; gap: 8px; padding: 18px var(--margen) 0; }
   .servicios__boton { height: 44px; font-size: 16px; padding: 0 16px; border-radius: 10px; }
 
   .franja-about { height: 300px; margin-top: 32px; }
@@ -855,6 +941,13 @@ ul { list-style: none; }
   .categoria__titulo { font-size: 44px; }
   .categoria__num, .categoria__cuenta { font-size: 11px; }
   .tarjetas, .tarjetas--inversa { grid-template-columns: 1fr; gap: 28px; }
+  .tarjetas--vertical .proyecto-card__img { height: 70vw; }
+  .tarjetas--vertical .proyecto-card__titulo { font-size: 34px; }
+  .work-intro__titulo--categoria { font-size: 19vw; }
+  .categoria__ver { display: block; margin: 4px 0 0; }
+  .idioma-es .manifiesto__titulo { font-size: clamp(52px, 15vw, 130px); }
+  .idioma-es .contacto-hero__titulo { font-size: 25vw; line-height: .82; }
+  .idioma-es .franja-about__titulo { font-size: 60px; }
   .proyecto-card__img { height: 56vw; }
   .proyecto-card__titulo { font-size: 32px; }
   .proyecto-card__meta { font-size: 11px; }

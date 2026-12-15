@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+lang: es
+activo: work
+pagination:
+  data: collections.proyectos
+  size: 1
+  alias: p
+permalink: "/es/proyectos/{{ p.fileSlug }}/"
+eleventyComputed:
+  titulo_pagina: "{{ p.data | campo('titulo', lang) }}"
+  categoria_activa: "{{ p.data.categoria }}"
+  imagen_social: "{{ p.data.portada }}"
+---
+{%- set t = i18n[lang] -%}
+{% include "paginas/proyecto.njk" %}

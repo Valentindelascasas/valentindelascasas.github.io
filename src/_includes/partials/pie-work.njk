@@ -1,0 +1,14 @@
+<footer class="pie-work">
+  <div class="pie-work__linea"></div>
+  <div class="pie-work__fila">
+    <div>
+      <p class="mono" style="color: var(--gris-2); letter-spacing: .08em">{{ t.proximo }}</p>
+      <p class="pie-work__grande">{{ t.contacto }}</p>
+    </div>
+    <a class="cta" href="{{ '/contact/' | l(lang) }}">{{ t.cta }}</a>
+  </div>
+  <div class="pie-work__colofon">
+    <span>{{ site.nombre | mayus }} / {{ site.ficha.ubicacion | tr(lang) | mayus }}</span>
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </div>
+</footer>

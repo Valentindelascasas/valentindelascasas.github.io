@@ -1,0 +1,14 @@
+{# Tarjeta de proyecto. Variables: p (proyecto), cat (categoría) #}
+<a class="proyecto-card" href="{{ ('/proyectos/' + p.fileSlug + '/') | l(lang) }}">
+  <div class="proyecto-card__img{% if p.data.portada_ajuste == 'contener' %} proyecto-card__img--contener{% endif %}">
+    <img src="{{ p.data.portada }}" alt="{{ p.data | campo('titulo', lang) }}" loading="lazy">
+    {% if p.data.etiqueta %}<span class="etiqueta">{{ p.data | campo('etiqueta', lang) }}</span>{% endif %}
+  </div>
+  <div class="proyecto-card__pie">
+    <div>
+      <h3 class="proyecto-card__titulo">{{ p.data | campo('titulo', lang) }}</h3>
+      <p class="proyecto-card__meta">{{ p.data | campo('cliente', lang) | mayus }}{% if p.data.rol and cat.id != 'comics' %} / {{ p.data | campo('rol', lang) | mayus }}{% endif %}{% if p.data.anio %} / {{ p.data.anio }}{% endif %}</p>
+    </div>
+    <span class="proyecto-card__flecha" aria-hidden="true">↗</span>
+  </div>
+</a>

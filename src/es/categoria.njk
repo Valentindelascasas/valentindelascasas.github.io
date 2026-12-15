@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+lang: es
+activo: work
+sin_ficha: true
+pagination:
+  data: categorias
+  size: 1
+  alias: cat
+permalink: "/es/work/{{ cat.id }}/"
+eleventyComputed:
+  categoria_activa: "{{ cat.id }}"
+  titulo_pagina: "{{ cat.nombre | tr(lang) }}"
+---
+{%- set t = i18n[lang] -%}
+{% include "paginas/categoria.njk" %}

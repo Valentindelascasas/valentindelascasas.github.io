@@ -1,0 +1,27 @@
+{% set lista = collections.proyectos | deCategoria(cat.id) %}
+{% set num = cat.id | catIndice(categorias) %}
+<section class="work-intro">
+  <p class="volanta-acento"><a href="{{ '/work/' | l(lang) }}">{{ t.work_ver_todo }}</a></p>
+  <div class="work-intro__fila">
+    <h1 class="work-intro__titulo work-intro__titulo--categoria">{{ cat.nombre | tr(lang) | mayus }}</h1>
+    <div class="work-intro__lado">
+      <p class="volanta-acento">{{ num | dosDigitos }} / {{ t.work_titulo }}</p>
+      <p>{{ lista.length | dosDigitos }} {% if lista.length == 1 %}{{ t.proyecto }}{% else %}{{ t.proyectos }}{% endif %}</p>
+      <p class="mono" style="color: var(--gris-2); letter-spacing: .1em">{{ t.work_scroll | safe }}</p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/indice-categorias.njk" %}
+
+<section class="categoria categoria--vertical">
+  {% if lista.length %}
+  <div class="tarjetas tarjetas--vertical">
+    {% for p in lista %}{% include "partials/tarjeta-proyecto.njk" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="categoria__vacia">{{ t.proximamente }}</p>
+  {% endif %}
+</section>
+
+{% include "partials/pie-work.njk" %}

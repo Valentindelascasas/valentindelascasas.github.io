@@ -1,49 +1,60 @@
 <header class="cabecera">
-  <nav class="nav" aria-label="Principal">
-    <a class="marca" href="/">
+  <nav class="nav" aria-label="{{ t.menu }}">
+    <a class="marca" href="{{ '/' | l(lang) }}">
       <span class="marca__bloque" aria-hidden="true"></span>
       <span class="marca__nombre">{{ site.nombre_linea1 }}<br>{{ site.nombre_linea2 }}</span>
     </a>
 
     <button class="nav__toggle" aria-expanded="false" aria-controls="menu" type="button">
-      <span class="sr">Menu</span><span class="nav__toggle-barras" aria-hidden="true"></span>
+      <span class="sr">{{ t.menu }}</span><span class="nav__toggle-barras" aria-hidden="true"></span>
     </button>
 
     <ul class="nav__links" id="menu">
       <li class="nav__item nav__item--work">
-        <a href="/work/" class="{% if activo == 'work' %}es-activo{% endif %}">Work<span class="nav__caret" aria-hidden="true">⌃</span></a>
+        <a href="{{ '/work/' | l(lang) }}" class="{% if activo == 'work' %}es-activo{% endif %}">{{ t.nav_work }}<span class="nav__caret" aria-hidden="true">⌃</span></a>
         <div class="desplegable">
-          <p class="desplegable__titulo">WORK / BROWSE BY CATEGORY</p>
+          <p class="desplegable__titulo">{{ t.desplegable_titulo }}</p>
           {% for cat in categorias %}
-          <a class="desplegable__item" href="/work/#{{ cat.id }}">
+          <a class="desplegable__item{% if categoria_activa == cat.id %} es-activo{% endif %}" href="{{ ('/work/' + cat.id + '/') | l(lang) }}">
             <span class="num">{{ loop.index | dosDigitos }}</span>
-            <span class="desplegable__nombre">{{ cat.nombre }}</span>
+            <span class="desplegable__nombre">{{ cat.nombre | tr(lang) }}</span>
             <span class="flecha" aria-hidden="true">↘</span>
           </a>
           {% endfor %}
         </div>
       </li>
-      <li class="nav__item"><a href="{{ site.fondo_de_ojos_url }}" {% if site.fondo_de_ojos_url.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>Fondo de Ojos</a></li>
-      <li class="nav__item"><a href="/about/" class="{% if activo == 'about' %}es-activo{% endif %}">About</a></li>
-      <li class="nav__item"><a href="/contact/" class="{% if activo == 'contact' %}es-activo{% endif %}">Contact</a></li>
+      <li class="nav__item"><a href="{{ site.fondo_de_ojos_url }}" target="_blank" rel="noopener">Fondo de Ojos</a></li>
+      <li class="nav__item"><a href="{{ '/about/' | l(lang) }}" class="{% if activo == 'about' %}es-activo{% endif %}">{{ t.nav_about }}</a></li>
+      <li class="nav__item"><a href="{{ '/contact/' | l(lang) }}" class="{% if activo == 'contact' %}es-activo{% endif %}">{{ t.nav_contact }}</a></li>
+      <li class="nav__item nav__item--idioma-movil">
+        <a href="{{ page.url | alterna(lang) }}" hreflang="{{ 'en' if lang == 'es' else 'es' }}" data-idioma="{{ 'en' if lang == 'es' else 'es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a>
+      </li>
     </ul>
 
-    <span class="idioma" aria-label="Language: English">EN <span aria-hidden="true">⌄</span></span>
+    <div class="idioma">
+      <button class="idioma__boton" type="button" aria-expanded="false" aria-controls="idiomas" aria-label="{{ t.idioma_nombre }} — cambiar idioma / change language">
+        {{ t.idioma_actual }} <span aria-hidden="true">⌄</span>
+      </button>
+      <ul class="idioma__menu" id="idiomas">
+        <li><a href="{{ page.url if lang == 'en' else (page.url | alterna(lang)) }}" hreflang="en" lang="en" data-idioma="en" {% if lang == 'en' %}aria-current="true"{% endif %}><span>EN</span> English</a></li>
+        <li><a href="{{ page.url if lang == 'es' else (page.url | alterna(lang)) }}" hreflang="es" lang="es" data-idioma="es" {% if lang == 'es' %}aria-current="true"{% endif %}><span>ES</span> Español</a></li>
+      </ul>
+    </div>
   </nav>
 
   {% if not sin_ficha %}
   <dl class="ficha">
     <div class="ficha__celda ficha__celda--practica">
-      <dt>PRACTICE</dt><dd>{{ site.ficha.practica }}</dd>
+      <dt>{{ t.ficha_practica }}</dt><dd>{{ site.ficha.practica | tr(lang) }}</dd>
     </div>
     <div class="ficha__celda ficha__celda--medios">
-      <dt>MEDIUMS</dt><dd>{{ site.ficha.medios }}</dd>
+      <dt>{{ t.ficha_medios }}</dt><dd>{{ site.ficha.medios | tr(lang) }}</dd>
     </div>
     <div class="ficha__celda ficha__celda--ubicacion">
-      <dt>BASED IN</dt><dd>{{ site.ficha.ubicacion }}</dd>
+      <dt>{{ t.ficha_ubicacion }}</dt><dd>{{ site.ficha.ubicacion | tr(lang) }}</dd>
     </div>
     <div class="ficha__celda ficha__celda--disponible">
-      <dt>OPEN TO WORK</dt><dd>{% if site.ficha.disponible %}{{ site.ficha.texto_disponible }}{% else %}{{ site.ficha.texto_no_disponible }}{% endif %}</dd>
+      <dt>{{ t.ficha_disponible }}</dt><dd>{% if site.ficha.disponible %}{{ site.ficha.texto_disponible | tr(lang) }}{% else %}{{ site.ficha.texto_no_disponible | tr(lang) }}{% endif %}</dd>
     </div>
   </dl>
   {% endif %}

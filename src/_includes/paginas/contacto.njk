@@ -1,0 +1,68 @@
+<section class="contacto-hero">
+  <p class="contacto-hero__volanta">{{ t.contacto_volanta }}</p>
+  <h1 class="contacto-hero__titulo">{{ t.contacto_titulo | safe }}</h1>
+  <div class="contacto-hero__arte">
+    <img src="/img/contacto/triptico.jpg" alt="" width="586" height="378">
+    <p>{{ t.contacto_arte }}</p>
+  </div>
+  <a class="mail-grande" href="mailto:{{ site.email }}">
+    <span class="mono">{{ t.proximo }}</span>
+    <span class="mail-grande__dir">{{ site.email }}</span>
+    <span class="mail-grande__flecha" aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<div class="cinta cinta--texto" aria-hidden="true">
+  <div class="cinta__pista">
+    <span>{{ t.contacto_cinta }}</span><span>{{ t.contacto_cinta }}</span>
+  </div>
+</div>
+
+<section class="consulta">
+  <div class="consulta__intro">
+    <p class="mono gris">{{ t.consulta_volanta }}</p>
+    <h2 class="consulta__titulo">{{ t.consulta_titulo | safe }}</h2>
+    <p class="consulta__bajada">{{ t.consulta_bajada }}</p>
+    <div class="consulta__lugar">
+      <p class="mono gris">{{ t.consulta_base }} {{ site.ficha.ubicacion | tr(lang) | mayus }}</p>
+      <p>{{ t.consulta_disciplinas }}</p>
+    </div>
+  </div>
+
+  <form class="form" id="form-consulta" data-email="{{ site.email }}" data-asunto="{{ t.form_asunto }}" data-campos="{{ t.form_campos | join('|') }}">
+    <div class="form__campo">
+      <label for="f-nombre">{{ t.form_nombre }}</label>
+      <input id="f-nombre" name="nombre" required placeholder="{{ t.form_nombre_ph }}" autocomplete="name">
+    </div>
+    <div class="form__campo">
+      <label for="f-email">{{ t.form_email }}</label>
+      <input id="f-email" name="email" type="email" required placeholder="{{ t.form_email_ph }}" autocomplete="email">
+    </div>
+    <fieldset>
+      <legend>{{ t.form_tipo }}</legend>
+      <div class="form__opciones">
+        {% for op in t.form_tipos %}
+        <label class="form__opcion"><input type="radio" name="tipo" value="{{ op }}"{% if loop.first %} checked{% endif %}><span>{{ op }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="form__campo form__campo--ancho">
+      <label for="f-mensaje">{{ t.form_mensaje }}</label>
+      <textarea id="f-mensaje" name="mensaje" required placeholder="{{ t.form_mensaje_ph }}"></textarea>
+      <p class="form__ayuda">{{ t.form_mensaje_ayuda }}</p>
+    </div>
+    <div class="form__campo">
+      <label for="f-presupuesto">{{ t.form_presupuesto }}</label>
+      <input id="f-presupuesto" name="presupuesto" placeholder="{{ t.form_presupuesto_ph }}">
+    </div>
+    <div class="form__campo">
+      <label for="f-plazo">{{ t.form_plazo }}</label>
+      <input id="f-plazo" name="plazo" placeholder="{{ t.form_plazo_ph }}">
+    </div>
+    <button class="form__enviar" type="submit">{{ t.form_enviar }} <span aria-hidden="true">↗</span></button>
+    <p class="form__ayuda form__nota">{{ t.form_nota }}</p>
+  </form>
+</section>
+
+{% set pie_variante = "contacto" %}
+{% include "partials/pie.njk" %}

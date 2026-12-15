@@ -2,6 +2,8 @@
 
 Sitio publicado en **https://valentindelascasas.github.io** (y en tu dominio cuando lo conectes).
 
+El sitio está en **dos idiomas**: inglés (`/`) y español (`/es/`). El botón EN/ES de arriba a la derecha lleva a la misma página en el otro idioma. La primera vez que alguien entra, si su navegador está en español, ve la versión en español.
+
 Cada vez que guardás un cambio en este repositorio, GitHub vuelve a armar y publicar el sitio solo. Tarda 1 o 2 minutos. Podés ver el avance en la pestaña **Actions** (verde = publicado, rojo = hubo un error).
 
 ---
@@ -29,18 +31,25 @@ titulo: "Mi Proyecto"
 categoria: comics          # comics, videogames o animations
 cliente: "Editorial X"
 anio: 2026
-rol: "Concept Art"
+rol: "Concept Art"                # en inglés
+rol_es: "Concept art"             # opcional, en español
 portada: "/img/proyectos/mi-proyecto/portada.jpg"
 etiqueta: ""               # opcional, ej. "REFERENCE ART"
 galeria:
   - "/img/proyectos/mi-proyecto/01.jpg"
   - "/img/proyectos/mi-proyecto/02.jpg"
 orden: 7                   # menor número = aparece primero
----
-Acá va la descripción del proyecto. Puede tener varios párrafos.
+texto_es: |
+  Acá va la descripción en español.
 
-Dejá una línea en blanco entre párrafos.
+  Dejá una línea en blanco entre párrafos (con dos espacios al principio de cada línea).
+---
+Here goes the description in English. It can have several paragraphs.
+
+Leave a blank line between paragraphs.
 ```
+
+Si no escribís `texto_es`, la versión en español muestra el texto en inglés.
 
 4. Tocá **Commit changes**.
 
@@ -50,10 +59,13 @@ Dejá una línea en blanco entre párrafos.
 |---|---|
 | Email, link de Fondo de Ojos, franja de datos, "Available" | `src/_data/site.yml` |
 | Portada de inicio, "ART IN MOTION", las 8 obras, servicios | `src/_data/inicio.yml` |
+| Textos fijos de menús, botones, formulario y títulos (inglés y español) | `src/_data/i18n.yml` |
 | Trayectoria / CV de la página About | `src/_data/trayectoria.yml` |
 | Nombres de las categorías | `src/_data/categorias.yml` |
 
 Abrí el archivo, tocá el lápiz (✏️), cambiá el texto y después **Commit changes**.
+
+En estos archivos, un texto con `en:` y `es:` debajo tiene una versión por idioma. Un texto suelto se usa igual en los dos.
 
 ### Reemplazar una ilustración existente
 
@@ -77,7 +89,7 @@ En **Actions**, abrí la ejecución en rojo y leé el error. Casi siempre es una
 
 ## Para quien programe
 
-- Generador: [Eleventy](https://www.11ty.dev/) 3. Plantillas Nunjucks en `src/_includes`.
+- Generador: [Eleventy](https://www.11ty.dev/) 3. Plantillas Nunjucks en `src/_includes/paginas`; cada página se genera en inglés (`src/*.njk`) y en español (`src/es/*.njk`).
 - Local: `npm install` y `npm start` → http://localhost:8080
 - Publicación: `.github/workflows/publicar.yml` (GitHub Pages con Actions).
 - Dominio propio: crear `src/CNAME` con el dominio (ej. `valentindelascasas.com`) y configurar el DNS.

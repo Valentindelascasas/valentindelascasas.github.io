@@ -1,0 +1,5 @@
+<nav class="indice" aria-label="{{ t.desplegable_titulo }}">
+  {% for cat in categorias %}
+  <a href="{{ ('/work/' + cat.id + '/') | l(lang) }}"{% if categoria_activa == cat.id %} class="es-activo" aria-current="page"{% endif %}><span class="num">{{ loop.index | dosDigitos }}</span>{{ cat.nombre | tr(lang) }}<span class="flecha" aria-hidden="true">↓</span></a>
+  {% endfor %}
+</nav>

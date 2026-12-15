@@ -10,5 +10,7 @@ etiqueta: "REFERENCE ART"
 galeria:
   - "/img/proyectos/el-cuarto-de-nico/portada.png"
 orden: 6
+texto_es: |
+  (Texto de relleno: reemplazalo con la descripción del proyecto en español.)
 ---
-(Texto de relleno: reemplazalo con la descripción del proyecto.)
+(Placeholder text: replace it with the project description.)

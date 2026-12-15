@@ -1,0 +1,50 @@
+{% set d = p.data %}
+{% set catNombre = d.categoria | catNombre(categorias, lang) %}
+{% set catIndice = d.categoria | catIndice(categorias) %}
+{% set titulo = d | campo('titulo', lang) %}
+
+<section class="manifiesto">
+  <div class="manifiesto__texto">
+    <p class="manifiesto__volanta">{{ catIndice | dosDigitos }} / {{ catNombre | mayus }} — {{ d | campo('cliente', lang) | mayus }}{% if d.anio %} / {{ d.anio }}{% endif %}</p>
+    <h1 class="manifiesto__titulo">{{ (d | campo('encabezado', lang)) or titulo }}</h1>
+  </div>
+  <div class="manifiesto__arte" aria-hidden="true">
+    <img class="manifiesto__personaje" src="{{ d.personaje or '/img/comun/personaje.png' }}" alt="" width="520" height="512">
+    <img class="manifiesto__estrella" src="/img/comun/estrella.svg" alt="">
+  </div>
+</section>
+
+<div class="cinta cinta--imagen" aria-hidden="true">
+  <div class="cinta__pista">
+    <img src="/img/comun/cinta-proyectos.png" alt=""><img src="/img/comun/cinta-proyectos.png" alt="">
+    <img src="/img/comun/cinta-proyectos.png" alt=""><img src="/img/comun/cinta-proyectos.png" alt="">
+  </div>
+</div>
+
+<section class="proyecto-info">
+  <div class="proyecto-info__datos">
+    <p class="proyecto-info__titulo">{{ titulo }}</p>
+    <p>{{ d | campo('cliente', lang) | mayus }}{% if d.anio %} / {{ d.anio }}{% endif %}</p>
+    {% if d.rol %}<p class="proyecto-info__rol">{{ d | campo('rol', lang) }}</p>{% endif %}
+    <div class="proyecto-info__texto">
+      {% if lang == 'es' and d.texto_es %}{{ d.texto_es | md | safe }}{% else %}{{ p.content | safe }}{% endif %}
+    </div>
+    <a class="proyecto-info__volver" href="{{ ('/work/' + d.categoria + '/') | l(lang) }}">{{ t.volver_a }} {{ catNombre | mayus }}</a>
+  </div>
+</section>
+
+{% if d.galeria and d.galeria.length %}
+<section class="galeria" aria-label="{{ t.galeria }}" {% if d.galeria.length == 1 %}data-una{% endif %}>
+  <div class="galeria__pista" tabindex="0">
+    {% for img in d.galeria %}
+    <figure class="galeria__item{% if d.galeria.length == 1 %} galeria__item--unica{% endif %}" style="margin:0">
+      <img src="{{ img }}" alt="{{ titulo }} — {{ loop.index }}" loading="lazy">
+    </figure>
+    {% endfor %}
+  </div>
+  <button class="galeria__flecha galeria__flecha--izq" type="button" aria-label="{{ t.anterior }}">←</button>
+  <button class="galeria__flecha galeria__flecha--der" type="button" aria-label="{{ t.siguiente }}">→</button>
+</section>
+{% endif %}
+
+{% include "partials/banda-contacto.njk" %}
