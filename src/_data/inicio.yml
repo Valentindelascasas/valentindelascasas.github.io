@@ -15,11 +15,11 @@ portada:
     en: "Inspired by the manga and video games of the 1990s."
     es: "Inspirado en el manga y los videojuegos de los noventa."
   dato1_titulo:
-    en: "MEDIUM"
-    es: "TÉCNICA"
+    en: "PRINT"
+    es: "IMPRESIÓN"
   dato1:
-    en: "Ink on paper / Risograph"
-    es: "Tinta sobre papel / Risografía"
+    en: "Risograph (2022) / Offset ink (2024)"
+    es: "Risografía (2022) / Tinta offset (2024)"
   dato2_titulo:
     en: "PUBLISHERS"
     es: "EDITORIALES"
@@ -27,9 +27,7 @@ portada:
 
 # Bloque "ART IN MOTION"
 manifiesto:
-  volanta:
-    en: "01—08 / IMAGE-MAKING WITHOUT STANDING STILL"
-    es: "01—08 / HACER IMÁGENES SIN QUEDARSE QUIETO"
+  volanta: ""          # texto chico arriba del lema (vacío = no se muestra)
   linea1:
     en: "NARRATIVE"
     es: "ARTE"
