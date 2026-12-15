@@ -595,24 +595,31 @@ ul { list-style: none; }
 .galeria__item--unica { width: 100%; }
 .galeria__item--unica img { width: 100%; object-fit: cover; }
 .galeria__flecha {
+  /* Mismo estilo que la tarjeta de portada del inicio: negro, borde y sombra bermellón */
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
-  min-width: 36px;
-  min-height: 36px;
-  background: var(--blanco);
-  color: var(--negro);
-  border: 1px solid var(--negro);
-  font-size: calc(22 * var(--u));
-  cursor: pointer;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  min-width: 42px;
+  min-height: 42px;
   display: grid;
   place-items: center;
+  background: var(--negro);
+  color: var(--blanco);
+  border: 1px solid var(--bermellon);
+  box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--bermellon);
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform .15s, box-shadow .15s, background-color .15s, color .15s;
+  z-index: 2;
 }
-.galeria__flecha:hover { background: var(--bermellon); }
-.galeria__flecha--izq { left: calc(8 * var(--u)); }
-.galeria__flecha--der { right: calc(8 * var(--u)); }
+.galeria__flecha:hover { transform: translate(calc(-2 * var(--u)), calc(-50% - 2 * var(--u))); box-shadow: calc(9 * var(--u)) calc(9 * var(--u)) 0 var(--bermellon); }
+.galeria__flecha:active { transform: translate(calc(3 * var(--u)), calc(-50% + 3 * var(--u))); box-shadow: 0 0 0 var(--bermellon); }
+.galeria__flecha--izq { left: calc(20 * var(--u)); }
+.galeria__flecha--der { right: calc(26 * var(--u)); }
 .galeria[data-una] .galeria__flecha { display: none; }
 
 /* ─── Work ─────────────────────────────────────────────────── */
@@ -1015,7 +1022,7 @@ ul { list-style: none; }
   .proyecto-info__datos { grid-column: 1; font-size: 24px; }
   .proyecto-info__volver { font-size: 12px; }
   .galeria__pista { height: 62vw; max-height: 440px; }
-  .galeria__flecha { font-size: 18px; }
+  .galeria__flecha { font-size: 18px; box-shadow: 4px 4px 0 var(--bermellon); }
 
   .work-intro { padding: 24px var(--margen); }
   .work-intro__fila { flex-direction: column; align-items: flex-start; gap: 16px; }
