@@ -544,21 +544,21 @@ ul { list-style: none; }
 .banda-contacto__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 0% 100%; }
 .banda-contacto__fila {
   position: absolute;
-  left: var(--margen);
-  top: calc(52 * var(--u));
+  left: calc(68 * var(--u));
+  top: calc(84 * var(--u));
   display: flex;
   align-items: center;
-  gap: calc(40 * var(--u));
+  gap: calc(44 * var(--u));
 }
+/* Mismo estilo que el título "ABOUT" de la franja de arriba */
 .banda-contacto__titulo {
   font-family: var(--f-titulo);
-  font-weight: 900;
-  font-size: calc(124 * var(--u));
-  line-height: .82;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-size: calc(134.333 * var(--u));
+  line-height: 1;
   color: var(--hueso);
 }
-.banda-contacto__cta { width: calc(420 * var(--u)); margin-top: calc(8 * var(--u)); }
+.banda-contacto__cta { width: calc(420 * var(--u)); margin-top: calc(10 * var(--u)); }
 
 /* ─── Proyecto ─────────────────────────────────────────────── */
 
@@ -983,8 +983,8 @@ ul { list-style: none; }
   .franja-about__titulo { left: var(--margen); top: 20px; font-size: 72px; }
 
   .banda-contacto { height: 320px; margin-top: 0; }
-  .banda-contacto__fila { top: 24px; right: var(--margen); flex-direction: column; align-items: stretch; gap: 16px; }
-  .banda-contacto__titulo { font-size: 64px; }
+  .banda-contacto__fila { left: var(--margen); top: 40px; right: var(--margen); flex-direction: column; align-items: stretch; gap: 14px; }
+  .banda-contacto__titulo { font-size: 72px; }
   .banda-contacto__cta { width: auto; margin-top: 0; }
 
   .proyecto-info { grid-template-columns: 1fr; padding: 32px var(--margen); border-top-width: 24px; min-height: 0; }
