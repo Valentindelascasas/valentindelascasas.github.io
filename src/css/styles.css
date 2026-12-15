@@ -967,7 +967,7 @@ ul { list-style: none; }
   .franja-about__retrato { left: auto; right: var(--margen); top: auto; bottom: 24px; width: 130px; height: 130px; }
 
   .banda-contacto { height: 240px; margin-top: 32px; }
-  .banda-contacto__img { width: auto; height: 100%; top: 0; min-width: 100%; left: 50%; transform: translateX(-50%); }
+  .banda-contacto__img { width: 100%; height: 100%; top: 0; left: 0; object-fit: cover; object-position: 88% 50%; }
   .banda-contacto__cta { left: var(--margen); right: var(--margen); width: auto; top: auto; bottom: 28px; }
 
   .proyecto-info { grid-template-columns: 1fr; padding: 32px var(--margen); border-top-width: 24px; min-height: 0; }
