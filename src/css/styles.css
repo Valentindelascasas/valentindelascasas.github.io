@@ -1128,3 +1128,42 @@ ul { list-style: none; }
   .servicios__columna { grid-template-columns: 1fr; }
   .servicios__forma { display: none; }
 }
+
+/* ─── Visor de imágenes de proyecto ───────────────────────── */
+.proyecto-info__imagen img, .galeria__item img { cursor: zoom-in; }
+.visor {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  background: rgba(0, 0, 0, .86);
+  animation: visor-entra .18s ease-out;
+}
+.visor[hidden] { display: none; }
+.visor__marco { margin: 0; max-width: calc(100vw - 200px); max-height: calc(100vh - 80px); display: grid; place-items: center; }
+.visor__img {
+  display: block; max-width: calc(100vw - 200px); max-height: calc(100vh - 80px);
+  width: auto; height: auto; object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+  animation: visor-img .22s ease-out;
+}
+.visor .visor__flecha { position: fixed; min-width: 48px; min-height: 48px; font-size: 24px; }
+.visor .visor__flecha--izq { left: 28px; }
+.visor .visor__flecha--der { right: 34px; }
+.visor[data-una] .visor__flecha { display: none; }
+.visor__cerrar {
+  position: fixed; top: 18px; right: 24px;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: none; border: 0; color: var(--blanco);
+  font: 400 40px/1 var(--f-texto); cursor: pointer; opacity: .8;
+}
+.visor__cerrar:hover { color: var(--bermellon); opacity: 1; }
+body.visor-abierto { overflow: hidden; }
+@keyframes visor-entra { from { opacity: 0; } }
+@keyframes visor-img { from { opacity: 0; transform: scale(.96); } }
+@media (max-width: 760px) {
+  .visor__marco, .visor__img { max-width: calc(100vw - 24px); max-height: calc(100vh - 160px); }
+  .visor .visor__flecha { top: auto; bottom: 28px; transform: none; }
+  .visor .visor__flecha:hover, .visor .visor__flecha:active { transform: none; }
+  .visor .visor__flecha--izq { left: calc(50% - 72px); }
+  .visor .visor__flecha--der { right: calc(50% - 72px); }
+}
+@media (prefers-reduced-motion: reduce) { .visor, .visor__img { animation: none; } }

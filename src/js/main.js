@@ -117,3 +117,46 @@ if (form) {
     window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(lineas.join("\n"))}`;
   });
 }
+
+// Visor de imágenes de proyecto: click en una imagen la amplía; flechas para pasar; click afuera o Esc cierra
+const visor = document.querySelector(".visor");
+if (visor) {
+  const imgs = [...document.querySelectorAll(".proyecto-info__imagen img, .galeria__item img")];
+  const grande = visor.querySelector(".visor__img");
+  let actual = 0, previo = null;
+  visor.toggleAttribute("data-una", imgs.length < 2);
+  const mostrar = (i) => {
+    actual = (i + imgs.length) % imgs.length;
+    grande.src = imgs[actual].currentSrc || imgs[actual].src;
+    grande.alt = imgs[actual].alt || "";
+    grande.style.animation = "none"; void grande.offsetWidth; grande.style.animation = "";
+  };
+  const abrir = (i) => {
+    previo = document.activeElement;
+    mostrar(i); visor.hidden = false; document.body.classList.add("visor-abierto");
+    visor.querySelector(".visor__cerrar").focus({ preventScroll: true });
+  };
+  const cerrar = () => {
+    visor.hidden = true; document.body.classList.remove("visor-abierto");
+    previo?.focus?.({ preventScroll: true });
+  };
+  imgs.forEach((im, i) => im.addEventListener("click", () => abrir(i)));
+  visor.querySelector(".visor__flecha--izq").addEventListener("click", (e) => { e.stopPropagation(); mostrar(actual - 1); });
+  visor.querySelector(".visor__flecha--der").addEventListener("click", (e) => { e.stopPropagation(); mostrar(actual + 1); });
+  visor.querySelector(".visor__cerrar").addEventListener("click", cerrar);
+  // Click fuera de la imagen (en el fondo oscuro) cierra
+  visor.addEventListener("click", (e) => { if (e.target !== grande && !e.target.closest(".visor__flecha")) cerrar(); });
+  addEventListener("keydown", (e) => {
+    if (visor.hidden) return;
+    if (e.key === "Escape") cerrar();
+    else if (e.key === "ArrowLeft") mostrar(actual - 1);
+    else if (e.key === "ArrowRight") mostrar(actual + 1);
+  });
+  // Deslizar con el dedo en el celular
+  let x0 = null;
+  visor.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", (e) => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+}

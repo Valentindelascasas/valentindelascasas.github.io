@@ -152,3 +152,6 @@ es:
   cv_titulo: "TRAYECTORIA"
   cv_bajada: "CV / 2010—2026<br>PUBLICACIONES, EXHIBICIONES,<br>VIDEOJUEGOS Y ANIMACIÓN."
   pie_about: "MANDALE<br>MECHA."
+cerrar:
+  en: "Close"
+  es: "Cerrar"

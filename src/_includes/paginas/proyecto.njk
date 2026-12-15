@@ -52,3 +52,11 @@
 {% endif %}
 
 {% include "partials/banda-contacto.njk" %}
+
+{# Visor: al hacer click en una imagen se amplía al centro; click afuera o Esc cierra #}
+<div class="visor" hidden role="dialog" aria-modal="true" aria-label="{{ t.galeria }}">
+  <figure class="visor__marco"><img class="visor__img" alt=""></figure>
+  <button class="galeria__flecha visor__flecha visor__flecha--izq" type="button" aria-label="{{ t.anterior }}">←</button>
+  <button class="galeria__flecha visor__flecha visor__flecha--der" type="button" aria-label="{{ t.siguiente }}">→</button>
+  <button class="visor__cerrar" type="button" aria-label="{{ t.cerrar }}">×</button>
+</div>
