@@ -32,8 +32,8 @@ ficha:
     en: "Booked"
     es: "Sin agenda"
 
-# Cursor lápiz 3D en todo el sitio (true = activado). Se puede probar en /lapiz/
-cursor_lapiz: false
+# Cursor lápiz 3D que dibuja al mantener apretado (true = activado, false = cursor normal)
+cursor_lapiz: true
 
 # Redes (dejá vacío "" las que no uses)
 redes:

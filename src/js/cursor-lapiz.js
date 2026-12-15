@@ -23,6 +23,9 @@
   const css = `
   html.con-lapiz, html.con-lapiz * { cursor: none !important; }
   html.con-lapiz input, html.con-lapiz textarea, html.con-lapiz select { cursor: text !important; }
+  .lapiz-trazos { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483646; }
+  html.dibujando, html.dibujando * { user-select: none !important; -webkit-user-select: none !important; }
+  html.con-lapiz img, html.con-lapiz a { -webkit-user-drag: none; }
   .lapiz { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647;
            perspective: 500px; opacity: 0; transition: opacity .2s; }
   .lapiz.visible { opacity: 1; }
@@ -78,6 +81,69 @@
 
   document.body.appendChild(raiz);
   document.documentElement.classList.add("con-lapiz");
+
+  // ── Dibujo: mientras se mantiene apretado, la punta deja un trazo rojo que se desvanece
+  const ROJO = "255, 77, 46";          // bermellón del sitio
+  const GROSOR = 3.5;
+  const VIDA = 1800, DESVANECER = 900; // ms que dura el trazo y cuánto tarda en irse
+  const lienzo = document.createElement("canvas");
+  lienzo.className = "lapiz-trazos";
+  lienzo.setAttribute("aria-hidden", "true");
+  document.body.appendChild(lienzo);
+  const ctx = lienzo.getContext("2d");
+  const ajustar = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    lienzo.width = innerWidth * dpr; lienzo.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  ajustar(); addEventListener("resize", ajustar);
+  let trazos = [], actual = null;
+  const enCampoDeTexto = (t) => t.closest && t.closest("input, textarea, select, [contenteditable]");
+  addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || (e.pointerType !== "mouse" && e.pointerType !== "pen") || enCampoDeTexto(e.target)) return;
+    actual = { puntos: [{ x: e.clientX, y: e.clientY, t: performance.now() }] };
+    trazos.push(actual);
+    document.documentElement.classList.add("dibujando");
+  });
+  addEventListener("pointermove", (e) => {
+    if (!actual) return;
+    const u = actual.puntos[actual.puntos.length - 1];
+    if (Math.hypot(e.clientX - u.x, e.clientY - u.y) > 1.5) actual.puntos.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+  }, { passive: true });
+  const soltar = () => { actual = null; document.documentElement.classList.remove("dibujando"); };
+  addEventListener("pointerup", soltar);
+  addEventListener("pointercancel", soltar);
+  addEventListener("scroll", () => { trazos = []; actual = null; }, { passive: true }); // el trazo es de la pantalla, no de la página
+
+  const dibujar = (ahora) => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = GROSOR;
+    trazos = trazos.filter((tr) => tr === actual || ahora - tr.puntos[tr.puntos.length - 1].t < VIDA);
+    for (const tr of trazos) {
+      const pts = tr.puntos;
+      // cada tramo se desvanece según su edad, así el trazo se borra desde la cola
+      for (let i = 1; i < pts.length; i++) {
+        const edad = tr === actual ? 0 : ahora - pts[i].t;
+        const a = Math.max(0, Math.min(1, (VIDA - edad) / DESVANECER));
+        if (a <= 0) continue;
+        ctx.strokeStyle = `rgba(${ROJO}, ${a})`;
+        ctx.beginPath();
+        const p0 = pts[i - 1], p1 = pts[i];
+        const m0 = i > 1 ? { x: (pts[i - 2].x + p0.x) / 2, y: (pts[i - 2].y + p0.y) / 2 } : p0;
+        const m1 = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+        ctx.moveTo(m0.x, m0.y);
+        ctx.quadraticCurveTo(p0.x, p0.y, m1.x, m1.y);
+        ctx.stroke();
+      }
+      if (pts.length === 1) { // un clic deja un punto
+        const a = Math.max(0, Math.min(1, (VIDA - (ahora - pts[0].t)) / DESVANECER));
+        ctx.fillStyle = `rgba(${ROJO}, ${tr === actual ? 1 : a})`;
+        ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, GROSOR / 2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(dibujar);
+  };
+  requestAnimationFrame(dibujar);
 
   // Movimiento
   let x = innerWidth / 2, y = innerHeight / 2, px = x, py = y;
