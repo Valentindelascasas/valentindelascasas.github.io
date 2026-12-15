@@ -71,6 +71,8 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("dosDigitos", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addFilter("mayus", (s) => String(s ?? "").toLocaleUpperCase("es"));
+  // Mayúsculas sin tildes (para títulos gigantes, donde la tilde choca con lo de arriba)
+  eleventyConfig.addFilter("sinTildes", (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC"));
   eleventyConfig.addFilter("esExterno", (url) => /^https?:\/\//.test(String(url ?? "")));
 
   eleventyConfig.addGlobalData("idiomas", IDIOMAS);

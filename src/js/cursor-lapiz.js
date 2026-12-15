@@ -16,7 +16,7 @@
   const TOTAL = CUERPO + PUNTA;
 
   // Colores del dibujo: caras del cuerpo, alrededor del lápiz
-  const CARAS = ["#2c2c2b", "#ff6a4f", "#222221", "#b45a47", "#343432", "#3e3e3b"];
+  const CARAS = ["#2c2c2b", "#ff6a4f", "#222221", "#d65a40", "#343432", "#b45a47"]; // negro y rojo alternados
   const MADERA = ["#f8dfaf", "#f3d6a2", "#b9c597", "#aebb8c", "#e9cf9c", "#f8dfaf"];
   const MINA = "#2a2a2a";
 
