@@ -474,7 +474,7 @@ ul { list-style: none; }
   justify-content: center;
   height: calc(46 * var(--u));
   padding: 0 calc(22 * var(--u));
-  border-radius: calc(12 * var(--u));
+  border-radius: 0;
   background: var(--bermellon);
   color: #000;
   font-family: var(--f-archivo);
@@ -977,7 +977,7 @@ ul { list-style: none; }
   .servicios__item h3 { font-size: 21px; white-space: normal; line-height: 1.02; }
   .servicios__item p { font-size: 14.5px; line-height: 1.35; margin-top: 8px; }
   .servicios__botones { grid-column: 1 / -1; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-  .servicios__boton { height: 44px; font-size: 15px; padding: 0 18px; border-radius: 10px; }
+  .servicios__boton { height: 44px; font-size: 15px; padding: 0 18px; }
 
   .franja-about { height: 300px; margin-top: 0; }
   .franja-about__titulo { left: var(--margen); top: 20px; font-size: 72px; }

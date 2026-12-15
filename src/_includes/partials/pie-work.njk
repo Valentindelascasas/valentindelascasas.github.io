@@ -9,7 +9,7 @@
   </div>
   <div class="pie-work__colofon">
     <span>{{ site.nombre | mayus }} / {{ site.ficha.ubicacion | tr(lang) | mayus }}</span>
-    <span class="redes">{% for nombre, url in site.redes %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ {'artstation':'ArtStation','behance':'Behance','linkedin':'LinkedIn','instagram':'Instagram'}[nombre] or nombre }}</a>{% endif %}{% endfor %}</span>
+    <span class="redes">{% for nombre, url in site.redes %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ {'artstation':'ArtStation','behance':'Behance','linkedin':'LinkedIn','instagram':'Instagram','x':'X'}[nombre] or nombre }}</a>{% endif %}{% endfor %}</span>
     <a href="mailto:{{ site.email }}">{{ site.email }}</a>
   </div>
 </footer>

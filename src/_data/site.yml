@@ -35,9 +35,10 @@ ficha:
 # Cursor lápiz 3D que dibuja al mantener apretado (true = activado, false = cursor normal)
 cursor_lapiz: true
 
-# Redes (dejá vacío "" las que no uses)
+# Redes: aparecen en este orden en los pies de página (dejá vacío "" las que no uses)
 redes:
+  instagram: "https://www.instagram.com/valentindelascasas/"
   artstation: "https://www.artstation.com/valentindelascasas"
   behance: "https://www.behance.net/valentindelascasas"
   linkedin: "https://www.linkedin.com/in/valentindelascasas/"
-  instagram: ""
+  x: "https://x.com/Valentindlcasas"
