@@ -421,7 +421,8 @@ ul { list-style: none; }
 
 .servicios {
   position: relative;
-  margin-top: calc(72 * var(--u));
+  margin-top: 0;
+  border-top: calc(28 * var(--u)) solid #000;
   height: calc(323 * var(--u));
   background: #000;
   overflow: hidden;
@@ -489,7 +490,7 @@ ul { list-style: none; }
   position: relative;
   display: block;
   height: calc(420 * var(--u));
-  margin-top: calc(55 * var(--u));
+  margin-top: 0;
   overflow: hidden;
 }
 .franja-about__fondo { width: 100%; height: 100%; object-fit: cover; object-position: 86% 50%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -536,7 +537,7 @@ ul { list-style: none; }
 .banda-contacto {
   position: relative;
   height: calc(1440 / 4.2316 * var(--u));
-  margin-top: calc(51 * var(--u));
+  margin-top: 0;
   overflow: hidden;
   background: #000;
 }
@@ -967,7 +968,7 @@ ul { list-style: none; }
   .servicios { margin-top: 40px; }
   /* Servicios en pantallas angostas: la palabra y la flecha arriba (ocupan todo el ancho),
      los servicios debajo con la misma tipografía y los botones al final */
-  .servicios { height: auto; margin-top: 40px; padding: 0 var(--margen) 28px; }
+  .servicios { height: auto; margin-top: 0; border-top-width: 16px; padding: 0 var(--margen) 28px; }
   .servicios__arte { position: relative; display: block; width: calc(100% + var(--margen)); height: auto; margin-left: calc(var(--margen) * -1); }
   .servicios__forma { left: auto; right: 0; width: 22%; }
   .servicios__lado-der { display: none; }
@@ -978,10 +979,10 @@ ul { list-style: none; }
   .servicios__botones { grid-column: 1 / -1; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
   .servicios__boton { height: 44px; font-size: 15px; padding: 0 18px; border-radius: 10px; }
 
-  .franja-about { height: 300px; margin-top: 32px; }
+  .franja-about { height: 300px; margin-top: 0; }
   .franja-about__titulo { left: var(--margen); top: 20px; font-size: 72px; }
 
-  .banda-contacto { height: 320px; margin-top: 32px; }
+  .banda-contacto { height: 320px; margin-top: 0; }
   .banda-contacto__fila { top: 24px; right: var(--margen); flex-direction: column; align-items: stretch; gap: 16px; }
   .banda-contacto__titulo { font-size: 64px; }
   .banda-contacto__cta { width: auto; margin-top: 0; }
