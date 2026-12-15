@@ -7,6 +7,13 @@
   <p class="about-hero__meta mono gris">{{ site.ficha.ubicacion | tr(lang) | mayus }}<br>{{ site.ficha.medios | tr(lang) | mayus }}</p>
 </section>
 
+<section class="bio">
+  <p class="bio__frase">{{ about.frase | tr(lang) }}</p>
+  <div class="bio__texto">
+    {% for parrafo in about.parrafos %}<p>{{ parrafo | tr(lang) }}</p>{% endfor %}
+  </div>
+</section>
+
 <nav class="cv-indice" aria-label="CV">
   {% for s in trayectoria %}
   <a href="#cv-{{ loop.index }}"><span class="num">{{ loop.index | dosDigitos }}</span><span class="tit">{{ s.seccion | tr(lang) }}</span></a>
