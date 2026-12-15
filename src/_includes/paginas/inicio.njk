@@ -55,21 +55,29 @@
   </div>
 </section>
 
-<section class="servicios" aria-label="{{ t.servicios_titulo }}">
-  <img class="servicios__img" src="{{ inicio.servicios.imagen }}" alt="" loading="lazy">
-  <h2 class="sr">{{ t.servicios_titulo }}</h2>
-  <div class="servicios__textos">
+<section class="servicios" aria-labelledby="servicios-titulo">
+  <h2 class="sr" id="servicios-titulo">{{ t.servicios_titulo }}</h2>
+  {# Composición del diseño: texto vertical, palabra gigante y flecha (medidas del Figma, en px de un ancho de 1440) #}
+  <svg class="servicios__arte" viewBox="0 0 800 323" aria-hidden="true" focusable="false">
+    <text class="servicios__lado" transform="translate(19.2 154.9) rotate(-90)" text-anchor="middle">{{ t.servicios_lado }}</text>
+    <text class="servicios__palabra" x="71.2" y="285.7" textLength="565" lengthAdjust="spacingAndGlyphs">{{ t.servicios_titulo | mayus }}</text>
+    <polygon class="servicios__flecha" points="687.8,64.4 714.7,64.4 714.7,20.2 767.1,154.9 714.7,289.1 714.7,245.3 687.8,245.3"/>
+  </svg>
+  <img class="servicios__forma" src="/img/inicio/servicios-forma.png" alt="" width="370" height="85">
+  <p class="servicios__lado-der" aria-hidden="true">{{ t.servicios_lado }}</p>
+
+  <div class="servicios__columna">
     {% for s in inicio.servicios.items %}
     <div class="servicios__item">
       <h3>{{ s.titulo | tr(lang) }}</h3>
       <p>{{ s.texto | tr(lang) }}</p>
     </div>
     {% endfor %}
-  </div>
-  <div class="servicios__botones">
-    {% for b in inicio.servicios.botones %}
-    <a class="servicios__boton" href="{{ b.link | l(lang) }}">{{ b.texto | tr(lang) }}</a>
-    {% endfor %}
+    <div class="servicios__botones">
+      {% for b in inicio.servicios.botones %}
+      <a class="servicios__boton" href="{{ b.link | l(lang) }}">{{ b.texto | tr(lang) }}</a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 

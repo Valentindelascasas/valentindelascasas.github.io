@@ -67,9 +67,9 @@ obras:
     titulo: "Close Encounter"
     link: ""
 
-# Bloque de servicios: imagen de fondo + textos + botones a cada categoría
+# Bloque de servicios: textos + botones a cada categoría
+# (la palabra grande "SERVICES / SERVICIOS" y la flecha se dibujan solas)
 servicios:
-  imagen: "/img/inicio/servicios.jpg"
   items:
     - titulo:
         en: "CONCEPT ART & VISUAL DEVELOPMENT"
