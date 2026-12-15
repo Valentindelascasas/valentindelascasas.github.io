@@ -24,5 +24,6 @@
     {{ content | safe }}
   </main>
   <script src="/js/main.js" defer></script>
+  {% if cursor_lapiz or site.cursor_lapiz %}<script src="/js/cursor-lapiz.js" defer></script>{% endif %}
 </body>
 </html>

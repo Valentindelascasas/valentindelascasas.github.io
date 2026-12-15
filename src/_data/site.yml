@@ -32,6 +32,9 @@ ficha:
     en: "Booked"
     es: "Sin agenda"
 
+# Cursor lápiz 3D en todo el sitio (true = activado). Se puede probar en /lapiz/
+cursor_lapiz: false
+
 # Redes (dejá vacío "" las que no uses)
 redes:
   artstation: "https://www.artstation.com/valentindelascasas"

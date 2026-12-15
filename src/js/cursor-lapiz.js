@@ -1,0 +1,116 @@
+// ─────────────────────────────────────────────────────────────
+//  Cursor lápiz 3D
+//  Un lápiz hexagonal hecho con CSS 3D (sin librerías), con los colores
+//  del dibujo original. La punta es el punto exacto del cursor.
+//  Solo se activa con mouse o trackpad; en pantallas táctiles no aparece.
+// ─────────────────────────────────────────────────────────────
+(() => {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Medidas en px (escala del cursor)
+  const LADO = 10;                     // lado del hexágono (= radio)
+  const APO = LADO * Math.cos(Math.PI / 6); // apotema
+  const CUERPO = 52;                   // largo del cuerpo
+  const PUNTA = 22;                    // largo de la punta (madera + mina)
+  const TOTAL = CUERPO + PUNTA;
+
+  // Colores del dibujo: caras del cuerpo, alrededor del lápiz
+  const CARAS = ["#2c2c2b", "#ff6a4f", "#222221", "#b45a47", "#343432", "#3e3e3b"];
+  const MADERA = ["#f8dfaf", "#f3d6a2", "#b9c597", "#aebb8c", "#e9cf9c", "#f8dfaf"];
+  const MINA = "#2a2a2a";
+
+  const css = `
+  html.con-lapiz, html.con-lapiz * { cursor: none !important; }
+  html.con-lapiz input, html.con-lapiz textarea, html.con-lapiz select { cursor: text !important; }
+  .lapiz { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647;
+           perspective: 500px; opacity: 0; transition: opacity .2s; }
+  .lapiz.visible { opacity: 1; }
+  .lapiz__giro { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+  .lapiz__eje { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+  .lapiz__eje > * { position: absolute; backface-visibility: hidden; }
+  .lapiz__cara, .lapiz__madera { box-shadow: inset 0 0 0 .7px rgba(255,255,255,.55); }
+  .lapiz__cara { left: ${-LADO / 2}px; top: ${-TOTAL}px; width: ${LADO + 0.6}px; height: ${CUERPO}px; }
+  .lapiz__madera { left: ${-LADO / 2}px; top: ${-PUNTA}px; width: ${LADO + 0.4}px; transform-origin: 50% 0;
+                   clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .lapiz__tapa { left: ${-LADO}px; top: ${-TOTAL - LADO}px; width: ${LADO * 2}px; height: ${LADO * 2}px; background: #3a3a38;
+                 clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%); }
+  .lapiz__giro { filter: drop-shadow(0 0 .6px rgba(255,255,255,.9)) drop-shadow(2px 3px 2px rgba(0,0,0,.45)); }
+  .lapiz__sombra { position: absolute; left: 0; top: 0; width: 26px; height: 8px; margin: -4px 0 0 -2px; border-radius: 50%;
+                   background: radial-gradient(closest-side, rgba(255,77,46,.45), transparent); transform: rotate(-35deg); transition: opacity .15s; }
+  .lapiz.apoyado .lapiz__sombra { opacity: .9; }
+  `;
+  const estilo = document.createElement("style");
+  estilo.textContent = css;
+  document.head.appendChild(estilo);
+
+  // Construcción del lápiz
+  const raiz = document.createElement("div");
+  raiz.className = "lapiz";
+  raiz.setAttribute("aria-hidden", "true");
+  raiz.innerHTML = `<div class="lapiz__sombra"></div><div class="lapiz__giro"><div class="lapiz__eje"></div></div>`;
+  const giro = raiz.querySelector(".lapiz__giro");
+  const eje = raiz.querySelector(".lapiz__eje");
+
+  const angSlant = Math.atan2(APO, PUNTA) * 180 / Math.PI;      // inclinación de las caras de la punta
+  const largoSlant = Math.hypot(PUNTA, APO);
+  for (let i = 0; i < 6; i++) {
+    const rot = i * 60;
+    // Cuerpo: franja negra de la goma, blanca y verde agua arriba; color de la cara abajo
+    const cara = document.createElement("div");
+    cara.className = "lapiz__cara";
+    cara.style.background = `linear-gradient(to bottom, #3a3a38 0 8px, #f4f4ef 8px 10px, #a9d6cf 10px 14px, ${CARAS[i]} 12px)`;
+    cara.style.transform = `rotateY(${rot}deg) translateZ(${APO}px)`;
+    eje.appendChild(cara);
+    // Punta: madera que termina en la mina
+    const m = document.createElement("div");
+    m.className = "lapiz__madera";
+    m.style.height = `${largoSlant}px`;
+    m.style.background = `linear-gradient(to bottom, ${MADERA[i]} 0 64%, ${MINA} 64%)`;
+    m.style.transform = `rotateY(${rot}deg) translateZ(${APO}px) rotateX(${-angSlant}deg)`;
+    eje.appendChild(m);
+  }
+  const tapa = document.createElement("div");
+  tapa.className = "lapiz__tapa";
+  tapa.style.transform = `rotateX(90deg)`;
+  tapa.style.transformOrigin = `50% 50%`;
+  eje.appendChild(tapa);
+
+  document.body.appendChild(raiz);
+  document.documentElement.classList.add("con-lapiz");
+
+  // Movimiento
+  let x = innerWidth / 2, y = innerHeight / 2, px = x, py = y;
+  let vx = 0, vy = 0, spin = 0, inclinacion = 0, sobreLink = false, apoyado = false, visible = false;
+
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    x = e.clientX; y = e.clientY;
+    if (!visible) { px = x; py = y; visible = true; raiz.classList.add("visible"); }
+    const t = e.target;
+    const enCampo = t.closest && t.closest("input, textarea, select");
+    raiz.style.display = enCampo ? "none" : "";
+    sobreLink = !!(t.closest && t.closest("a, button, [role=button], label, summary"));
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { visible = false; raiz.classList.remove("visible"); });
+  addEventListener("blur", () => { visible = false; raiz.classList.remove("visible"); });
+  addEventListener("pointerdown", () => { apoyado = true; raiz.classList.add("apoyado"); });
+  addEventListener("pointerup", () => { apoyado = false; raiz.classList.remove("apoyado"); });
+
+  const cuadro = () => {
+    vx += ((x - px) - vx) * 0.25;
+    vy += ((y - py) - vy) * 0.25;
+    px = x; py = y;
+    if (!reducir) spin = (spin + 0.6 + Math.min(Math.hypot(vx, vy), 40) * 0.35) % 360;
+    // Se inclina hacia donde va, como cuando se dibuja
+    const objetivo = Math.max(-28, Math.min(28, vx * 1.4));
+    inclinacion += (objetivo - inclinacion) * 0.15;
+    const base = sobreLink ? 22 : 38;               // sobre un link se endereza un poco
+    const presion = apoyado ? 0.88 : 1;
+    raiz.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    giro.style.transform = `scale(${presion}) rotateZ(${base + inclinacion}deg) rotateX(${18 - vy * 0.6}deg)`;
+    eje.style.transform = `rotateY(${spin}deg)`;
+    requestAnimationFrame(cuadro);
+  };
+  requestAnimationFrame(cuadro);
+})();
