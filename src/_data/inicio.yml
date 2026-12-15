@@ -71,7 +71,7 @@ servicios:
   items:
     - titulo:
         en: "CONCEPT ART & VISUAL DEVELOPMENT"
-        es: "CONCEPT ART Y DESARROLLO VISUAL"
+        es: "CONCEPT ART Y VIS/DEV"
       texto:
         en: "Worldbuilding exploration, characters, environment and props. Splash art illustrations, assets preparation, rendering and integration."
         es: "Exploración de mundos, personajes, escenarios y props. Ilustraciones splash art, preparación de assets, render e integración."

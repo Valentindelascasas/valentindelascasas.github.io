@@ -22,7 +22,7 @@ ficha:
   practica: "Concept Artist / VisDev / Comic Artist"
   medios:
     en: "Ink, print & digital"
-    es: "Tinta, impresión y digital"
+    es: "Digital y tradi"
   ubicacion: "Buenos Aires, AR"
   disponible: true          # true = muestra "Available"; false = "Booked"
   texto_disponible:
@@ -30,7 +30,7 @@ ficha:
     es: "Disponible"
   texto_no_disponible:
     en: "Booked"
-    es: "Sin agenda"
+    es: "No disponible"
 
 # Cursor lápiz 3D que dibuja al mantener apretado (true = activado, false = cursor normal)
 cursor_lapiz: true
