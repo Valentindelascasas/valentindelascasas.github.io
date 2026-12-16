@@ -6,10 +6,13 @@ anio: "2022—2024"
 rol: "Script & art"
 rol_es: "Guion y dibujo"
 portada: "/img/proyectos/missing-number/portada.jpg"
+imagen_principal: "/img/proyectos/missing-number/av-corrientes-02.jpg"
 galeria:
+  - "/img/proyectos/missing-number/av-corrientes-01.jpg"
+  - "/img/proyectos/missing-number/av-corrientes-03.jpg"
+  - "/img/proyectos/missing-number/av-corrientes-05.jpg"
+  - "/img/proyectos/missing-number/av-corrientes-06.jpg"
   - "/img/proyectos/missing-number/02.jpg"
-  - "/img/proyectos/missing-number/01.jpg"
-  - "/img/proyectos/missing-number/03.jpg"
 orden: 1
 texto_es: |
   Inspirado en el manga y los videojuegos de los noventa, Missing Number cuenta las historias de dos detectives obsesionados con los arcades, que recorren su neo-ciudad cada vez más grande y confusa, y buscan consuelo y seguridad en la nostalgia a través de una serie de misterios interminables, combos y conexiones ocultas.
