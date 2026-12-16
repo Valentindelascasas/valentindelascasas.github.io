@@ -6,9 +6,9 @@ anio: 2026
 rol: "Concept Artist & Unity UI/Asset Implementer"
 rol_es: "Concept Artist e implementación de UI y assets en Unity"
 portada: "/img/proyectos/tejito/portada.jpg"
-imagen_principal: "/img/proyectos/tejito/pantallas-01.jpg"
+imagen_principal: "/img/proyectos/tejito/banner.jpg"
 galeria:
-  - "/img/proyectos/tejito/01.jpg"
+  - "/img/proyectos/tejito/pantallas-01.jpg"
   - "/img/proyectos/tejito/pantallas-02.jpg"
   - "/img/proyectos/tejito/ui-kit.jpg"
 orden: 3
