@@ -6,8 +6,11 @@ anio: 2026
 rol: "Concept Artist & Unity UI/Asset Implementer"
 rol_es: "Concept Artist e implementación de UI y assets en Unity"
 portada: "/img/proyectos/tejito/portada.jpg"
+imagen_principal: "/img/proyectos/tejito/pantallas-01.jpg"
 galeria:
   - "/img/proyectos/tejito/01.jpg"
+  - "/img/proyectos/tejito/pantallas-02.jpg"
+  - "/img/proyectos/tejito/ui-kit.jpg"
 orden: 3
 texto_es: |
   Un arcade de física para celulares que reinventa el clásico tejo de playa. En un mundo submarino de fantasía, campeones del fondo del mar compiten por quedarse con la perla sagrada: el tejín.
