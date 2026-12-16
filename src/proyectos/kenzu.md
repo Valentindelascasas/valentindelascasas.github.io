@@ -1,13 +1,19 @@
 ---
-# Oculto hasta tener imágenes. Para mostrarlo: borrá la línea "oculto: true".
-oculto: true
 titulo: "Kenzu: Shadow and Light"
 categoria: videogames
 cliente: "Lambda Forge"
 anio: 2025
 rol: "Lead Concept Artist"
-portada: ""
-galeria: []
+portada: "/img/proyectos/kenzu/portada.jpg"
+imagen_principal: "/img/proyectos/kenzu/portada-kenzu.jpg"
+imagen_principal_entera: true
+galeria:
+  - "/img/proyectos/kenzu/01-enemigos-y-personajes.jpg"
+  - "/img/proyectos/kenzu/02-jefes.jpg"
+  - "/img/proyectos/kenzu/03-clan-kobuko.jpg"
+  - "/img/proyectos/kenzu/04-escenarios.jpg"
+  - "/img/proyectos/kenzu/05-scrapyard.jpg"
+  - "/img/proyectos/kenzu/06-campamento.jpg"
 orden: 5
 texto_es: |
   **The Scrapyard.** Kenzu es un metroidvania 2D. El Scrapyard, su primer bioma, es donde Kenzu empieza su viaje para salvar a los suyos, los Katos, de la influencia maligna de los tres reyes Muscari.
