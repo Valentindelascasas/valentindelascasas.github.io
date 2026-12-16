@@ -5,7 +5,7 @@ cliente: "Casa Moco"
 anio: 2024
 rol: "Acrylic & oil"
 rol_es: "Acrílico y óleo"
-portada: "/img/proyectos/las-flores-del-mal/portada.jpg"
+portada: "/img/proyectos/las-flores-del-mal/portada-flores.jpg"
 imagen_principal: "/img/proyectos/las-flores-del-mal/postales.jpg"
 galeria:
   - "/img/proyectos/las-flores-del-mal/postal-01.jpg"
