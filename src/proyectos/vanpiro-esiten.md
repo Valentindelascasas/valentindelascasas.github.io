@@ -8,7 +8,13 @@ rol_es: "Guion y dibujo"
 cliente: "Webcomic Mutante / Fondo de Ojos"
 anio: "2023—2025"
 portada: "/img/proyectos/vanpiro-esiten/portada.jpg"
+imagen_principal: "/img/proyectos/vanpiro-esiten/tapa-y-contratapa.jpg"
 galeria:
+  - "/img/proyectos/vanpiro-esiten/pagina-02.jpg"
+  - "/img/proyectos/vanpiro-esiten/pagina-04.jpg"
+  - "/img/proyectos/vanpiro-esiten/pagina-07.jpg"
+  - "/img/proyectos/vanpiro-esiten/ilustracion-01.jpg"
+  - "/img/proyectos/vanpiro-esiten/pagina-01.jpg"
   - "/img/proyectos/vanpiro-esiten/01.jpg"
 orden: 4
 texto_es: |
