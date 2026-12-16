@@ -43,7 +43,7 @@ obras:
   - imagen: "/img/inicio/obra-1.jpg"
     titulo: "Missing Number"
     link: "/proyectos/missing-number/"
-  - imagen: "/img/inicio/obra-2.jpg"
+  - imagen: "/img/inicio/obra-2-rosa.jpg"
     titulo: "Las Flores del Mal"
     link: "/proyectos/las-flores-del-mal/"
   - imagen: "/img/inicio/obra-3.jpg"
@@ -55,15 +55,15 @@ obras:
   - imagen: "/img/inicio/obra-5.jpg"
     titulo: "Pintor de Flores"
     link: "/proyectos/pintor-de-flores/"
-  - imagen: "/img/inicio/obra-6.jpg"
+  - imagen: "/img/inicio/obra-6-fondo-de-ojos.webp"
     titulo: "Fondo de Ojos"
     link: "https://www.fondodeojos.com"
   - imagen: "/img/inicio/obra-7.jpg"
     titulo: "Tranki 120"
     link: "/proyectos/tranki-120/"
-  - imagen: "/img/inicio/obra-8.jpg"   # a reemplazar más adelante
-    titulo: ""
-    link: ""
+  - imagen: "/img/inicio/obra-8-kenzu.jpg"
+    titulo: "Kenzu: Shadow and Light"
+    link: "/proyectos/kenzu/"
 
 # Bloque de servicios: textos + botones a cada categoría
 # (la palabra grande "SERVICES / SERVICIOS" y la flecha se dibujan solas)
