@@ -9,6 +9,7 @@ imagen_principal: "/img/proyectos/kenzu/portada-kenzu.jpg"
 imagen_principal_entera: true
 galeria:
   - "/img/proyectos/kenzu/01-enemigos-y-personajes.jpg"
+  - "/img/proyectos/kenzu/01b-personaje-principal.jpg"
   - "/img/proyectos/kenzu/02-jefes.jpg"
   - "/img/proyectos/kenzu/03-clan-kobuko.jpg"
   - "/img/proyectos/kenzu/04-escenarios.jpg"
