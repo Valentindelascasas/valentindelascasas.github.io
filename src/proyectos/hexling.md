@@ -1,6 +1,7 @@
 ---
 titulo: "Hexling"
 categoria: videogames
+cliente: "Lambda Forge"
 anio: 2026
 rol: "Lead Concept Art"
 portada: "/img/proyectos/hexling/portada.jpg"

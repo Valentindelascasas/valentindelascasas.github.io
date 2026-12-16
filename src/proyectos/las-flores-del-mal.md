@@ -6,8 +6,24 @@ anio: 2024
 rol: "Acrylic & oil"
 rol_es: "Acrílico y óleo"
 portada: "/img/proyectos/las-flores-del-mal/portada.jpg"
+imagen_principal: "/img/proyectos/las-flores-del-mal/postales.jpg"
 galeria:
-  - "/img/proyectos/las-flores-del-mal/01.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-01.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-02.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-03.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-04.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-05.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-06.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-07.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-08.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-09.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-10.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-11.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-12.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-13.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-14.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-15.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-16.jpg"
 orden: 1
 texto_es: |
   Serie de pinturas de flores en acrílico y óleo, de las que también hago postales.
