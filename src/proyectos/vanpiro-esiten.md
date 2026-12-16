@@ -15,7 +15,6 @@ galeria:
   - "/img/proyectos/vanpiro-esiten/pagina-07.jpg"
   - "/img/proyectos/vanpiro-esiten/ilustracion-01.jpg"
   - "/img/proyectos/vanpiro-esiten/pagina-01.jpg"
-  - "/img/proyectos/vanpiro-esiten/01.jpg"
 orden: 4
 texto_es: |
   Inspirado en *Las Flores del Mal* de Baudelaire, Vanpiro Esiten es una historia de transición al posthumanismo no binarix. Una oda a la tristeza, a los grandes maestros del arte, a la poesía y a la arquitectura gótica.
