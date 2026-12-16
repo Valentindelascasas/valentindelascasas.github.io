@@ -21,7 +21,7 @@
 
 <section class="proyecto-info">
   {% if principal %}
-  <figure class="proyecto-info__imagen">
+  <figure class="proyecto-info__imagen{% if d.imagen_principal_entera %} proyecto-info__imagen--entera{% endif %}">
     <img src="{{ principal }}" alt="{{ titulo }}" loading="lazy">
   </figure>
   {% endif %}

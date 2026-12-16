@@ -7,7 +7,13 @@ rol_es: "Guion y dibujo"
 cliente: "Fondo de Ojos"
 anio: 2026
 portada: "/img/proyectos/pintor-de-flores/portada.jpg"
+imagen_principal: "/img/proyectos/pintor-de-flores/color.jpg"
+imagen_principal_entera: true
 galeria:
+  - "/img/proyectos/pintor-de-flores/pagina-08.jpg"
+  - "/img/proyectos/pintor-de-flores/pagina-10.jpg"
+  - "/img/proyectos/pintor-de-flores/pagina-13.jpg"
+  - "/img/proyectos/pintor-de-flores/pagina-16.jpg"
   - "/img/proyectos/pintor-de-flores/01.jpg"
 orden: 3
 texto_es: |

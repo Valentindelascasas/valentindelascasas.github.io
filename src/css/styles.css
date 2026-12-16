@@ -573,6 +573,8 @@ ul { list-style: none; }
 }
 .proyecto-info__imagen { grid-column: 1; margin: 0; align-self: start; }
 .proyecto-info__imagen img { width: 100%; aspect-ratio: 297 / 210; object-fit: cover; background: #131312; }
+/* Imagen vertical: se muestra entera dentro del recuadro apaisado, sin recortar */
+.proyecto-info__imagen--entera img { object-fit: contain; }
 .proyecto-info__datos { grid-column: 2; font-family: var(--f-titulo); font-size: calc(32 * var(--u)); line-height: 1; }
 .proyecto-info__titulo { font-weight: 700; }
 .proyecto-info__rol { font-style: italic; margin-bottom: 1em; }
