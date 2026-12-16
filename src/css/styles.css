@@ -316,6 +316,8 @@ ul { list-style: none; }
   letter-spacing: calc(-3 * var(--u));
   text-transform: uppercase;
   overflow-wrap: break-word;
+  /* No pasar por debajo de la estrella giratoria (que empieza ~766u desde la izquierda) */
+  max-width: calc(766 * var(--u) - var(--margen) - 12 * var(--u));
 }
 .manifiesto__arte { position: relative; width: calc(540 * var(--u)); }
 .manifiesto__personaje {
@@ -980,7 +982,7 @@ ul { list-style: none; }
   .manifiesto { flex-direction: column; min-height: 0; }
   .manifiesto__texto { width: 100%; padding: 24px var(--margen) 0; gap: 20px; }
   .manifiesto__volanta { font-size: 11px; }
-  .manifiesto__titulo { font-size: clamp(64px, 20vw, 160px); letter-spacing: -2px; }
+  .manifiesto__titulo { font-size: clamp(64px, 20vw, 160px); letter-spacing: -2px; max-width: none; }
   .manifiesto__arte { width: 100%; height: 92vw; max-height: 540px; }
   .manifiesto__personaje { left: auto; right: 0; top: 0; width: 88vw; max-width: 520px; height: 100%; object-fit: contain; object-position: right bottom; }
   .manifiesto__estrella { left: 8vw; top: 8%; width: 28vw; height: auto; max-width: 180px; }
