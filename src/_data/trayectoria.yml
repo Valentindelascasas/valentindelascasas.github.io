@@ -75,11 +75,14 @@
     - anio: 2026
       titulo: "<<Hokus>>"
       detalle: "Lambda Forge - Lead Concept Art"
-    - anio: 2024
-      titulo: "<<Otobi>>"
-      detalle: "Lambda Forge - Lead Concept Art"
     - anio: 2025
       titulo: "<<Kenzu>>"
+      detalle: "Lambda Forge - Lead Concept Art"
+    - anio: 2024
+      titulo: "<<The Souls of Melon Bay>>"
+      detalle: "Concept Artist"
+    - anio: 2024
+      titulo: "<<Otobi>>"
       detalle: "Lambda Forge - Lead Concept Art"
     - anio: 2024
       titulo: "<<Champions of Mirra>>"
@@ -133,9 +136,6 @@
     es: "ANIMACIÓN"
   columna: derecha
   entradas:
-    - anio: 2026
-      titulo: "<<Elena Silver>>"
-      detalle: "MIXTA. Concept Art"
     - anio: 2026
       titulo: "<<El Cuarto de Nico - Cuarteto de Nos>>"
       detalle: "MIXTA. Storyboard"

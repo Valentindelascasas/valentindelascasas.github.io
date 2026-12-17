@@ -1,6 +1,8 @@
 ---
 titulo: "El Cuarto de Nico"
 categoria: animations
+# Oculto mientras la sección Animación no se muestra. Para mostrarlo: borrá la línea "oculto: true".
+oculto: true
 cliente: "Mixta"
 anio: 2026
 rol: "Storyboard"

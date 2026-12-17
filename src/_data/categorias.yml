@@ -10,10 +10,12 @@
   nombre:
     en: "Videogames"
     es: "Videojuegos"
-- id: animations
-  nombre:
-    en: "Animations"
-    es: "Animación"
+# Animación: sacada por ahora (no hay trabajos para mostrar). Para volver a mostrarla,
+# pegá este bloque de nuevo:
+# - id: animations
+#   nombre:
+#     en: "Animations"
+#     es: "Animación"
 - id: visual-arts
   nombre:
     en: "Visual Arts"
