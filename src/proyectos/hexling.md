@@ -5,8 +5,9 @@ cliente: "Lambda Forge"
 anio: 2026
 rol: "Lead Concept Art"
 portada: "/img/proyectos/hexling/portada.jpg"
-imagen_principal: "/img/proyectos/hexling/pantalla-mazo.jpg"
+imagen_principal: "/img/proyectos/hexling/bosque.jpg"
 galeria:
+  - "/img/proyectos/hexling/pantalla-mazo.jpg"
   - "/img/proyectos/hexling/cartas-01.jpg"
   - "/img/proyectos/hexling/personajes.jpg"
   - "/img/proyectos/hexling/cartas-02.jpg"

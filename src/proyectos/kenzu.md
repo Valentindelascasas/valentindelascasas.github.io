@@ -15,7 +15,7 @@ galeria:
   - "/img/proyectos/kenzu/04-escenarios.jpg"
   - "/img/proyectos/kenzu/05-scrapyard.jpg"
   - "/img/proyectos/kenzu/06-campamento.jpg"
-orden: 5
+orden: 1
 texto_es: |
   **The Scrapyard.** Kenzu es un metroidvania 2D. El Scrapyard, su primer bioma, es donde Kenzu empieza su viaje para salvar a los suyos, los Katos, de la influencia maligna de los tres reyes Muscari.
 
