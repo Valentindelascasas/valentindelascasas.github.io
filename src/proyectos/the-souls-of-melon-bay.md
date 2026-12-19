@@ -12,10 +12,10 @@ galeria:
   - "/img/proyectos/the-souls-of-melon-bay/objetos.jpg"
 orden: 5
 texto_es: |
-  Un juego de misterio pirata donde cada personaje tiene dos versiones: la humana y su alma.
+  Una serie de coleccionables y juegos narrativos que mezcla una historia de piratas, el misterio de lo sobrenatural y la aventura.
 
-  Como Concept Artist diseñé personajes humanos y sus almas, escenarios, escenas de historia y objetos y reliquias.
+  Como Concept Artist creé personajes, props, escenarios, cómic, piezas para animación y assets de personajes y objetos generativos.
 ---
-A pirate mystery game where every character has two sides: their human self and their soul.
+A series of collectibles and narrative games that blends a pirate story, the mystery of the supernatural and adventure.
 
-As Concept Artist I designed human characters and their souls, environments, story scenes, and props and relics.
+As Concept Artist I created characters, props, environments, comics, animation pieces, and generative character and item assets.
