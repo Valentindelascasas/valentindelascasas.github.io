@@ -13,10 +13,10 @@ galeria:
   - "/img/proyectos/champions-of-mirra/objetos.jpg"
 orden: 6
 texto_es: |
-  Un juego de campeones con habilidades únicas, cada uno con su propio planeta y estilo de combate.
+  Un battle royale para celulares en el que elegís un campeón de distintas regiones y usás sus habilidades especiales para ser el último en quedar con vida.
 
-  Como Concept Artist trabajé en el diseño de campeones, sus hojas de color y materiales, los íconos de habilidades y objetos, y la caja de objetos desde el boceto hasta la versión final.
+  Hice los concepts de los personajes, las hojas de referencia para su modelado 3D, props de los escenarios y los íconos de habilidades y objetos.
 ---
-A champions game where each hero comes from their own planet with a unique fighting style.
+A mobile battle royale where you play a champion from one of several regions and use their special abilities to be the last one standing.
 
-As Concept Artist I worked on champion designs, their color and material sheets, ability and item icons, and the item box from first sketch to final version.
+I created the character concepts, reference sheets for their 3D modeling, environment props, and the ability and item icons.
