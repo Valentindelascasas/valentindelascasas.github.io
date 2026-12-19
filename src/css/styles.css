@@ -1235,6 +1235,9 @@ body.visor-abierto { overflow: hidden; }
 .cuaderno__flecha:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--bermellon); }
 .cuaderno__flecha:disabled { opacity: .25; pointer-events: none; }
 .cuaderno__libro.is-cerrado .cuaderno__cara { box-shadow: none; }
+/* La tapa es un poco más grande que las hojas, como en un cuaderno de verdad */
+.cuaderno__fondo + .cuaderno__hoja > .cuaderno__cara--frente { overflow: visible; }
+.cuaderno__fondo + .cuaderno__hoja .cuaderno__tapa { inset: -2.6% -3.6% -2.6% -1%; }
 [data-hoja], .cuaderno__flecha { cursor: pointer; }
 
 @media (max-width: 900px) {
