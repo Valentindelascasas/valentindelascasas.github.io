@@ -1,6 +1,8 @@
 ---
 titulo: "Las Flores del Mal"
 categoria: visual-arts
+# Muestra el cuaderno de flores para hojear (sus páginas se editan en src/_data/cuaderno.yml)
+cuaderno: true
 cliente: "Casa Moco"
 anio: 2024
 rol: "Acrylic & oil"
