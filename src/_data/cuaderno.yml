@@ -4,6 +4,7 @@
 titulo:
   en: "Flowers"
   es: "Flores"
+tapa: "/img/cuaderno/tapa.webp"
 paginas:
   - "/img/proyectos/las-flores-del-mal/postal-01.jpg"
   - "/img/proyectos/las-flores-del-mal/postal-02.jpg"

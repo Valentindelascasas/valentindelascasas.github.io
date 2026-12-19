@@ -1216,19 +1216,9 @@ body.visor-abierto { overflow: hidden; }
 
 .cuaderno__tapa {
   position: absolute; inset: 0;
-  background:
-    radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.07), transparent 60%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 2px, transparent 2px 5px),
-    #1c1a19;
-  border-radius: 0 6px 6px 0;
-  box-shadow: inset 6px 0 10px rgba(0,0,0,.6), 0 calc(24 * var(--u)) calc(50 * var(--u)) rgba(0,0,0,.6);
-  display: grid; place-items: center;
-  container-type: inline-size;
+  background: center / 100% 100% no-repeat;
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.55));
 }
-.cuaderno__elastico { position: absolute; top: 0; bottom: 0; right: 12%; width: 2.2%; background: var(--bermellon); box-shadow: 2px 0 4px rgba(0,0,0,.5); }
-.cuaderno__etiqueta { background: #efe7d6; color: #1c1a19; padding: 9% 10%; width: 62%; text-align: center; transform: rotate(-1.5deg); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
-.cuaderno__titulo { font-family: var(--f-titulo); font-weight: 900; font-size: 15cqw; line-height: .9; letter-spacing: .02em; }
-.cuaderno__autor { margin-top: .6em; font-family: var(--f-mono); font-size: max(2.4cqw, 8px); letter-spacing: .08em; }
 
 .cuaderno__controles { display: flex; align-items: center; justify-content: center; gap: calc(28 * var(--u)); margin-top: calc(40 * var(--u)); }
 .cuaderno__cuenta { min-width: calc(260 * var(--u)); text-align: center; font-family: var(--f-mono); font-size: calc(13 * var(--u)); color: var(--gris-2); letter-spacing: .08em; }
@@ -1244,6 +1234,7 @@ body.visor-abierto { overflow: hidden; }
 .cuaderno__flecha:hover { transform: translate(-2px, -2px); box-shadow: calc(9 * var(--u)) calc(9 * var(--u)) 0 var(--bermellon); }
 .cuaderno__flecha:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--bermellon); }
 .cuaderno__flecha:disabled { opacity: .25; pointer-events: none; }
+.cuaderno__libro.is-cerrado .cuaderno__cara { box-shadow: none; }
 [data-hoja], .cuaderno__flecha { cursor: pointer; }
 
 @media (max-width: 900px) {

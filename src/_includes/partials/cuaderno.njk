@@ -10,7 +10,7 @@
       <div class="cuaderno__hoja" data-hoja>
         <div class="cuaderno__cara cuaderno__cara--frente">
           {% if f == 'tapa' %}
-          <div class="cuaderno__tapa"></div>
+          <div class="cuaderno__tapa"{% if cuaderno.tapa %} style="background-image:url('{{ cuaderno.tapa }}')"{% endif %}></div>
           {% else %}
           <div class="cuaderno__papel"><img src="{{ f }}" alt="{{ cuaderno.titulo | tr(lang) }} — {{ h * 2 }}" loading="lazy" draggable="false"></div>
           {% endif %}

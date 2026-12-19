@@ -58,6 +58,7 @@ content:
     path: src/_data/cuaderno.yml
     format: yaml
     fields:
+      - { name: tapa, label: "Foto de la tapa", type: image, options: { path: src/img/cuaderno } }
       - name: paginas
         label: "Páginas del cuaderno (una flor por página, en orden). Para sumar una flor, agregá una imagen al final"
         type: image

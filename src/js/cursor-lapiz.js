@@ -103,9 +103,9 @@
     const cabeza = (estilo, t) => pieza(`left:0;top:${C}px;width:0;height:0;${estilo}`, t);
     const R = 7; // radio del centro
     // dorso verde
-    pieza(`left:${-R - 2}px;top:${C - R - 2}px;width:${2 * R + 4}px;height:${2 * R + 4}px;border-radius:50%;background:#3d7a33`, "translateZ(-1.2px)");
+    pieza(`left:${-R - 2}px;top:${C - R - 2}px;width:${2 * R + 4}px;height:${2 * R + 4}px;border-radius:50%;background:#3d7a33`, "translateZ(2.9px)");
     // pétalos: dos coronas
-    [[16, 11, 0, "#f2b80f", "#ffd84a", -0.6], [16, 9.5, 11.25, "#e89a06", "#ffc928", -0.2]].forEach(([n, largo, off, c1, c2, z]) => {
+    [[16, 11, 0, "#f2b80f", "#ffd84a", 3.3], [16, 9.5, 11.25, "#e89a06", "#ffc928", 3.7]].forEach(([n, largo, off, c1, c2, z]) => {
       for (let i = 0; i < n; i++)
         pieza(`left:-2.6px;top:${C - R - largo + 2}px;width:5.2px;height:${largo}px;border-radius:50% 50% 50% 50% / 80% 80% 20% 20%;background:linear-gradient(to top,${c1},${c2})`,
           `translateZ(${z}px) rotateZ(${i * (360 / n) + off}deg)`, `50% ${largo + R - 2}px`);
@@ -113,7 +113,7 @@
     // centro marrón con semillas
     pieza(`left:${-R}px;top:${C - R}px;width:${2 * R}px;height:${2 * R}px;border-radius:50%;
       background:radial-gradient(circle at 40% 35%,#8a5a2b 0 18%,#5a3416 45%,#3a200c 75%),repeating-conic-gradient(#4a2a10 0 10deg,#6b4220 10deg 20deg);
-      background-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)`, "translateZ(.4px)");
+      background-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)`, "translateZ(4.2px)");
     raiz.querySelector(".lapiz__sombra").style.background = "radial-gradient(closest-side, rgba(242,184,15,.45), transparent)";
   }
 
