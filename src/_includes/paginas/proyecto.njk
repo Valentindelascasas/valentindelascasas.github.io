@@ -33,6 +33,7 @@
     <div class="proyecto-info__texto">
       {% if lang == 'es' and d.texto_es %}{{ d.texto_es | md | safe }}{% else %}{{ p.content | safe }}{% endif %}
     </div>
+    {% if d.video %}<a class="cta proyecto-info__video" href="{{ d.video }}" target="_blank" rel="noopener">{{ t.ver_video }}</a>{% endif %}
     <a class="proyecto-info__volver" href="{{ ('/work/' + d.categoria + '/') | l(lang) }}">{{ t.volver_a }} {{ catNombre | mayus }}</a>
   </div>
 </section>

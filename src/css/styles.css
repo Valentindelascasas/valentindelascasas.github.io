@@ -586,6 +586,8 @@ ul { list-style: none; }
 .proyecto-info__texto p + p { margin-top: 1em; }
 .proyecto-info__volver { margin-top: calc(32 * var(--u)); display: inline-block; font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--bermellon); letter-spacing: .06em; }
 .proyecto-info__volver:hover { color: var(--blanco); }
+.proyecto-info__video { display: inline-flex; width: fit-content; margin-top: calc(28 * var(--u)); font-size: calc(18 * var(--u)); height: calc(50 * var(--u)); }
+.proyecto-info__video + .proyecto-info__volver { display: block; }
 
 .galeria { position: relative; background: #000; }
 .galeria__pista {
@@ -1029,6 +1031,7 @@ ul { list-style: none; }
   .proyecto-info__imagen { margin-bottom: 24px; }
   .proyecto-info__datos { grid-column: 1; font-size: 24px; }
   .proyecto-info__volver { font-size: 12px; }
+  .proyecto-info__video { font-size: 16px; height: 44px; padding: 0 18px; }
   .galeria__pista { height: 62vw; max-height: 440px; }
   .galeria__flecha { font-size: 18px; box-shadow: 4px 4px 0 var(--bermellon); }
 
