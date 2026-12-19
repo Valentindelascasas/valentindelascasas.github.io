@@ -79,50 +79,49 @@
   tapa.style.transformOrigin = `50% 50%`;
   eje.appendChild(tapa);
 
-  // ── En Artes visuales el lápiz se convierte en una rosa (misma técnica 3D)
-  const rosa = document.body.classList.contains("categoria-visual-arts");
-  if (rosa) {
+  // ── En Artes visuales el lápiz se convierte en un girasolcito (misma técnica 3D)
+  const flor = document.body.classList.contains("categoria-visual-arts");
+  if (flor) {
     eje.innerHTML = "";
-    const TALLO = 46, L = 2.6, A = L * Math.cos(Math.PI / 6);
-    const VERDES = ["#3f7a45", "#2f5f36", "#4f8c4f", "#2b5531", "#45804a", "#336a3a"];
+    const TALLO = 44, L = 2.8, A = L * Math.cos(Math.PI / 6);
+    const VERDES = ["#4b8a3f", "#356b2e", "#5a9a48", "#2f6029", "#4f8f43", "#3a7332"];
     const pieza = (estilo, transform, origen) => {
       const d = document.createElement("div");
       d.style.cssText = estilo + `;transform:${transform};transform-origin:${origen || "50% 50%"};backface-visibility:visible`;
       eje.appendChild(d);
+      return d;
     };
-    // tallo: prisma hexagonal fino
+    // tallo: prisma hexagonal
     for (let i = 0; i < 6; i++)
       pieza(`left:${-L / 2}px;top:${-TALLO}px;width:${L + 0.5}px;height:${TALLO}px;background:${VERDES[i]}`, `rotateY(${i * 60}deg) translateZ(${A}px)`);
-    // hojas del tallo
-    [[0, -22, -28], [180, -32, -32]].forEach(([ry, y, rz]) =>
-      pieza(`left:0;top:${y}px;width:15px;height:7px;margin-top:-3.5px;border-radius:100% 0 100% 0;background:linear-gradient(160deg,#6fae5c,#2f6b3a)`,
+    // hojas grandes del tallo
+    [[0, -18, -35], [180, -27, -40]].forEach(([ry, y, rz]) =>
+      pieza(`left:0;top:${y}px;width:17px;height:10px;margin-top:-5px;border-radius:100% 0 100% 0;background:linear-gradient(160deg,#7cbf5a,#2f6b2c)`,
         `rotateY(${ry}deg) translateZ(1px) rotateZ(${rz}deg)`, "0 50%"));
-    const base = -TALLO;
-    // sépalos
-    for (let i = 0; i < 5; i++)
-      pieza(`left:-3px;top:${base}px;width:6px;height:8px;background:#3f7a45;clip-path:polygon(0 0,100% 0,50% 100%)`,
-        `rotateY(${i * 72 + 20}deg) translateZ(2px) rotateX(55deg)`, "50% 0");
-    // fondo de la copa
-    pieza(`left:-8px;top:${base - 8}px;width:16px;height:16px;border-radius:50%;background:#9c2f4b`, "rotateX(90deg)");
-    // pétalos: tres vueltas, de afuera hacia adentro
-    const vueltas = [
-      { n: 6, w: 19, h: 20, z: 5.6, x: -38, off: 0, c: "linear-gradient(to top,#a8324f,#e0708a 55%,#f7c1cb)" },
-      { n: 5, w: 15, h: 18, z: 3.5, x: -16, off: 36, c: "linear-gradient(to top,#b23656,#e57d95 60%,#f9d0d7)" },
-      { n: 4, w: 11, h: 16, z: 1.6, x: -4, off: 15, c: "linear-gradient(to top,#9c2846,#d4566f 70%,#ee9aab)" },
-    ];
-    vueltas.forEach((v) => {
-      for (let i = 0; i < v.n; i++)
-        pieza(`left:${-v.w / 2}px;top:${base - v.h}px;width:${v.w}px;height:${v.h}px;border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;background:${v.c};box-shadow:inset 0 0 0 .6px rgba(120,20,45,.45)`,
-          `rotateY(${i * (360 / v.n) + v.off}deg) translateZ(${v.z}px) rotateX(${v.x}deg)`, "50% 100%");
+    // cabeza: un disco que mira hacia adelante, levemente inclinado
+    const C = -TALLO - 9; // centro de la cabeza
+    const cabeza = (estilo, t) => pieza(`left:0;top:${C}px;width:0;height:0;${estilo}`, t);
+    const R = 7; // radio del centro
+    // dorso verde
+    pieza(`left:${-R - 2}px;top:${C - R - 2}px;width:${2 * R + 4}px;height:${2 * R + 4}px;border-radius:50%;background:#3d7a33`, "translateZ(-1.2px)");
+    // pétalos: dos coronas
+    [[16, 11, 0, "#f2b80f", "#ffd84a", -0.6], [16, 9.5, 11.25, "#e89a06", "#ffc928", -0.2]].forEach(([n, largo, off, c1, c2, z]) => {
+      for (let i = 0; i < n; i++)
+        pieza(`left:-2.6px;top:${C - R - largo + 2}px;width:5.2px;height:${largo}px;border-radius:50% 50% 50% 50% / 80% 80% 20% 20%;background:linear-gradient(to top,${c1},${c2})`,
+          `translateZ(${z}px) rotateZ(${i * (360 / n) + off}deg)`, `50% ${largo + R - 2}px`);
     });
-    raiz.querySelector(".lapiz__sombra").style.background = "radial-gradient(closest-side, rgba(226,110,140,.45), transparent)";
+    // centro marrón con semillas
+    pieza(`left:${-R}px;top:${C - R}px;width:${2 * R}px;height:${2 * R}px;border-radius:50%;
+      background:radial-gradient(circle at 40% 35%,#8a5a2b 0 18%,#5a3416 45%,#3a200c 75%),repeating-conic-gradient(#4a2a10 0 10deg,#6b4220 10deg 20deg);
+      background-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)`, "translateZ(.4px)");
+    raiz.querySelector(".lapiz__sombra").style.background = "radial-gradient(closest-side, rgba(242,184,15,.45), transparent)";
   }
 
   document.body.appendChild(raiz);
   document.documentElement.classList.add("con-lapiz");
 
   // ── Dibujo: mientras se mantiene apretado, la punta deja un trazo rojo que se desvanece
-  const ROJO = document.body.classList.contains("categoria-visual-arts") ? "226, 110, 140" : "255, 77, 46"; // rosa en Artes visuales, bermellón en el resto
+  const ROJO = document.body.classList.contains("categoria-visual-arts") ? "242, 184, 15" : "255, 77, 46"; // amarillo girasol en Artes visuales, bermellón en el resto
   const GROSOR = 3.5;
   const VIDA = 1800, DESVANECER = 900; // ms que dura el trazo y cuánto tarda en irse
   const lienzo = document.createElement("canvas");
@@ -214,7 +213,8 @@
     const presion = apoyado ? 0.88 : 1;
     raiz.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     giro.style.transform = `scale(${presion}) rotateZ(${base + inclinacion}deg) rotateX(${18 - vy * 0.6}deg)`;
-    eje.style.transform = `rotateY(${spin}deg)`;
+    // el girasol se balancea mostrando siempre la cara; el lápiz gira entero
+    eje.style.transform = `rotateY(${flor ? Math.sin(spin * Math.PI / 180) * 35 : spin}deg)`;
     requestAnimationFrame(cuadro);
   };
   requestAnimationFrame(cuadro);

@@ -1,16 +1,23 @@
 {# Cuaderno de flores: las páginas salen de src/_data/cuaderno.yml #}
 {% set paginas = ['tapa'].concat(cuaderno.paginas) %}
 {% set nHojas = ((paginas.length + 1) / 2) | round(0, 'floor') %}
-{% set K = 6 %}
 <section class="cuaderno" data-cuaderno aria-label="{{ cuaderno.titulo | tr(lang) }}">
   <div class="cuaderno__escena">
     <div class="cuaderno__libro" data-libro>
       <div class="cuaderno__fondo" aria-hidden="true"></div>
       {% for h in range(0, nHojas) %}
       {% set f = paginas[h * 2] %}{% set d = paginas[h * 2 + 1] %}
-      <div class="cuaderno__hoja" data-hoja{% if f == 'tapa' %} data-tapa{% else %} data-f="{{ f }}"{% endif %}{% if d %} data-d="{{ d }}"{% endif %} role="img" aria-label="{{ cuaderno.titulo | tr(lang) }}">
-        {%- for j in range(0, K) %}<div class="cuaderno__seg" style="--j:{{ j }};--pf:{{ ((0.192 - j) / -4.616 * 100) | round(3) }}%;--pd:{{ ((0.192 - (K - 1 - j)) / -4.616 * 100) | round(3) }}%"><div class="cuaderno__cara cuaderno__cara--frente"></div><div class="cuaderno__cara cuaderno__cara--dorso"></div>{% endfor %}
-        {%- for j in range(0, K) %}</div>{% endfor %}
+      <div class="cuaderno__hoja" data-hoja>
+        <div class="cuaderno__cara cuaderno__cara--frente">
+          {% if f == 'tapa' %}
+          <div class="cuaderno__tapa"></div>
+          {% else %}
+          <div class="cuaderno__papel"><img src="{{ f }}" alt="{{ cuaderno.titulo | tr(lang) }} — {{ h * 2 }}" loading="lazy" draggable="false"></div>
+          {% endif %}
+        </div>
+        <div class="cuaderno__cara cuaderno__cara--dorso">
+          <div class="cuaderno__papel">{% if d %}<img src="{{ d }}" alt="{{ cuaderno.titulo | tr(lang) }} — {{ h * 2 + 1 }}" loading="lazy" draggable="false">{% endif %}</div>
+        </div>
       </div>
       {% endfor %}
     </div>
