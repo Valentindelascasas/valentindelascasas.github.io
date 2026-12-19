@@ -168,14 +168,21 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   const cuenta = c.querySelector("[data-cuenta]");
   const ant = c.querySelector("[data-ant]"), sig = c.querySelector("[data-sig]");
   const ayuda = cuenta.textContent;
-  const total = hojas.length * 2 - 1 - (hojas.at(-1).querySelector(".cuaderno__cara--dorso img") ? 0 : 1);
+  const total = hojas.reduce((n, h) => n + (h.dataset.f ? 1 : 0) + (h.dataset.d ? 1 : 0), 0);
+  const dos = (n) => String(n).padStart(2, "0");
   let pos = 0; // cantidad de hojas pasadas
 
+  // Carga las imágenes de las hojas cercanas (las demás esperan)
+  const cargar = () => hojas.forEach((h, i) => {
+    if (h.dataset.cargada || Math.abs(i - pos) > 2) return;
+    if (h.dataset.f) h.style.setProperty("--img-f", `url("${h.dataset.f}")`);
+    if (h.dataset.d) h.style.setProperty("--img-d", `url("${h.dataset.d}")`);
+    h.dataset.cargada = "1";
+  });
   const pintar = () => {
     hojas.forEach((h, i) => {
       const pasada = i < pos;
       h.classList.toggle("is-pasada", pasada);
-      // las pasadas se apilan a la izquierda (la última arriba); las otras a la derecha (la próxima arriba)
       h.style.zIndex = pasada ? i + 1 : hojas.length - i + 1;
     });
     libro.classList.toggle("is-cerrado", pos === 0);
@@ -184,31 +191,27 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     if (pos === 0) cuenta.textContent = ayuda;
     else {
       const a = pos * 2 - 1, b = Math.min(pos * 2, total);
-      const dos = (n) => String(n).padStart(2, "0");
       cuenta.textContent = (a === b ? dos(a) : dos(a) + "–" + dos(b)) + " / " + dos(total);
     }
   };
-  const estado = () => {
-    hojas.forEach((h, i) => h.classList.toggle("is-pasada", i < pos));
-    libro.classList.toggle("is-cerrado", pos === 0);
-  };
-  let reloj;
   const ir = (n) => {
     n = Math.max(0, Math.min(hojas.length, n));
     if (n === pos) return;
-    // la hoja que gira va por encima de todo hasta que termina de pasar
-    const h = hojas[n > pos ? pos : n];
-    h.style.zIndex = hojas.length + 5;
+    const adelante = n > pos;
+    const h = hojas[adelante ? pos : n];
+    h.style.zIndex = hojas.length + 5; // la hoja que gira va por encima de todo
+    h.classList.remove("gira-adelante", "gira-atras"); void h.offsetWidth;
+    h.classList.add(adelante ? "gira-adelante" : "gira-atras");
+    clearTimeout(h._fin); h._fin = setTimeout(() => h.classList.remove("gira-adelante", "gira-atras"), 1050);
     pos = n;
-    estado();
-    clearTimeout(reloj);
-    reloj = setTimeout(pintar, 1000);
-    ant.disabled = pos === 0; sig.disabled = pos === hojas.length;
+    cargar();
+    pintar();
+    h.style.zIndex = hojas.length + 5;
+    clearTimeout(c._reloj); c._reloj = setTimeout(pintar, 1000);
   };
   hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
   ant.addEventListener("click", () => ir(pos - 1));
   sig.addEventListener("click", () => ir(pos + 1));
-  c.tabIndex = -1;
   document.addEventListener("keydown", (e) => {
     const r = c.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight || e.target.closest("input, textarea, select")) return;
@@ -222,5 +225,6 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) ir(pos + (dx < 0 ? 1 : -1));
   });
+  cargar();
   pintar();
 });

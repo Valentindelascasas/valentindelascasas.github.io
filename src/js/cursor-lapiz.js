@@ -79,11 +79,50 @@
   tapa.style.transformOrigin = `50% 50%`;
   eje.appendChild(tapa);
 
+  // ── En Artes visuales el lápiz se convierte en una rosa (misma técnica 3D)
+  const rosa = document.body.classList.contains("categoria-visual-arts");
+  if (rosa) {
+    eje.innerHTML = "";
+    const TALLO = 46, L = 2.6, A = L * Math.cos(Math.PI / 6);
+    const VERDES = ["#3f7a45", "#2f5f36", "#4f8c4f", "#2b5531", "#45804a", "#336a3a"];
+    const pieza = (estilo, transform, origen) => {
+      const d = document.createElement("div");
+      d.style.cssText = estilo + `;transform:${transform};transform-origin:${origen || "50% 50%"};backface-visibility:visible`;
+      eje.appendChild(d);
+    };
+    // tallo: prisma hexagonal fino
+    for (let i = 0; i < 6; i++)
+      pieza(`left:${-L / 2}px;top:${-TALLO}px;width:${L + 0.5}px;height:${TALLO}px;background:${VERDES[i]}`, `rotateY(${i * 60}deg) translateZ(${A}px)`);
+    // hojas del tallo
+    [[0, -22, -28], [180, -32, -32]].forEach(([ry, y, rz]) =>
+      pieza(`left:0;top:${y}px;width:15px;height:7px;margin-top:-3.5px;border-radius:100% 0 100% 0;background:linear-gradient(160deg,#6fae5c,#2f6b3a)`,
+        `rotateY(${ry}deg) translateZ(1px) rotateZ(${rz}deg)`, "0 50%"));
+    const base = -TALLO;
+    // sépalos
+    for (let i = 0; i < 5; i++)
+      pieza(`left:-3px;top:${base}px;width:6px;height:8px;background:#3f7a45;clip-path:polygon(0 0,100% 0,50% 100%)`,
+        `rotateY(${i * 72 + 20}deg) translateZ(2px) rotateX(55deg)`, "50% 0");
+    // fondo de la copa
+    pieza(`left:-8px;top:${base - 8}px;width:16px;height:16px;border-radius:50%;background:#9c2f4b`, "rotateX(90deg)");
+    // pétalos: tres vueltas, de afuera hacia adentro
+    const vueltas = [
+      { n: 6, w: 19, h: 20, z: 5.6, x: -38, off: 0, c: "linear-gradient(to top,#a8324f,#e0708a 55%,#f7c1cb)" },
+      { n: 5, w: 15, h: 18, z: 3.5, x: -16, off: 36, c: "linear-gradient(to top,#b23656,#e57d95 60%,#f9d0d7)" },
+      { n: 4, w: 11, h: 16, z: 1.6, x: -4, off: 15, c: "linear-gradient(to top,#9c2846,#d4566f 70%,#ee9aab)" },
+    ];
+    vueltas.forEach((v) => {
+      for (let i = 0; i < v.n; i++)
+        pieza(`left:${-v.w / 2}px;top:${base - v.h}px;width:${v.w}px;height:${v.h}px;border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;background:${v.c};box-shadow:inset 0 0 0 .6px rgba(120,20,45,.45)`,
+          `rotateY(${i * (360 / v.n) + v.off}deg) translateZ(${v.z}px) rotateX(${v.x}deg)`, "50% 100%");
+    });
+    raiz.querySelector(".lapiz__sombra").style.background = "radial-gradient(closest-side, rgba(226,110,140,.45), transparent)";
+  }
+
   document.body.appendChild(raiz);
   document.documentElement.classList.add("con-lapiz");
 
   // ── Dibujo: mientras se mantiene apretado, la punta deja un trazo rojo que se desvanece
-  const ROJO = "255, 77, 46";          // bermellón del sitio
+  const ROJO = document.body.classList.contains("categoria-visual-arts") ? "226, 110, 140" : "255, 77, 46"; // rosa en Artes visuales, bermellón en el resto
   const GROSOR = 3.5;
   const VIDA = 1800, DESVANECER = 900; // ms que dura el trazo y cuánto tarda en irse
   const lienzo = document.createElement("canvas");
