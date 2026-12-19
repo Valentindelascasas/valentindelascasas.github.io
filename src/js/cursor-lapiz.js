@@ -148,6 +148,8 @@
     const u = actual.puntos[actual.puntos.length - 1];
     if (Math.hypot(e.clientX - u.x, e.clientY - u.y) > 1.5) actual.puntos.push({ x: e.clientX, y: e.clientY, t: performance.now() });
   }, { passive: true });
+  // Firefox no respeta -webkit-user-drag: sin esto, dibujar sobre una imagen o un link los arrastra
+  addEventListener("dragstart", (e) => { if (!enCampoDeTexto(e.target)) e.preventDefault(); });
   const soltar = () => { actual = null; document.documentElement.classList.remove("dibujando"); };
   addEventListener("pointerup", soltar);
   addEventListener("pointercancel", soltar);
