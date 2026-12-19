@@ -24,6 +24,13 @@ galeria:
   - "/img/proyectos/las-flores-del-mal/postal-14.jpg"
   - "/img/proyectos/las-flores-del-mal/postal-15.jpg"
   - "/img/proyectos/las-flores-del-mal/postal-16.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-17.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-18.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-19.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-20.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-21.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-22.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-23.jpg"
 orden: 1
 texto_es: |
   Serie de pinturas de flores en acrílico y óleo, de las que también hago postales.
