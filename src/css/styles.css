@@ -586,6 +586,12 @@ ul { list-style: none; }
 .proyecto-info__texto p + p { margin-top: 1em; }
 .proyecto-info__volver { margin-top: calc(32 * var(--u)); display: inline-block; font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--bermellon); letter-spacing: .06em; }
 .proyecto-info__volver:hover { color: var(--blanco); }
+/* Sin imagen: datos a la izquierda y descripción a la derecha, a lo ancho */
+.proyecto-info--ancha { min-height: 0; padding-bottom: calc(48 * var(--u)); }
+.proyecto-info--ancha .proyecto-info__datos { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: calc(64 * var(--u)); align-items: start; }
+.proyecto-info--ancha .proyecto-info__datos > * { grid-column: 1; }
+.proyecto-info--ancha .proyecto-info__texto { grid-column: 2; grid-row: 1 / span 8; margin-top: 0; }
+.proyecto-info--ancha .proyecto-info__volver { margin-top: calc(24 * var(--u)); justify-self: start; }
 .proyecto-info__video { display: inline-flex; width: fit-content; margin-top: calc(28 * var(--u)); font-size: calc(18 * var(--u)); height: calc(50 * var(--u)); }
 .proyecto-info__video + .proyecto-info__volver { display: block; }
 
@@ -1031,6 +1037,8 @@ ul { list-style: none; }
   .proyecto-info__imagen { margin-bottom: 24px; }
   .proyecto-info__datos { grid-column: 1; font-size: 24px; }
   .proyecto-info__volver { font-size: 12px; }
+  .proyecto-info--ancha .proyecto-info__datos { grid-template-columns: 1fr; }
+  .proyecto-info--ancha .proyecto-info__texto { grid-column: 1; grid-row: auto; margin-top: 1em; }
   .proyecto-info__video { font-size: 16px; height: 44px; padding: 0 18px; }
   .galeria__pista { height: 62vw; max-height: 440px; }
   .galeria__flecha { font-size: 18px; box-shadow: 4px 4px 0 var(--bermellon); }

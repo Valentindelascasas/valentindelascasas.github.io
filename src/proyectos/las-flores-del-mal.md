@@ -9,6 +9,8 @@ rol: "Acrylic & oil"
 rol_es: "Acrílico y óleo"
 portada: "/img/proyectos/las-flores-del-mal/portada-flores.jpg"
 imagen_principal: "/img/proyectos/las-flores-del-mal/postales.jpg"
+# Sin imagen al lado del texto: la descripción va a lo ancho, arriba del cuaderno
+sin_imagen_principal: true
 galeria:
   - "/img/proyectos/las-flores-del-mal/postal-01.jpg"
   - "/img/proyectos/las-flores-del-mal/postal-02.jpg"
@@ -47,6 +49,6 @@ galeria:
   - "/img/cuaderno/flor-12.jpg"
 orden: 1
 texto_es: |
-  Serie de pinturas de flores en acrílico y óleo, de las que también hago postales.
+  Serie de pinturas de flores de ciudad en acrílico y óleo, de 15 x 10 cm, de las que también hago postales.
 ---
-A series of flower paintings in acrylic and oil, which I also print as postcards.
+A series of paintings of city flowers in acrylic and oil, 15 x 10 cm each, which I also print as postcards.

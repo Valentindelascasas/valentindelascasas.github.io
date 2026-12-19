@@ -19,8 +19,8 @@
 </section>
 
 
-<section class="proyecto-info">
-  {% if principal %}
+<section class="proyecto-info{% if d.sin_imagen_principal %} proyecto-info--ancha{% endif %}">
+  {% if principal and not d.sin_imagen_principal %}
   <figure class="proyecto-info__imagen{% if d.imagen_principal_entera %} proyecto-info__imagen--entera{% endif %}">
     <img src="{{ principal }}" alt="{{ titulo }}" loading="lazy">
   </figure>
