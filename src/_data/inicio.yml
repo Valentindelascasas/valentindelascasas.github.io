@@ -91,9 +91,9 @@ servicios:
         es: "VIDEOJUEGOS"
       link: "/work/videogames/"
     - texto:
-        en: "VISUAL ARTS"
-        es: "ARTES VISUALES"
-      link: "/work/visual-arts/"
+        en: "ANIMATIONS"
+        es: "ANIMACIÓN"
+      link: "/work/animations/"
 
 # Franja "ABOUT"
 about:
