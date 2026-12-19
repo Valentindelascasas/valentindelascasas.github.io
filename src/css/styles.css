@@ -1205,7 +1205,7 @@ body.visor-abierto { overflow: hidden; }
 .cuaderno__cara--frente { border-radius: 0 4px 4px 0; }
 .cuaderno__cara--dorso { transform: rotateY(180deg); border-radius: 4px 0 0 4px; }
 
-.cuaderno__papel { position: absolute; inset: 0; background: #efe7d6; padding: 3.2%; }
+.cuaderno__papel { position: absolute; inset: 0; background: #efe7d6; }
 .cuaderno__papel img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
 /* Sombra del lomo y luz del papel */
 .cuaderno__papel::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
