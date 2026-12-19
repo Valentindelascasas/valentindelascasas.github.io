@@ -1,0 +1,23 @@
+# Cuaderno de flores (página Artes visuales).
+# Cada página del cuaderno es una imagen. Para sumar una flor nueva, agregá una línea al final de "paginas".
+# Las imágenes van en src/img/cuaderno/ (o desde Pages CMS → Cuaderno de flores).
+titulo:
+  en: "Flowers"
+  es: "Flores"
+paginas:
+  - "/img/proyectos/las-flores-del-mal/postal-01.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-02.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-03.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-04.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-05.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-06.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-07.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-08.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-09.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-10.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-11.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-12.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-13.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-14.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-15.jpg"
+  - "/img/proyectos/las-flores-del-mal/postal-16.jpg"

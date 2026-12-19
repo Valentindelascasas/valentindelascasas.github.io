@@ -160,3 +160,67 @@ if (visor) {
     if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
   });
 }
+
+// ── Cuaderno de flores: pasar páginas ─────────────────────
+document.querySelectorAll("[data-cuaderno]").forEach((c) => {
+  const libro = c.querySelector("[data-libro]");
+  const hojas = [...c.querySelectorAll("[data-hoja]")];
+  const cuenta = c.querySelector("[data-cuenta]");
+  const ant = c.querySelector("[data-ant]"), sig = c.querySelector("[data-sig]");
+  const ayuda = cuenta.textContent;
+  const total = hojas.length * 2 - 1 - (hojas.at(-1).querySelector(".cuaderno__cara--dorso img") ? 0 : 1);
+  let pos = 0; // cantidad de hojas pasadas
+
+  const pintar = () => {
+    hojas.forEach((h, i) => {
+      const pasada = i < pos;
+      h.classList.toggle("is-pasada", pasada);
+      // las pasadas se apilan a la izquierda (la última arriba); las otras a la derecha (la próxima arriba)
+      h.style.zIndex = pasada ? i + 1 : hojas.length - i + 1;
+    });
+    libro.classList.toggle("is-cerrado", pos === 0);
+    ant.disabled = pos === 0;
+    sig.disabled = pos === hojas.length;
+    if (pos === 0) cuenta.textContent = ayuda;
+    else {
+      const a = pos * 2 - 1, b = Math.min(pos * 2, total);
+      const dos = (n) => String(n).padStart(2, "0");
+      cuenta.textContent = (a === b ? dos(a) : dos(a) + "–" + dos(b)) + " / " + dos(total);
+    }
+  };
+  const estado = () => {
+    hojas.forEach((h, i) => h.classList.toggle("is-pasada", i < pos));
+    libro.classList.toggle("is-cerrado", pos === 0);
+  };
+  let reloj;
+  const ir = (n) => {
+    n = Math.max(0, Math.min(hojas.length, n));
+    if (n === pos) return;
+    // la hoja que gira va por encima de todo hasta que termina de pasar
+    const h = hojas[n > pos ? pos : n];
+    h.style.zIndex = hojas.length + 5;
+    pos = n;
+    estado();
+    clearTimeout(reloj);
+    reloj = setTimeout(pintar, 1000);
+    ant.disabled = pos === 0; sig.disabled = pos === hojas.length;
+  };
+  hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
+  ant.addEventListener("click", () => ir(pos - 1));
+  sig.addEventListener("click", () => ir(pos + 1));
+  c.tabIndex = -1;
+  document.addEventListener("keydown", (e) => {
+    const r = c.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight || e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") ir(pos + 1);
+    if (e.key === "ArrowLeft") ir(pos - 1);
+  });
+  let x0 = null;
+  libro.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  libro.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) ir(pos + (dx < 0 ? 1 : -1));
+  });
+  pintar();
+});

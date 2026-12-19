@@ -52,6 +52,19 @@ content:
       - { name: body, label: "Descripción en inglés", type: rich-text }
       - { name: texto_es, label: "Descripción en español", type: text }
 
+  - name: cuaderno
+    label: Cuaderno de flores
+    type: file
+    path: src/_data/cuaderno.yml
+    format: yaml
+    fields:
+      - name: paginas
+        label: "Páginas del cuaderno (una flor por página, en orden). Para sumar una flor, agregá una imagen al final"
+        type: image
+        list: true
+        options:
+          path: src/img/cuaderno
+
   - name: site
     label: Datos generales
     type: file
