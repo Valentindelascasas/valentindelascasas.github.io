@@ -39,7 +39,7 @@
 </section>
 
 {# Cuaderno para hojear (solo en los proyectos que lo activan) #}
-{% if d.cuaderno %}{% include "partials/cuaderno.njk" %}{% endif %}
+{% if d.mostrar_cuaderno %}{% include "partials/cuaderno.njk" %}{% endif %}
 
 {% if resto.length %}
 <section class="galeria" aria-label="{{ t.galeria }}" {% if resto.length == 1 %}data-una{% endif %}>

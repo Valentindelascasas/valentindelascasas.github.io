@@ -49,7 +49,7 @@ content:
       - { name: personaje, label: "Ilustración junto al título (opcional)", type: image }
       - { name: orden, label: "Orden (menor = primero)", type: number }
       - { name: oculto, label: "Ocultar del sitio", type: boolean }
-      - { name: cuaderno, label: "Mostrar el cuaderno de flores para hojear (y el cursor girasol)", type: boolean }
+      - { name: mostrar_cuaderno, label: "Mostrar el cuaderno de flores para hojear (y el cursor girasol)", type: boolean }
       - { name: body, label: "Descripción en inglés", type: rich-text }
       - { name: texto_es, label: "Descripción en español", type: text }
 
