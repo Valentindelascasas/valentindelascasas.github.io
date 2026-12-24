@@ -1265,3 +1265,12 @@ body.visor-abierto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cuaderno__libro, .cuaderno__hoja { transition-duration: .01s; }
 }
+
+/* Cerrado: solo se ve la tapa (las hojas de abajo se esconden recién cuando la tapa terminó de cerrar) */
+.cuaderno__libro.is-cerrado .cuaderno__fondo ~ .cuaderno__hoja ~ .cuaderno__hoja {
+  visibility: hidden;
+  transition: transform 1s cubic-bezier(.55, .05, .3, 1), visibility 0s linear 1s;
+}
+/* La tapa del cuaderno propio un poco más grande que las hojas */
+.cuaderno--propio .cuaderno__fondo + .cuaderno__hoja .cuaderno__tapa,
+.cuaderno--propio .cuaderno__fondo + img + .cuaderno__hoja .cuaderno__tapa { inset: -2.5% -4% -2.5% -0.5%; }
