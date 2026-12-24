@@ -289,3 +289,14 @@ document.querySelectorAll("[data-tarot]").forEach((s) => {
     document.body.appendChild(v);
   }));
 });
+
+// ── Títulos grandes: si una palabra no entra en el renglón, achicar la letra en vez de cortarla ──
+const ajustarTitulos = () => document.querySelectorAll(".manifiesto__titulo").forEach((h) => {
+  h.style.fontSize = "";
+  h.style.overflowWrap = "normal";
+  let f = parseFloat(getComputedStyle(h).fontSize), n = 0;
+  while (h.scrollWidth > h.clientWidth + 1 && n++ < 40) { f *= 0.96; h.style.fontSize = f + "px"; }
+});
+ajustarTitulos();
+document.fonts && document.fonts.ready.then(ajustarTitulos);
+addEventListener("resize", ajustarTitulos);

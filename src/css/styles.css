@@ -321,9 +321,10 @@ ul { list-style: none; }
 }
 .manifiesto__arte { position: relative; width: calc(540 * var(--u)); }
 .manifiesto__personaje {
+  /* Siempre apoyado abajo (el corte del dibujo queda junto a la línea que separa la descripción) */
   position: absolute;
   left: 0;
-  top: calc(-12 * var(--u));
+  bottom: 0;
   width: calc(520 * var(--u));
   height: calc(512 * var(--u));
   object-fit: cover;
