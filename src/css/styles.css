@@ -1286,8 +1286,8 @@ body.visor-abierto { overflow: hidden; }
 .tarot__pila { position: absolute; left: 50%; top: 46%; width: calc(200 * var(--u)); aspect-ratio: 725 / 1415; transform-style: preserve-3d;
   transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-38deg); transition: transform .4s cubic-bezier(.3,.7,.2,1); }
 .tarot__capa, .tarot__tope { position: absolute; inset: 0; border-radius: 6px; transform: translateZ(calc(var(--i) * 1.6px)); }
-.tarot__capa { background: #cdbf9f; box-shadow: inset 0 0 0 1px #8f8165; }
-.tarot__capa:nth-child(3n) { background: #bfb08f; }
+.tarot__capa { background: #cdbf9f center / 100% 100% no-repeat; box-shadow: inset 0 0 0 1px #8f8165; }
+.tarot__capa:nth-child(3n) { background-color: #bfb08f; }
 .tarot__tope img { width: 100%; height: 100%; display: block; border-radius: 6px; }
 .tarot__tope { transition: transform .35s cubic-bezier(.3,.7,.2,1); }
 .tarot__sombra { position: absolute; left: 52%; top: 56%; width: calc(340 * var(--u)); height: calc(160 * var(--u)); transform: translate(-50%, -50%) rotate(-12deg); background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(6px); }

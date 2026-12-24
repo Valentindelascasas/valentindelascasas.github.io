@@ -9,7 +9,7 @@
     <button class="tarot__mazo" type="button" data-mazo aria-label="{{ t.tarot_tirar }}">
       <span class="tarot__sombra" aria-hidden="true"></span>
       <span class="tarot__pila" aria-hidden="true">
-        {% for i in range(0, 22) %}<span class="tarot__capa" style="--i:{{ i }}"></span>{% endfor %}
+        {% for i in range(0, 22) %}<span class="tarot__capa" style="--i:{{ i }}{% if i >= 13 %};background-image:url({{ tarot.reverso }}){% endif %}"></span>{% endfor %}
         <span class="tarot__tope" style="--i:22"><img src="{{ tarot.reverso }}" alt="" draggable="false"></span>
       </span>
     </button>
