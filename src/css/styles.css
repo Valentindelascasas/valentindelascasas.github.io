@@ -1280,14 +1280,22 @@ body.visor-abierto { overflow: hidden; }
 .tarot__cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; flex-wrap: wrap; margin-bottom: calc(40 * var(--u)); }
 .tarot__titulo { font-family: var(--f-titulo); font-weight: 900; font-size: calc(56 * var(--u)); line-height: .95; color: var(--blanco); }
 .tarot__bajada { font-family: var(--f-mono); font-size: calc(13 * var(--u)); color: var(--gris-2); letter-spacing: .06em; }
-.tarot__mesa { display: grid; grid-template-columns: auto 1fr; gap: calc(64 * var(--u)); align-items: start; }
-.tarot__mazo { position: relative; width: calc(190 * var(--u)); aspect-ratio: 725 / 1415; background: none; border: 0; padding: 0; cursor: pointer; }
-.tarot__mazo img { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate(calc(var(--i) * -1.5px), calc(var(--i) * -2px)); filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); transition: transform .3s; }
-.tarot__mazo:hover img { transform: translate(calc(var(--i) * -2.5px), calc(var(--i) * -4px)); }
-.tarot__mazo.is-mezclando img:nth-child(odd) { animation: tarot-mezcla .5s ease-in-out 2; }
-.tarot__mazo.is-mezclando img:nth-child(even) { animation: tarot-mezcla2 .5s ease-in-out 2; }
-@keyframes tarot-mezcla { 50% { transform: translate(-55%, -4%) rotate(-8deg); } }
-@keyframes tarot-mezcla2 { 50% { transform: translate(55%, 3%) rotate(7deg); } }
+.tarot__mesa { display: grid; grid-template-columns: auto 1fr; gap: calc(40 * var(--u)); align-items: center; }
+.tarot__mazo { position: relative; width: calc(380 * var(--u)); height: calc(440 * var(--u)); background: none; border: 0; padding: 0; cursor: pointer; perspective: none; }
+/* mazo en isométrico: 22 capas apiladas en 3D, la de arriba con el reverso */
+.tarot__pila { position: absolute; left: 50%; top: 46%; width: calc(200 * var(--u)); aspect-ratio: 725 / 1415; transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-38deg); transition: transform .4s cubic-bezier(.3,.7,.2,1); }
+.tarot__capa, .tarot__tope { position: absolute; inset: 0; border-radius: 6px; transform: translateZ(calc(var(--i) * 1.6px)); }
+.tarot__capa { background: #cdbf9f; box-shadow: inset 0 0 0 1px #8f8165; }
+.tarot__capa:nth-child(3n) { background: #bfb08f; }
+.tarot__tope img { width: 100%; height: 100%; display: block; border-radius: 6px; }
+.tarot__tope { transition: transform .35s cubic-bezier(.3,.7,.2,1); }
+.tarot__sombra { position: absolute; left: 52%; top: 56%; width: calc(340 * var(--u)); height: calc(160 * var(--u)); transform: translate(-50%, -50%) rotate(-12deg); background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(6px); }
+.tarot__mazo:hover .tarot__tope, .tarot__mazo:focus-visible .tarot__tope { transform: translateZ(calc(22 * 1.6px + 14px)); }
+.tarot__mazo.is-mezclando .tarot__capa:nth-last-child(-n+8):nth-child(odd), .tarot__mazo.is-mezclando .tarot__tope { animation: tarot-mezcla .5s ease-in-out 2; }
+.tarot__mazo.is-mezclando .tarot__capa:nth-last-child(-n+8):nth-child(even) { animation: tarot-mezcla2 .5s ease-in-out 2; }
+@keyframes tarot-mezcla { 50% { transform: translateZ(calc(var(--i) * 1.6px + 10px)) translateX(70%); } }
+@keyframes tarot-mezcla2 { 50% { transform: translateZ(calc(var(--i) * 1.6px + 6px)) translateX(-65%); } }
 .tarot__tirada { list-style: none; margin: 0; padding: 0; max-width: calc(820 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(36 * var(--u)); }
 .tarot__lugar { text-align: center; }
 .tarot__hueco { position: relative; aspect-ratio: 725 / 1415; border: 1px dashed rgba(255,255,255,.18); border-radius: 6px; }
@@ -1309,12 +1317,14 @@ body.visor-abierto { overflow: hidden; }
   .tarot__titulo { font-size: 34px; }
   .tarot__bajada { font-size: 11px; }
   .tarot__mesa { grid-template-columns: 1fr; gap: 28px; }
-  .tarot__mazo { width: 110px; margin: 0 auto; }
+  .tarot__mazo { width: 220px; height: 240px; margin: 0 auto; }
+  .tarot__pila { width: 100px; }
+  .tarot__sombra { width: 170px; height: 80px; }
   .tarot__tirada { gap: 12px; }
   .tarot__pos { font-size: 10px; }
   .tarot__nombre { font-size: 13px; }
   .tarot__boton { font-size: 16px; height: 46px; }
 }
-@media (prefers-reduced-motion: reduce) { .tarot__cara, .tarot__carta { transition-duration: .01s; } .tarot__mazo img { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tarot__cara, .tarot__carta { transition-duration: .01s; } .tarot__mazo * { animation: none !important; } }
 .tarot-zoom { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.85); display: grid; place-items: center; cursor: zoom-out; }
 .tarot-zoom img { max-height: 90vh; max-width: 90vw; filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }

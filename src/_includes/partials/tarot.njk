@@ -7,7 +7,11 @@
   <script type="application/json" data-cartas>{{ tarot.cartas | dump | safe }}</script>
   <div class="tarot__mesa">
     <button class="tarot__mazo" type="button" data-mazo aria-label="{{ t.tarot_tirar }}">
-      {% for i in range(0, 6) %}<img src="{{ tarot.reverso }}" alt="" style="--i:{{ i }}" draggable="false">{% endfor %}
+      <span class="tarot__sombra" aria-hidden="true"></span>
+      <span class="tarot__pila" aria-hidden="true">
+        {% for i in range(0, 22) %}<span class="tarot__capa" style="--i:{{ i }}"></span>{% endfor %}
+        <span class="tarot__tope" style="--i:22"><img src="{{ tarot.reverso }}" alt="" draggable="false"></span>
+      </span>
     </button>
     <ol class="tarot__tirada" data-tirada>
       {% for pos in t.tarot_posiciones %}
