@@ -1311,8 +1311,7 @@ body.visor-abierto { overflow: hidden; }
 .tarot__pos { margin-top: calc(18 * var(--u)); font-family: var(--f-mono); font-size: calc(12 * var(--u)); letter-spacing: .1em; text-transform: uppercase; color: var(--gris-2); }
 .tarot__nombre { margin-top: .3em; font-family: var(--f-texto); font-size: calc(20 * var(--u)); color: var(--blanco); min-height: 1.3em; }
 .tarot__nombre em { color: var(--bermellon); font-style: normal; font-size: .75em; margin-left: .4em; }
-.tarot__mano { position: absolute; right: 0; top: 50%; height: 78%; width: auto; transform: translate(38%, -42%) rotate(-8deg); pointer-events: none; transition: transform .6s cubic-bezier(.3,.7,.2,1); z-index: 0; }
-.tarot.is-tirando .tarot__mano { transform: translate(30%, -44%) rotate(-12deg); }
+.tarot__mano { position: absolute; right: 0; top: 50%; height: 78%; width: auto; transform: translate(38%, -42%) rotate(-8deg); pointer-events: none; transition: opacity .4s; z-index: 0; }
 .tarot__cabeza, .tarot__mesa, .tarot__acciones { position: relative; z-index: 1; }
 .tarot__acciones { margin-top: calc(40 * var(--u)); display: flex; justify-content: center; }
 .tarot__boton {
@@ -1330,6 +1329,7 @@ body.visor-abierto { overflow: hidden; }
   .tarot__bajada { font-size: 11px; }
   .tarot__mesa { grid-template-columns: 1fr; gap: 28px; }
   .tarot__mano { height: 46%; top: 62%; transform: translate(45%, -40%) rotate(-8deg); }
+  .tarot.con-tirada .tarot__mano { opacity: 0; }
   .tarot__mazo { width: 220px; height: 240px; margin: 0 auto; }
   .tarot__pila { width: 100px; }
   .tarot__sombra { width: 170px; height: 80px; }

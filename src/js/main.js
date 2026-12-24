@@ -255,7 +255,7 @@ document.querySelectorAll("[data-tarot]").forEach((s) => {
     if (ocupado) return; ocupado = true;
     lugares.forEach((l) => l.classList.remove("is-vuelta", "is-repartida"));
     nombres.forEach((n) => (n.innerHTML = "&nbsp;"));
-    mazo.classList.add("is-mezclando"); s.classList.add("is-tirando"); setTimeout(() => s.classList.remove("is-tirando"), 900);
+    mazo.classList.add("is-mezclando"); s.classList.add("con-tirada");
     const elegidas = [...cartas].sort(() => Math.random() - 0.5).slice(0, 3)
       .map((c) => ({ ...c, inv: Math.random() < 0.5 }));
     setTimeout(() => {
