@@ -13,8 +13,9 @@ cuaderno_aspecto: "1520 / 1200"
 cuaderno_solapas: "/img/proyectos/la-bitacora-del-bribon/solapas.png"
 # Desde esta página (contando desde la primera después de la tapa) la solapa de enero queda en blanco
 cuaderno_solapas_alt: "/img/proyectos/la-bitacora-del-bribon/solapas-enero.png"
-cuaderno_solapas_desde: 8
+cuaderno_solapas_desde: 10
 cuaderno_paginas:
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-01.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-02.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-03.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-06.jpg"
