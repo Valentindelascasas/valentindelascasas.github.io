@@ -1,7 +1,7 @@
 ---
 titulo: "La Bitácora del Bribón"
 categoria: visual-arts
-anio: 2011
+anio: "2011—"
 formato: "Logbook"
 formato_es: "Bitácora"
 portada: "/img/proyectos/la-bitacora-del-bribon/portada.jpg"
@@ -27,6 +27,10 @@ cuaderno_paginas:
   - "/img/proyectos/la-bitacora-del-bribon/pagina-14.jpg"
 orden: 3
 texto_es: |
-  Páginas de mi bitácora: una agenda de 2011 que fui llenando con escritos, recortes y dibujos.
+  Una bitácora que llevo desde 2011 hasta hoy, donde voy anotando en cada renglón mis ideas y mis sueños.
+
+  Es una herramienta de crecimiento y autoconocimiento que va registrando mis aventuras.
 ---
-Pages from my logbook: a 2011 planner I filled with writing, clippings and drawings.
+A logbook I have kept from 2011 to this day, filling every line with my ideas and dreams.
+
+It is a tool for growth and self-knowledge that keeps a record of my adventures.
