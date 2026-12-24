@@ -80,7 +80,7 @@
   eje.appendChild(tapa);
 
   // ── En Artes visuales el lápiz se convierte en un girasolcito (misma técnica 3D)
-  const flor = !!document.querySelector("[data-cuaderno]");
+  const flor = !!document.querySelector("[data-girasol]");
   if (flor) {
     eje.innerHTML = "";
     const TALLO = 44, L = 2.8, A = L * Math.cos(Math.PI / 6);
@@ -121,7 +121,7 @@
   document.documentElement.classList.add("con-lapiz");
 
   // ── Dibujo: mientras se mantiene apretado, la punta deja un trazo rojo que se desvanece
-  const ROJO = document.querySelector("[data-cuaderno]") ? "242, 184, 15" : "255, 77, 46"; // amarillo girasol en Artes visuales, bermellón en el resto
+  const ROJO = document.querySelector("[data-girasol]") ? "242, 184, 15" : "255, 77, 46"; // amarillo girasol en Artes visuales, bermellón en el resto
   const GROSOR = 3.5;
   const VIDA = 1800, DESVANECER = 900; // ms que dura el trazo y cuánto tarda en irse
   const lienzo = document.createElement("canvas");

@@ -1,22 +1,27 @@
-{# Cuaderno de flores: las páginas salen de src/_data/cuaderno.yml #}
-{% set paginas = ['tapa'].concat(cuaderno.paginas) %}
+{# Cuaderno para hojear. Por defecto, el de flores (src/_data/cuaderno.yml);
+   un proyecto puede traer el suyo con cuaderno_paginas / cuaderno_tapa. #}
+{% set propio = d.cuaderno_paginas %}
+{% set paginas = ['tapa'].concat(d.cuaderno_paginas if propio else cuaderno.paginas) %}
+{% set tapa = d.cuaderno_tapa if propio else cuaderno.tapa %}
+{% set nombreCuaderno = d.titulo if propio else (cuaderno.titulo | tr(lang)) %}
 {% set nHojas = ((paginas.length + 1) / 2) | round(0, 'floor') %}
-<section class="cuaderno" data-cuaderno aria-label="{{ cuaderno.titulo | tr(lang) }}">
+<section class="cuaderno{% if propio %} cuaderno--propio{% endif %}" data-cuaderno{% if not propio %} data-girasol{% endif %} aria-label="{{ nombreCuaderno }}">
   <div class="cuaderno__escena">
-    <div class="cuaderno__libro" data-libro>
+    <div class="cuaderno__libro" data-libro{% if d.cuaderno_aspecto %} style="aspect-ratio:{{ d.cuaderno_aspecto }}"{% endif %}>
+      {% if d.cuaderno_solapas %}<img class="cuaderno__solapas" src="{{ d.cuaderno_solapas }}" alt="" aria-hidden="true">{% endif %}
       <div class="cuaderno__fondo" aria-hidden="true"></div>
       {% for h in range(0, nHojas) %}
       {% set f = paginas[h * 2] %}{% set d = paginas[h * 2 + 1] %}
       <div class="cuaderno__hoja" data-hoja>
         <div class="cuaderno__cara cuaderno__cara--frente">
           {% if f == 'tapa' %}
-          <div class="cuaderno__tapa"{% if cuaderno.tapa %} style="background-image:url('{{ cuaderno.tapa }}')"{% endif %}></div>
+          <div class="cuaderno__tapa"{% if tapa %} style="background-image:url('{{ tapa }}')"{% endif %}></div>
           {% else %}
-          <div class="cuaderno__papel"><img src="{{ f }}" alt="{{ cuaderno.titulo | tr(lang) }} — {{ h * 2 }}" loading="lazy" draggable="false"></div>
+          <div class="cuaderno__papel"><img src="{{ f }}" alt="{{ nombreCuaderno }} — {{ h * 2 }}" loading="lazy" draggable="false"></div>
           {% endif %}
         </div>
         <div class="cuaderno__cara cuaderno__cara--dorso">
-          <div class="cuaderno__papel">{% if d %}<img src="{{ d }}" alt="{{ cuaderno.titulo | tr(lang) }} — {{ h * 2 + 1 }}" loading="lazy" draggable="false">{% endif %}</div>
+          <div class="cuaderno__papel">{% if d %}<img src="{{ d }}" alt="{{ nombreCuaderno }} — {{ h * 2 + 1 }}" loading="lazy" draggable="false">{% endif %}</div>
         </div>
       </div>
       {% endfor %}

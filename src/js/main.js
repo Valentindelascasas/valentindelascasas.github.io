@@ -171,7 +171,12 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   const total = hojas.length * 2 - 1 - (hojas.at(-1).querySelector(".cuaderno__cara--dorso img") ? 0 : 1);
   let pos = 0; // cantidad de hojas pasadas
 
+  // las imágenes de las hojas cercanas se cargan antes de que aparezcan
+  const precargar = () => hojas.forEach((h, i) => {
+    if (Math.abs(i - pos) <= 2) h.querySelectorAll("img[loading=lazy]").forEach((im) => (im.loading = "eager"));
+  });
   const pintar = () => {
+    precargar();
     hojas.forEach((h, i) => {
       const pasada = i < pos;
       h.classList.toggle("is-pasada", pasada);
@@ -200,6 +205,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     const h = hojas[n > pos ? pos : n];
     h.style.zIndex = hojas.length + 5;
     pos = n;
+    precargar();
     estado();
     clearTimeout(reloj);
     reloj = setTimeout(pintar, 1000);
