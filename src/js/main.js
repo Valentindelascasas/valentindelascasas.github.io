@@ -241,3 +241,51 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   });
   pintar();
 });
+
+// ── Tarot: tirada de tres cartas (pueden salir invertidas) ──
+document.querySelectorAll("[data-tarot]").forEach((s) => {
+  const cartas = JSON.parse(s.querySelector("[data-cartas]").textContent);
+  const mazo = s.querySelector("[data-mazo]"), boton = s.querySelector("[data-tirar]");
+  const lugares = [...s.querySelectorAll("[data-carta]")];
+  const nombres = [...s.querySelectorAll("[data-nombre]")];
+  const txtTirar = boton.textContent, txtOtra = boton.dataset.otra, txtInv = boton.dataset.invertida;
+  cartas.forEach((c) => (new Image().src = c.imagen));
+  let ocupado = false;
+  const tirar = () => {
+    if (ocupado) return; ocupado = true;
+    lugares.forEach((l) => l.classList.remove("is-vuelta", "is-repartida"));
+    nombres.forEach((n) => (n.innerHTML = "&nbsp;"));
+    mazo.classList.add("is-mezclando");
+    const elegidas = [...cartas].sort(() => Math.random() - 0.5).slice(0, 3)
+      .map((c) => ({ ...c, inv: Math.random() < 0.5 }));
+    setTimeout(() => {
+      mazo.classList.remove("is-mezclando");
+      elegidas.forEach((c, i) => {
+        const l = lugares[i], img = l.querySelector(".tarot__cara--frente img");
+        setTimeout(() => {
+          img.src = c.imagen; img.alt = c.nombre + (c.inv ? " (" + txtInv + ")" : "");
+          l.classList.toggle("is-invertida", c.inv);
+          l.classList.add("is-repartida");
+        }, i * 250);
+        setTimeout(() => {
+          l.classList.add("is-vuelta");
+          nombres[i].innerHTML = c.nombre + (c.inv ? " <em>" + txtInv + "</em>" : "");
+          if (i === 2) { ocupado = false; boton.textContent = txtOtra; }
+        }, 900 + i * 650);
+      });
+    }, 1000);
+  };
+  boton.addEventListener("click", tirar);
+  mazo.addEventListener("click", tirar);
+  // tocar una carta dada vuelta la abre en grande
+  lugares.forEach((l) => l.addEventListener("click", () => {
+    if (!l.classList.contains("is-vuelta")) return;
+    const img = l.querySelector(".tarot__cara--frente img");
+    const v = document.createElement("div");
+    v.className = "tarot-zoom";
+    v.innerHTML = `<img src="${img.src}" alt="${img.alt}"${l.classList.contains("is-invertida") ? ' style="transform:rotate(180deg)"' : ""}>`;
+    v.addEventListener("click", () => v.remove());
+    document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { v.remove(); document.removeEventListener("keydown", esc); } });
+    document.body.appendChild(v);
+  }));
+});

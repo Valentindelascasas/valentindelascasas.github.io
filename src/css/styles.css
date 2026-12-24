@@ -1274,3 +1274,47 @@ body.visor-abierto { overflow: hidden; }
 /* La tapa del cuaderno propio un poco más grande que las hojas */
 .cuaderno--propio .cuaderno__fondo + .cuaderno__hoja .cuaderno__tapa,
 .cuaderno--propio .cuaderno__fondo + img + .cuaderno__hoja .cuaderno__tapa { inset: -2.5% -4% -2.5% -0.5%; }
+
+/* ─── Tarot (Vanpiro Esiten) ──────────────────────────────── */
+.tarot { padding: calc(72 * var(--u)) var(--margen) calc(48 * var(--u)); border-top: 1px solid var(--linea, #2a2a2a); }
+.tarot__cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; flex-wrap: wrap; margin-bottom: calc(40 * var(--u)); }
+.tarot__titulo { font-family: var(--f-titulo); font-weight: 900; font-size: calc(56 * var(--u)); line-height: .95; color: var(--blanco); }
+.tarot__bajada { font-family: var(--f-mono); font-size: calc(13 * var(--u)); color: var(--gris-2); letter-spacing: .06em; }
+.tarot__mesa { display: grid; grid-template-columns: auto 1fr; gap: calc(64 * var(--u)); align-items: start; }
+.tarot__mazo { position: relative; width: calc(190 * var(--u)); aspect-ratio: 725 / 1415; background: none; border: 0; padding: 0; cursor: pointer; }
+.tarot__mazo img { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate(calc(var(--i) * -1.5px), calc(var(--i) * -2px)); filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); transition: transform .3s; }
+.tarot__mazo:hover img { transform: translate(calc(var(--i) * -2.5px), calc(var(--i) * -4px)); }
+.tarot__mazo.is-mezclando img:nth-child(odd) { animation: tarot-mezcla .5s ease-in-out 2; }
+.tarot__mazo.is-mezclando img:nth-child(even) { animation: tarot-mezcla2 .5s ease-in-out 2; }
+@keyframes tarot-mezcla { 50% { transform: translate(-55%, -4%) rotate(-8deg); } }
+@keyframes tarot-mezcla2 { 50% { transform: translate(55%, 3%) rotate(7deg); } }
+.tarot__tirada { list-style: none; margin: 0; padding: 0; max-width: calc(820 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(36 * var(--u)); }
+.tarot__lugar { text-align: center; }
+.tarot__hueco { position: relative; aspect-ratio: 725 / 1415; border: 1px dashed rgba(255,255,255,.18); border-radius: 6px; }
+.tarot__hueco .tarot__carta { position: absolute; inset: -1px; }
+.tarot__carta { position: relative; aspect-ratio: 725 / 1415; perspective: 1400px; opacity: 0; transform: translateY(-30px) scale(.9); transition: opacity .4s, transform .5s cubic-bezier(.3,.7,.2,1); cursor: zoom-in; }
+.tarot__carta.is-repartida { opacity: 1; transform: none; }
+.tarot__cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .8s cubic-bezier(.5,.05,.3,1); }
+.tarot__cara img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+.tarot__cara--frente { transform: rotateY(180deg); }
+.tarot__carta.is-vuelta .tarot__cara--dorso { transform: rotateY(-180deg); }
+.tarot__carta.is-vuelta .tarot__cara--frente { transform: rotateY(0); }
+.tarot__carta.is-invertida.is-vuelta .tarot__cara--frente { transform: rotateY(0) rotate(180deg); }
+.tarot__pos { margin-top: calc(18 * var(--u)); font-family: var(--f-mono); font-size: calc(12 * var(--u)); letter-spacing: .1em; text-transform: uppercase; color: var(--gris-2); }
+.tarot__nombre { margin-top: .3em; font-family: var(--f-texto); font-size: calc(20 * var(--u)); color: var(--blanco); min-height: 1.3em; }
+.tarot__nombre em { color: var(--bermellon); font-style: normal; font-size: .75em; margin-left: .4em; }
+.tarot__acciones { margin-top: calc(40 * var(--u)); display: flex; justify-content: center; }
+.tarot__boton { font-size: calc(18 * var(--u)); height: calc(52 * var(--u)); }
+@media (max-width: 900px) {
+  .tarot__titulo { font-size: 34px; }
+  .tarot__bajada { font-size: 11px; }
+  .tarot__mesa { grid-template-columns: 1fr; gap: 28px; }
+  .tarot__mazo { width: 110px; margin: 0 auto; }
+  .tarot__tirada { gap: 12px; }
+  .tarot__pos { font-size: 10px; }
+  .tarot__nombre { font-size: 13px; }
+  .tarot__boton { font-size: 16px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .tarot__cara, .tarot__carta { transition-duration: .01s; } .tarot__mazo img { animation: none !important; } }
+.tarot-zoom { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.85); display: grid; place-items: center; cursor: zoom-out; }
+.tarot-zoom img { max-height: 90vh; max-width: 90vw; filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }

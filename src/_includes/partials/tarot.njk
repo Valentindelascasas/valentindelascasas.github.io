@@ -1,0 +1,28 @@
+{# Tirada de tarot: el mazo sale de src/_data/tarot.yml #}
+<section class="tarot" data-tarot data-reverso="{{ tarot.reverso }}" aria-labelledby="tarot-titulo">
+  <div class="tarot__cabeza">
+    <h2 class="tarot__titulo" id="tarot-titulo">{{ t.tarot_titulo }}</h2>
+    <p class="tarot__bajada">{{ t.tarot_bajada }}</p>
+  </div>
+  <script type="application/json" data-cartas>{{ tarot.cartas | dump | safe }}</script>
+  <div class="tarot__mesa">
+    <button class="tarot__mazo" type="button" data-mazo aria-label="{{ t.tarot_tirar }}">
+      {% for i in range(0, 6) %}<img src="{{ tarot.reverso }}" alt="" style="--i:{{ i }}" draggable="false">{% endfor %}
+    </button>
+    <ol class="tarot__tirada" data-tirada>
+      {% for pos in t.tarot_posiciones %}
+      <li class="tarot__lugar">
+        <div class="tarot__hueco"><div class="tarot__carta" data-carta>
+          <div class="tarot__cara tarot__cara--dorso"><img src="{{ tarot.reverso }}" alt="" draggable="false"></div>
+          <div class="tarot__cara tarot__cara--frente"><img alt="" draggable="false"></div>
+        </div></div>
+        <p class="tarot__pos">{{ pos }}</p>
+        <p class="tarot__nombre" data-nombre aria-live="polite">&nbsp;</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="tarot__acciones">
+    <button class="cta tarot__boton" type="button" data-tirar data-otra="{{ t.tarot_otra }}" data-invertida="{{ t.tarot_invertida }}">{{ t.tarot_tirar }}</button>
+  </div>
+</section>

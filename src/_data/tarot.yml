@@ -1,0 +1,25 @@
+# Mazo de tarot de Vanpiro Esiten: para sumar o cambiar cartas, editá esta lista.
+reverso: "/img/proyectos/vanpiro-esiten/tarot/22_reverso.webp"
+cartas:
+  - { nombre: "Le Mat", imagen: "/img/proyectos/vanpiro-esiten/tarot/00_le_mat.webp" }
+  - { nombre: "Le Bateleur", imagen: "/img/proyectos/vanpiro-esiten/tarot/01_le_bateleur.webp" }
+  - { nombre: "La Papesse", imagen: "/img/proyectos/vanpiro-esiten/tarot/02_la_papesse.webp" }
+  - { nombre: "L'Impératrice", imagen: "/img/proyectos/vanpiro-esiten/tarot/03_l_imperatrice.webp" }
+  - { nombre: "L'Empereur", imagen: "/img/proyectos/vanpiro-esiten/tarot/04_l_empereur.webp" }
+  - { nombre: "Le Pape", imagen: "/img/proyectos/vanpiro-esiten/tarot/05_le_pape.webp" }
+  - { nombre: "L'Amoureux", imagen: "/img/proyectos/vanpiro-esiten/tarot/06_l_amoureux.webp" }
+  - { nombre: "Le Chariot", imagen: "/img/proyectos/vanpiro-esiten/tarot/07_le_chariot.webp" }
+  - { nombre: "La Justice", imagen: "/img/proyectos/vanpiro-esiten/tarot/08_la_justice.webp" }
+  - { nombre: "L'Hermite", imagen: "/img/proyectos/vanpiro-esiten/tarot/09_l_hermite.webp" }
+  - { nombre: "La Roue de Fortune", imagen: "/img/proyectos/vanpiro-esiten/tarot/10_la_roue_de_fortune.webp" }
+  - { nombre: "La Force", imagen: "/img/proyectos/vanpiro-esiten/tarot/11_la_force.webp" }
+  - { nombre: "Le Pendu", imagen: "/img/proyectos/vanpiro-esiten/tarot/12_le_pendu.webp" }
+  - { nombre: "Arcano sin nombre", imagen: "/img/proyectos/vanpiro-esiten/tarot/13_arcano_sin_nombre.webp" }
+  - { nombre: "Tempérance", imagen: "/img/proyectos/vanpiro-esiten/tarot/14_temperance.webp" }
+  - { nombre: "Le Diable", imagen: "/img/proyectos/vanpiro-esiten/tarot/15_le_diable.webp" }
+  - { nombre: "La Maison Dieu", imagen: "/img/proyectos/vanpiro-esiten/tarot/16_la_maison_diev.webp" }
+  - { nombre: "L'Étoile", imagen: "/img/proyectos/vanpiro-esiten/tarot/17_l_etoile.webp" }
+  - { nombre: "La Lune", imagen: "/img/proyectos/vanpiro-esiten/tarot/18_la_lune.webp" }
+  - { nombre: "Le Soleil", imagen: "/img/proyectos/vanpiro-esiten/tarot/19_le_soleil.webp" }
+  - { nombre: "Le Jugement", imagen: "/img/proyectos/vanpiro-esiten/tarot/20_le_jugement.webp" }
+  - { nombre: "Le Monde", imagen: "/img/proyectos/vanpiro-esiten/tarot/21_le_monde.webp" }

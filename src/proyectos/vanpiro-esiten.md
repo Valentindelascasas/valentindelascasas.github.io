@@ -16,6 +16,8 @@ galeria:
   - "/img/proyectos/vanpiro-esiten/ilustracion-01.jpg"
   - "/img/proyectos/vanpiro-esiten/pagina-01.jpg"
 orden: 4
+# Muestra el mazo de tarot para hacer una tirada (cartas en src/_data/tarot.yml)
+mostrar_tarot: true
 texto_es: |
   Inspirado en *Las Flores del Mal* de Baudelaire, Vanpiro Esiten es una historia de transición al posthumanismo no binarix. Una oda a la tristeza, a los grandes maestros del arte, a la poesía y a la arquitectura gótica.
 
