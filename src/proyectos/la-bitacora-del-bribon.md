@@ -11,6 +11,9 @@ mostrar_cuaderno: true
 cuaderno_tapa: "/img/proyectos/la-bitacora-del-bribon/tapa.webp"
 cuaderno_aspecto: "1520 / 1200"
 cuaderno_solapas: "/img/proyectos/la-bitacora-del-bribon/solapas.png"
+# Desde esta página (contando desde la primera después de la tapa) la solapa de enero queda en blanco
+cuaderno_solapas_alt: "/img/proyectos/la-bitacora-del-bribon/solapas-enero.png"
+cuaderno_solapas_desde: 8
 cuaderno_paginas:
   - "/img/proyectos/la-bitacora-del-bribon/pagina-02.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-03.jpg"
@@ -19,6 +22,8 @@ cuaderno_paginas:
   - "/img/proyectos/la-bitacora-del-bribon/pagina-08.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-11.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-12.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-13.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-14.jpg"
 orden: 3
 texto_es: |
   Páginas de mi bitácora: una agenda de 2011 que fui llenando con escritos, recortes y dibujos.

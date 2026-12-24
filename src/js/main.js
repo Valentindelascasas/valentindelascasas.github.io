@@ -175,8 +175,18 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   const precargar = () => hojas.forEach((h, i) => {
     if (Math.abs(i - pos) <= 2) h.querySelectorAll("img[loading=lazy]").forEach((im) => (im.loading = "eager"));
   });
+  // solapas del costado que cambian según la página (ej.: enero en blanco)
+  const sol = c.querySelector(".cuaderno__solapas[data-alt]");
+  const solapas = () => {
+    if (!sol) return;
+    const pagDerecha = pos * 2; // índice de la página de la derecha (0 = tapa)
+    const src = pagDerecha >= +sol.dataset.desde ? sol.dataset.alt : sol.dataset.src;
+    if (!sol.src.endsWith(src)) sol.src = src;
+  };
+  if (sol) new Image().src = sol.dataset.alt;
   const pintar = () => {
     precargar();
+    solapas();
     hojas.forEach((h, i) => {
       const pasada = i < pos;
       h.classList.toggle("is-pasada", pasada);
@@ -206,6 +216,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     h.style.zIndex = hojas.length + 5;
     pos = n;
     precargar();
+    solapas();
     estado();
     clearTimeout(reloj);
     reloj = setTimeout(pintar, 1000);

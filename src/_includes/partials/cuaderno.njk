@@ -8,7 +8,7 @@
 <section class="cuaderno{% if propio %} cuaderno--propio{% endif %}" data-cuaderno{% if not propio %} data-girasol{% endif %} aria-label="{{ nombreCuaderno }}">
   <div class="cuaderno__escena">
     <div class="cuaderno__libro" data-libro{% if d.cuaderno_aspecto %} style="aspect-ratio:{{ d.cuaderno_aspecto }}"{% endif %}>
-      {% if d.cuaderno_solapas %}<img class="cuaderno__solapas" src="{{ d.cuaderno_solapas }}" alt="" aria-hidden="true">{% endif %}
+      {% if d.cuaderno_solapas %}<img class="cuaderno__solapas" src="{{ d.cuaderno_solapas }}"{% if d.cuaderno_solapas_alt %} data-src="{{ d.cuaderno_solapas }}" data-alt="{{ d.cuaderno_solapas_alt }}" data-desde="{{ d.cuaderno_solapas_desde }}"{% endif %} alt="" aria-hidden="true">{% endif %}
       <div class="cuaderno__fondo" aria-hidden="true"></div>
       {% for h in range(0, nHojas) %}
       {% set f = paginas[h * 2] %}{% set d = paginas[h * 2 + 1] %}
