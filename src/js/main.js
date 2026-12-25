@@ -168,7 +168,10 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   const cuenta = c.querySelector("[data-cuenta]");
   const ant = c.querySelector("[data-ant]"), sig = c.querySelector("[data-sig]");
   const ayuda = cuenta.textContent;
-  const total = hojas.length * 2 - 1 - (hojas.at(-1).querySelector(".cuaderno__cara--dorso img") ? 0 : 1);
+  const ultimaConDorso = !!hojas.at(-1).querySelector(".cuaderno__cara--dorso img");
+  const total = hojas.length * 2 - 1 - (ultimaConDorso ? 0 : 1);
+  // si la última hoja no tiene dorso, no se la da vuelta: la última página queda a la derecha
+  const maxPos = hojas.length - (ultimaConDorso ? 0 : 1);
   let pos = 0; // cantidad de hojas pasadas
 
   // las imágenes de las hojas cercanas se cargan antes de que aparezcan
@@ -195,7 +198,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     });
     libro.classList.toggle("is-cerrado", pos === 0);
     ant.disabled = pos === 0;
-    sig.disabled = pos === hojas.length;
+    sig.disabled = pos === maxPos;
     if (pos === 0) cuenta.textContent = ayuda;
     else {
       const a = pos * 2 - 1, b = Math.min(pos * 2, total);
@@ -209,7 +212,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   };
   let reloj;
   const ir = (n) => {
-    n = Math.max(0, Math.min(hojas.length, n));
+    n = Math.max(0, Math.min(maxPos, n));
     if (n === pos) return;
     // la hoja que gira va por encima de todo hasta que termina de pasar
     const h = hojas[n > pos ? pos : n];
@@ -220,7 +223,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     estado();
     clearTimeout(reloj);
     reloj = setTimeout(pintar, 1000);
-    ant.disabled = pos === 0; sig.disabled = pos === hojas.length;
+    ant.disabled = pos === 0; sig.disabled = pos === maxPos;
   };
   hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
   ant.addEventListener("click", () => ir(pos - 1));

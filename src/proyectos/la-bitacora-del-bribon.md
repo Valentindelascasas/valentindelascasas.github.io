@@ -25,6 +25,20 @@ cuaderno_paginas:
   - "/img/proyectos/la-bitacora-del-bribon/pagina-12.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-13.jpg"
   - "/img/proyectos/la-bitacora-del-bribon/pagina-14.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-15.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-16.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-17.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-18.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-19.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-20.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-21.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-22.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-23.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-24.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-25.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-26.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-27.jpg"
+  - "/img/proyectos/la-bitacora-del-bribon/pagina-28.jpg"
 orden: 3
 texto_es: |
   Una bitácora que llevo desde 2011 hasta hoy, donde voy anotando en cada renglón mis ideas y mis sueños.

@@ -11,7 +11,7 @@
       {% if d.cuaderno_solapas %}<img class="cuaderno__solapas" src="{{ d.cuaderno_solapas }}"{% if d.cuaderno_solapas_alt %} data-src="{{ d.cuaderno_solapas }}" data-alt="{{ d.cuaderno_solapas_alt }}" data-desde="{{ d.cuaderno_solapas_desde }}"{% endif %} alt="" aria-hidden="true">{% endif %}
       <div class="cuaderno__fondo" aria-hidden="true"></div>
       {% for h in range(0, nHojas) %}
-      {% set f = paginas[h * 2] %}{% set d = paginas[h * 2 + 1] %}
+      {% set f = paginas[h * 2] %}{% set dorso = paginas[h * 2 + 1] if (h * 2 + 1) < paginas.length else '' %}
       <div class="cuaderno__hoja" data-hoja>
         <div class="cuaderno__cara cuaderno__cara--frente">
           {% if f == 'tapa' %}
@@ -21,7 +21,7 @@
           {% endif %}
         </div>
         <div class="cuaderno__cara cuaderno__cara--dorso">
-          <div class="cuaderno__papel">{% if d %}<img src="{{ d }}" alt="{{ nombreCuaderno }} — {{ h * 2 + 1 }}" loading="lazy" draggable="false">{% endif %}</div>
+          <div class="cuaderno__papel">{% if dorso %}<img src="{{ dorso }}" alt="{{ nombreCuaderno }} — {{ h * 2 + 1 }}" loading="lazy" draggable="false">{% endif %}</div>
         </div>
       </div>
       {% endfor %}
