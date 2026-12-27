@@ -5,7 +5,7 @@
 {% set tapa = d.cuaderno_tapa if propio else cuaderno.tapa %}
 {% set nombreCuaderno = d.titulo if propio else (cuaderno.titulo | tr(lang)) %}
 {% set nHojas = ((paginas.length + 1) / 2) | round(0, 'floor') %}
-<section class="cuaderno{% if propio %} cuaderno--propio{% endif %}" data-cuaderno{% if not propio %} data-girasol{% endif %} aria-label="{{ nombreCuaderno }}">
+<section data-pag="{{ t.cuaderno_pag }}" data-tapa="{{ t.cuaderno_tapa }}" class="cuaderno{% if propio %} cuaderno--propio{% endif %}" data-cuaderno{% if not propio %} data-girasol{% endif %} aria-label="{{ nombreCuaderno }}">
   <div class="cuaderno__escena">
     <div class="cuaderno__libro" data-libro{% if d.cuaderno_aspecto %} style="aspect-ratio:{{ d.cuaderno_aspecto }}"{% endif %}>
       {% if d.cuaderno_solapas %}<img class="cuaderno__solapas" src="{{ d.cuaderno_solapas }}"{% if d.cuaderno_solapas_alt %} data-src="{{ d.cuaderno_solapas }}" data-alt="{{ d.cuaderno_solapas_alt }}" data-desde="{{ d.cuaderno_solapas_desde }}"{% endif %} alt="" aria-hidden="true">{% endif %}
@@ -26,6 +26,10 @@
       </div>
       {% endfor %}
     </div>
+  </div>
+  <div class="cuaderno__barra" data-barra>
+    <input class="cuaderno__rango" type="range" min="0" max="{{ nHojas }}" step="1" value="0" data-rango aria-label="{{ t.cuaderno_ir }}">
+    <span class="cuaderno__globo" data-globo aria-hidden="true"></span>
   </div>
   <div class="cuaderno__controles">
     <button class="cuaderno__flecha" type="button" data-ant aria-label="{{ t.anterior }}">←</button>

@@ -173,6 +173,17 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   // si la última hoja no tiene dorso, no se la da vuelta: la última página queda a la derecha
   const maxPos = hojas.length - (ultimaConDorso ? 0 : 1);
   let pos = 0; // cantidad de hojas pasadas
+  // número de página real de cada cara (pagina-12.jpg → 12); si el archivo no lo dice, su posición
+  const caras = hojas.flatMap((h) => [h.querySelector(".cuaderno__cara--frente img"), h.querySelector(".cuaderno__cara--dorso img")]);
+  const num = (k) => { const im = caras[k]; if (!im) return null; const m = im.getAttribute("src").match(/pagina-0*(\d+)/); return m ? +m[1] : k; };
+  const dos = (n) => String(n).padStart(2, "0");
+  const etiqueta = (p) => {
+    if (p === 0) return c.dataset.tapa || "";
+    const a = num(p * 2 - 1), b = num(p * 2);
+    return (c.dataset.pag || "") + " " + (b == null ? dos(a) : dos(a) + "–" + dos(b));
+  };
+  const ultimaPag = Math.max(...caras.map((_, k) => num(k) || 0));
+  const barra = c.querySelector("[data-barra]"), rango = c.querySelector("[data-rango]"), globo = c.querySelector("[data-globo]");
 
   // las imágenes de las hojas cercanas se cargan antes de que aparezcan
   const precargar = () => hojas.forEach((h, i) => {
@@ -200,12 +211,24 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     ant.disabled = pos === 0;
     sig.disabled = pos === maxPos;
     if (pos === 0) cuenta.textContent = ayuda;
-    else {
-      const a = pos * 2 - 1, b = Math.min(pos * 2, total);
-      const dos = (n) => String(n).padStart(2, "0");
-      cuenta.textContent = (a === b ? dos(a) : dos(a) + "–" + dos(b)) + " / " + dos(total);
-    }
+    else cuenta.textContent = etiqueta(pos) + " / " + dos(ultimaPag);
+    marcar(pos);
   };
+  // barra para saltar de página (como la de archive.org)
+  const marcar = (p) => {
+    if (!rango) return;
+    rango.value = p;
+    const f = maxPos ? p / maxPos : 0;
+    rango.style.setProperty("--lleno", f * 100 + "%");
+    globo.textContent = etiqueta(p);
+    globo.style.left = `calc(${f * 100}% + ${(0.5 - f) * 12}px)`;
+  };
+  if (rango) {
+    rango.max = maxPos;
+    rango.addEventListener("input", () => { marcar(+rango.value); barra.classList.add("is-activa"); });
+    rango.addEventListener("change", () => { ir(+rango.value); barra.classList.remove("is-activa"); });
+    rango.addEventListener("pointerup", () => barra.classList.remove("is-activa"));
+  }
   const estado = () => {
     hojas.forEach((h, i) => h.classList.toggle("is-pasada", i < pos));
     libro.classList.toggle("is-cerrado", pos === 0);
@@ -224,6 +247,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     clearTimeout(reloj);
     reloj = setTimeout(pintar, 1000);
     ant.disabled = pos === 0; sig.disabled = pos === maxPos;
+    marcar(pos);
   };
   hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
   ant.addEventListener("click", () => ir(pos - 1));

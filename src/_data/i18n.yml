@@ -45,6 +45,9 @@ en:
   tarot_posiciones: ["Past", "Present", "Future"]
   tarot_invertida: "reversed"
   cuaderno_ayuda: "Click the pages to turn them"
+  cuaderno_ir: "Go to page"
+  cuaderno_pag: "P."
+  cuaderno_tapa: "Cover"
   galeria: "Gallery"
   anterior: "Previous image"
   siguiente: "Next image"
@@ -128,6 +131,9 @@ es:
   tarot_posiciones: ["Pasado", "Presente", "Futuro"]
   tarot_invertida: "invertida"
   cuaderno_ayuda: "Hacé click en las páginas para pasarlas"
+  cuaderno_ir: "Ir a la página"
+  cuaderno_pag: "PÁG."
+  cuaderno_tapa: "Tapa"
   galeria: "Galería"
   anterior: "Imagen anterior"
   siguiente: "Imagen siguiente"
