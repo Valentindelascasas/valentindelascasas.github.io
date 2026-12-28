@@ -585,6 +585,8 @@ ul { list-style: none; }
 .proyecto-info__texto { margin-top: 1em; }
 .proyecto-info__rol + .proyecto-info__texto { margin-top: 0; }
 .proyecto-info__texto p + p { margin-top: 1em; }
+.proyecto-info__texto a { color: var(--bermellon); text-decoration: underline; text-underline-offset: .15em; }
+.proyecto-info__texto a:hover { color: var(--blanco); }
 .proyecto-info__volver { margin-top: calc(32 * var(--u)); display: inline-block; font-family: var(--f-mono); font-size: calc(12 * var(--u)); color: var(--bermellon); letter-spacing: .06em; }
 .proyecto-info__volver:hover { color: var(--blanco); }
 /* Sin imagen: datos a la izquierda y descripción a la derecha, a lo ancho */

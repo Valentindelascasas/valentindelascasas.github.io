@@ -1,8 +1,8 @@
 ---
 titulo: "Proyecto Tachito"
 categoria: visual-arts
-cliente: "Personal project"
-cliente_es: "Proyecto personal"
+cliente: "Collaborative project"
+cliente_es: "Proyecto colaborativo"
 anio: "2018—2026"
 rol: "Photography"
 rol_es: "Fotografía"
@@ -28,7 +28,11 @@ texto_es: |
   Proyecto tachito es una investigación artística situada sobre la actividad visual no permanente que rebalsa en los tachos de basura.
 
   La basura, que desborda de lo privado, se recicla en los ojos transeúntes de lo público. Esta es la expresión social del aquí y ahora.
+
+  Seguí el proyecto en [@proyectotachito](https://www.instagram.com/proyectotachito/).
 ---
 Proyecto Tachito is a site-specific art research project on the non-permanent visual activity that overflows from trash bins.
 
 Trash, spilling over from the private, gets recycled in the passing eyes of the public. This is the social expression of the here and now.
+
+Follow the project at [@proyectotachito](https://www.instagram.com/proyectotachito/).
