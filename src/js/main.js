@@ -212,7 +212,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     sig.disabled = pos === maxPos;
     if (pos === 0) cuenta.textContent = ayuda;
     else cuenta.textContent = etiqueta(pos) + " / " + dos(ultimaPag);
-    marcar(pos);
+    if (!(barra && barra.classList.contains("is-activa"))) marcar(pos);
   };
   // barra para saltar de página (como la de archive.org)
   const marcar = (p) => {
@@ -225,31 +225,43 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   };
   if (rango) {
     rango.max = maxPos;
-    rango.addEventListener("input", () => { marcar(+rango.value); barra.classList.add("is-activa"); });
-    rango.addEventListener("change", () => { barra.classList.remove("is-activa"); saltar(+rango.value); });
-    rango.addEventListener("pointerup", () => barra.classList.remove("is-activa"));
+    // mientras se desliza, el cuaderno va pasando de página
+    rango.addEventListener("input", () => { barra.classList.add("is-activa"); marcar(+rango.value); ir(+rango.value); });
+    const soltar = () => { if (!arrastrando()) return; barra.classList.remove("is-activa"); ir(+rango.value); };
+    rango.addEventListener("change", soltar);
+    rango.addEventListener("pointerup", soltar);
+    rango.addEventListener("touchend", soltar);
   }
   const estado = () => {
     hojas.forEach((h, i) => h.classList.toggle("is-pasada", i < pos));
     libro.classList.toggle("is-cerrado", pos === 0);
   };
-  // Se pasa de a una hoja por vez, aunque el destino esté lejos: cada hoja que gira
-  // va por encima de la anterior, así ninguna se atraviesa ni queda a medio camino.
+  // Pasar páginas: nunca hay más de una hoja girando del mismo lado. Si el destino
+  // queda lejos (por ejemplo al deslizar rápido la barra), las hojas del medio se
+  // acomodan al instante y solo la última gira; así el cuaderno nunca se atrasa.
   let reloj, paso = null, destino = 0, capa = 0;
-  const arrastrando = () => barra && barra.classList.contains("is-activa");
+  function arrastrando() { return !!barra && barra.classList.contains("is-activa"); }
+  const sinTransicion = (fn) => {
+    hojas.forEach((x) => (x.style.transition = "none"));
+    fn();
+    libro.offsetWidth; // aplica el cambio sin animar
+    hojas.forEach((x) => (x.style.transition = ""));
+  };
   const avanzar = () => {
+    paso = null;
     if (pos === destino) {
-      paso = null;
       clearTimeout(reloj);
-      reloj = setTimeout(() => { capa = 0; hojas.forEach((x) => (x.style.transitionDuration = "")); pintar(); }, 1050);
+      reloj = setTimeout(() => { capa = 0; hojas.forEach((x) => (x.style.transitionDuration = "")); pintar(); }, 1100);
       return;
     }
     const adelante = destino > pos;
-    const lejos = Math.abs(destino - pos) > 1;
+    if (Math.abs(destino - pos) > 1) {
+      // salto: todo queda en su lugar menos la última hoja, que es la que gira
+      const previa = destino + (adelante ? -1 : 1);
+      sinTransicion(() => { pos = previa; capa = 0; pintar(); });
+    }
     const h = hojas[adelante ? pos : pos - 1];
-    // si faltan varias, giran más rápido; la siguiente arranca recién cuando esta
-    // pasó la mitad, así nunca hay dos hojas del mismo lado a la vez
-    const dur = lejos ? 420 : 1000;
+    const dur = arrastrando() ? 440 : 1000;
     h.style.transitionDuration = dur + "ms";
     h.style.zIndex = hojas.length + 5 + ++capa;
     pos += adelante ? 1 : -1;
@@ -259,33 +271,25 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     ant.disabled = pos === 0; sig.disabled = pos === maxPos;
     cuenta.textContent = pos === 0 ? ayuda : etiqueta(pos) + " / " + dos(ultimaPag);
     if (!arrastrando()) marcar(pos);
-    paso = setTimeout(avanzar, dur * 0.62);
-  };
-  // la barra salta directo a la página elegida, sin animar cada hoja
-  const saltar = (n) => {
-    n = Math.max(0, Math.min(maxPos, n));
-    if (Math.abs(n - pos) <= 1) return ir(n);
-    clearTimeout(paso); paso = null; clearTimeout(reloj); capa = 0;
-    destino = pos = n;
-    hojas.forEach((x) => { x.style.transition = "none"; x.style.transitionDuration = ""; });
-    pintar();
-    libro.offsetWidth; // aplica el cambio sin transición
-    requestAnimationFrame(() => hojas.forEach((x) => (x.style.transition = "")));
+    // la próxima recién arranca cuando esta pasó la mitad del giro
+    paso = setTimeout(avanzar, dur * 0.6);
   };
   const ir = (n) => {
     destino = Math.max(0, Math.min(maxPos, n));
     clearTimeout(reloj);
+    // deslizando rápido: no se espera a la hoja que está girando, se salta directo
+    if (paso && arrastrando() && Math.abs(destino - pos) > 2) { clearTimeout(paso); paso = null; }
     if (!paso) avanzar();
   };
   hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
-  ant.addEventListener("click", () => ir(pos - 1));
-  sig.addEventListener("click", () => ir(pos + 1));
+  ant.addEventListener("click", () => ir(destino - 1));
+  sig.addEventListener("click", () => ir(destino + 1));
   c.tabIndex = -1;
   document.addEventListener("keydown", (e) => {
     const r = c.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight || e.target.closest("input, textarea, select")) return;
-    if (e.key === "ArrowRight") ir(pos + 1);
-    if (e.key === "ArrowLeft") ir(pos - 1);
+    if (e.key === "ArrowRight") ir(destino + 1);
+    if (e.key === "ArrowLeft") ir(destino - 1);
   });
   let x0 = null;
   libro.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
