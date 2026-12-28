@@ -225,9 +225,8 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   };
   if (rango) {
     rango.max = maxPos;
-    // mientras se desliza, el cuaderno va pasando de página
-    rango.addEventListener("input", () => { const v = +rango.value; barra.classList.add("is-activa"); ir(v); marcar(v); });
-    rango.addEventListener("change", () => { barra.classList.remove("is-activa"); ir(+rango.value); });
+    rango.addEventListener("input", () => { marcar(+rango.value); barra.classList.add("is-activa"); });
+    rango.addEventListener("change", () => { barra.classList.remove("is-activa"); saltar(+rango.value); });
     rango.addEventListener("pointerup", () => barra.classList.remove("is-activa"));
   }
   const estado = () => {
@@ -261,6 +260,17 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     cuenta.textContent = pos === 0 ? ayuda : etiqueta(pos) + " / " + dos(ultimaPag);
     if (!arrastrando()) marcar(pos);
     paso = setTimeout(avanzar, dur * 0.62);
+  };
+  // la barra salta directo a la página elegida, sin animar cada hoja
+  const saltar = (n) => {
+    n = Math.max(0, Math.min(maxPos, n));
+    if (Math.abs(n - pos) <= 1) return ir(n);
+    clearTimeout(paso); paso = null; clearTimeout(reloj); capa = 0;
+    destino = pos = n;
+    hojas.forEach((x) => { x.style.transition = "none"; x.style.transitionDuration = ""; });
+    pintar();
+    libro.offsetWidth; // aplica el cambio sin transición
+    requestAnimationFrame(() => hojas.forEach((x) => (x.style.transition = "")));
   };
   const ir = (n) => {
     destino = Math.max(0, Math.min(maxPos, n));
