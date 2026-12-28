@@ -227,29 +227,40 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     rango.max = maxPos;
     // mientras se desliza, el cuaderno va pasando de página
     rango.addEventListener("input", () => { const v = +rango.value; barra.classList.add("is-activa"); ir(v); marcar(v); });
-    rango.addEventListener("change", () => { ir(+rango.value); barra.classList.remove("is-activa"); });
+    rango.addEventListener("change", () => { barra.classList.remove("is-activa"); ir(+rango.value); });
     rango.addEventListener("pointerup", () => barra.classList.remove("is-activa"));
   }
   const estado = () => {
     hojas.forEach((h, i) => h.classList.toggle("is-pasada", i < pos));
     libro.classList.toggle("is-cerrado", pos === 0);
   };
-  let reloj;
-  const ir = (n) => {
-    n = Math.max(0, Math.min(maxPos, n));
-    if (n === pos) return;
-    // la hoja que gira va por encima de todo hasta que termina de pasar
-    const h = hojas[n > pos ? pos : n];
-    h.style.zIndex = hojas.length + 5;
-    pos = n;
+  // Se pasa de a una hoja por vez, aunque el destino esté lejos: cada hoja que gira
+  // va por encima de la anterior, así ninguna se atraviesa ni queda a medio camino.
+  let reloj, paso = null, destino = 0, capa = 0;
+  const arrastrando = () => barra && barra.classList.contains("is-activa");
+  const avanzar = () => {
+    if (pos === destino) {
+      paso = null;
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { capa = 0; pintar(); }, 1050);
+      return;
+    }
+    const adelante = destino > pos;
+    const h = hojas[adelante ? pos : pos - 1];
+    h.style.zIndex = hojas.length + 5 + ++capa;
+    pos += adelante ? 1 : -1;
     precargar();
     solapas();
     estado();
-    clearTimeout(reloj);
-    reloj = setTimeout(pintar, 1000);
     ant.disabled = pos === 0; sig.disabled = pos === maxPos;
     cuenta.textContent = pos === 0 ? ayuda : etiqueta(pos) + " / " + dos(ultimaPag);
-    marcar(pos);
+    if (!arrastrando()) marcar(pos);
+    paso = setTimeout(avanzar, Math.abs(destino - pos) > 4 ? 70 : 140);
+  };
+  const ir = (n) => {
+    destino = Math.max(0, Math.min(maxPos, n));
+    clearTimeout(reloj);
+    if (!paso) avanzar();
   };
   hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
   ant.addEventListener("click", () => ir(pos - 1));
