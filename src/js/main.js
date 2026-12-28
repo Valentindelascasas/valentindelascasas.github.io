@@ -242,11 +242,16 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     if (pos === destino) {
       paso = null;
       clearTimeout(reloj);
-      reloj = setTimeout(() => { capa = 0; pintar(); }, 1050);
+      reloj = setTimeout(() => { capa = 0; hojas.forEach((x) => (x.style.transitionDuration = "")); pintar(); }, 1050);
       return;
     }
     const adelante = destino > pos;
+    const lejos = Math.abs(destino - pos) > 1;
     const h = hojas[adelante ? pos : pos - 1];
+    // si faltan varias, giran más rápido; la siguiente arranca recién cuando esta
+    // pasó la mitad, así nunca hay dos hojas del mismo lado a la vez
+    const dur = lejos ? 420 : 1000;
+    h.style.transitionDuration = dur + "ms";
     h.style.zIndex = hojas.length + 5 + ++capa;
     pos += adelante ? 1 : -1;
     precargar();
@@ -255,7 +260,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     ant.disabled = pos === 0; sig.disabled = pos === maxPos;
     cuenta.textContent = pos === 0 ? ayuda : etiqueta(pos) + " / " + dos(ultimaPag);
     if (!arrastrando()) marcar(pos);
-    paso = setTimeout(avanzar, Math.abs(destino - pos) > 4 ? 70 : 140);
+    paso = setTimeout(avanzar, dur * 0.62);
   };
   const ir = (n) => {
     destino = Math.max(0, Math.min(maxPos, n));
