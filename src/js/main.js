@@ -241,6 +241,13 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   // acomodan al instante y solo la última gira; así el cuaderno nunca se atrasa.
   let reloj, paso = null, destino = 0, capa = 0;
   function arrastrando() { return !!barra && barra.classList.contains("is-activa"); }
+  let enVuelo = null;
+  // ¿la hoja que está girando ya pasó la mitad? (se mira su ángulo real, no el reloj)
+  const pasoLaMitad = () => {
+    const m = new DOMMatrix(getComputedStyle(enVuelo.h).transform);
+    const a = Math.abs(Math.atan2(-m.m13, m.m11) * 180 / Math.PI);
+    return enVuelo.adelante ? a >= 95 : a <= 85;
+  };
   const sinTransicion = (fn) => {
     hojas.forEach((x) => (x.style.transition = "none"));
     fn();
@@ -259,8 +266,15 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
       // salto: todo queda en su lugar menos la última hoja, que es la que gira
       const previa = destino + (adelante ? -1 : 1);
       sinTransicion(() => { pos = previa; capa = 0; pintar(); });
+      enVuelo = null;
+    }
+    else if (enVuelo && enVuelo.h !== hojas[adelante ? pos : pos - 1] && !pasoLaMitad()) {
+      // la hoja anterior todavía no llegó a la mitad (pasa en celulares lentos): se espera
+      paso = setTimeout(avanzar, 40);
+      return;
     }
     const h = hojas[adelante ? pos : pos - 1];
+    enVuelo = { h, adelante };
     const dur = arrastrando() ? 440 : 1000;
     h.style.transitionDuration = dur + "ms";
     h.style.zIndex = hojas.length + 5 + ++capa;
