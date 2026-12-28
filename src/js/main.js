@@ -225,7 +225,8 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
   };
   if (rango) {
     rango.max = maxPos;
-    rango.addEventListener("input", () => { marcar(+rango.value); barra.classList.add("is-activa"); });
+    // mientras se desliza, el cuaderno va pasando de página
+    rango.addEventListener("input", () => { const v = +rango.value; barra.classList.add("is-activa"); ir(v); marcar(v); });
     rango.addEventListener("change", () => { ir(+rango.value); barra.classList.remove("is-activa"); });
     rango.addEventListener("pointerup", () => barra.classList.remove("is-activa"));
   }
@@ -247,6 +248,7 @@ document.querySelectorAll("[data-cuaderno]").forEach((c) => {
     clearTimeout(reloj);
     reloj = setTimeout(pintar, 1000);
     ant.disabled = pos === 0; sig.disabled = pos === maxPos;
+    cuenta.textContent = pos === 0 ? ayuda : etiqueta(pos) + " / " + dos(ultimaPag);
     marcar(pos);
   };
   hojas.forEach((h, i) => h.addEventListener("click", () => ir(i < pos ? i : i + 1)));
