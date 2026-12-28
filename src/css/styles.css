@@ -595,6 +595,7 @@ ul { list-style: none; }
 .proyecto-info--ancha .proyecto-info__volver { margin-top: calc(24 * var(--u)); justify-self: start; }
 .proyecto-info__video { display: inline-flex; width: fit-content; margin-top: calc(28 * var(--u)); font-size: calc(18 * var(--u)); height: calc(50 * var(--u)); }
 .proyecto-info__video + .proyecto-info__volver { display: block; }
+.proyecto-info__video { text-transform: none; }
 
 .galeria { position: relative; background: #000; }
 .galeria__pista {
