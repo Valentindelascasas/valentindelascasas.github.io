@@ -25,5 +25,7 @@
   </main>
   <script src="/js/main.js?v={{ version }}" defer></script>
   {% if cursor_lapiz or site.cursor_lapiz %}<script src="/js/cursor-lapiz.js?v={{ version }}" defer></script>{% endif %}
+  <!-- Cloudflare Web Analytics: cuenta visitas sin cookies -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3a11efd494ed4fc19199a12b0e2d15c9"}'></script>
 </body>
 </html>
