@@ -16,6 +16,7 @@ galeria:
   - "/img/proyectos/pintor-de-flores/pagina-13.jpg"
   - "/img/proyectos/pintor-de-flores/pagina-16.jpg"
   - "/img/proyectos/pintor-de-flores/01.jpg"
+tienda: "https://fondodeojos.com/productos/pintordeflores/"
 orden: 3
 texto_es: |
   La mirada sensible de un pintor de flores a los tiempos de cambio, dolor, muerte, amor, amistades y resistencia barrial.

@@ -15,6 +15,7 @@ galeria:
   - "/img/proyectos/vanpiro-esiten/pagina-07.jpg"
   - "/img/proyectos/vanpiro-esiten/ilustracion-01.jpg"
   - "/img/proyectos/vanpiro-esiten/pagina-01.jpg"
+tienda: "https://fondodeojos.com/productos/vanpiroesiten/"
 orden: 4
 # Muestra el mazo de tarot para hacer una tirada (cartas en src/_data/tarot.yml)
 mostrar_tarot: true

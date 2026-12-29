@@ -14,6 +14,7 @@ galeria:
   - "/img/proyectos/grimorio/pagina-06.jpg"
   - "/img/proyectos/grimorio/paginas-08-09.jpg"
   - "/img/proyectos/grimorio/pagina-12.jpg"
+tienda: "https://fondodeojos.com/productos/grimorio1/"
 orden: 2
 texto_es: |
   En un mundo donde los Liches anclan su alma a sus barajas mágicas, perder un duelo significa quedar sellado en una carta, condenado a servir al ganador del combate para toda la eternidad...
