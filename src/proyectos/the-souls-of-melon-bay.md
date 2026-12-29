@@ -10,6 +10,10 @@ galeria:
   - "/img/proyectos/the-souls-of-melon-bay/personajes-01.jpg"
   - "/img/proyectos/the-souls-of-melon-bay/personajes-02.jpg"
   - "/img/proyectos/the-souls-of-melon-bay/objetos.jpg"
+  - "/img/proyectos/the-souls-of-melon-bay/comic-01.jpg"
+  - "/img/proyectos/the-souls-of-melon-bay/comic-02.jpg"
+  - "/img/proyectos/the-souls-of-melon-bay/comic-03.jpg"
+  - "/img/proyectos/the-souls-of-melon-bay/comic-04.jpg"
 orden: 5
 texto_es: |
   Una serie de coleccionables y juegos narrativos que mezcla una historia de piratas, el misterio de lo sobrenatural y la aventura.
